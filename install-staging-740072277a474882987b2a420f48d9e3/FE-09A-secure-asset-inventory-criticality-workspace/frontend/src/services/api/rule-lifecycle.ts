@@ -1,0 +1,5 @@
+import { apiClient, normalizeApiError } from "./client";
+import { ruleArchiveResultSchema, ruleStatusResultSchema, ruleUpdateResultSchema } from "./rule-lifecycle-schemas";
+export async function updateRule(id: string, yamlContent: string) { try { const response = await apiClient.put<unknown>(`/rules/${encodeURIComponent(id)}`, { yamlContent }); return ruleUpdateResultSchema.parse(response.data); } catch (error: unknown) { throw normalizeApiError(error); } }
+export async function changeRuleStatus(id: string, operation: "enable" | "disable") { try { const response = await apiClient.put<unknown>(`/rules/${encodeURIComponent(id)}/${operation}`, {}); return ruleStatusResultSchema.parse(response.data); } catch (error: unknown) { throw normalizeApiError(error); } }
+export async function archiveRule(id: string) { try { const response = await apiClient.delete<unknown>(`/rules/${encodeURIComponent(id)}`); return ruleArchiveResultSchema.parse(response.data); } catch (error: unknown) { throw normalizeApiError(error); } }

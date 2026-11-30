@@ -7,8 +7,8 @@
   },
   "scripts": {
     "dev": "next dev --port 3001",
-    "build": "next build",
-    "start": "next start --port 3001",
+    "build": "next build && node scripts/production.mjs prepare",
+    "start": "node scripts/production.mjs start",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",

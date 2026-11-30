@@ -50,7 +50,7 @@ export function normalizeIncidentEntities(
 
 export function prepareIncidentCorrelationCandidateInput(
   input: IncidentCorrelationCandidateInput,
-): Readonly<Required<IncidentCorrelationCandidateInput>> {
+): Readonly<IncidentCorrelationCandidateInput & { readonly limit: number }> {
   const orgId = input.orgId.trim();
   if (orgId.length === 0 || orgId.length > 100) {
     throw new Error("Incident orgId must contain 1 to 100 characters.");
@@ -61,13 +61,32 @@ export function prepareIncidentCorrelationCandidateInput(
   if (!Number.isFinite(activeAfter.getTime())) {
     throw new Error("activeAfter must be a valid date.");
   }
+  const activeBefore = new Date(input.activeBefore.getTime());
+  if (!Number.isFinite(activeBefore.getTime()) || activeBefore < activeAfter) {
+    throw new Error("activeBefore must be a valid date at or after activeAfter.");
+  }
+  const bounds = input.evidenceBounds;
+  if (bounds && (!Number.isFinite(bounds.firstEventAt.getTime()) ||
+    !Number.isFinite(bounds.lastEventAt.getTime()) || bounds.firstEventAt > bounds.lastEventAt ||
+    !Number.isFinite(bounds.maxDurationMs) || bounds.maxDurationMs <= 0)) {
+    throw new Error("Invalid correlation evidence bounds.");
+  }
+  if (input.createdAfter && !Number.isFinite(input.createdAfter.getTime())) {
+    throw new Error("createdAfter must be a valid date.");
+  }
 
   const limit = input.limit ?? 25;
   if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
     throw new Error("limit must be an integer between 1 and 100.");
   }
 
-  return Object.freeze({ orgId, entities, activeAfter, limit });
+  return Object.freeze({ ...input, orgId, entities, activeAfter, activeBefore, limit,
+    ...(bounds ? { evidenceBounds: Object.freeze({
+      firstEventAt: new Date(bounds.firstEventAt), lastEventAt: new Date(bounds.lastEventAt),
+      maxDurationMs: bounds.maxDurationMs,
+    }) } : {}),
+    ...(input.createdAfter ? { createdAfter: new Date(input.createdAfter) } : {}),
+  });
 }
 
 function requireEntityType(value: IncidentEntityType): IncidentEntityType {

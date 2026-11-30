@@ -116,7 +116,54 @@ flowchart TD
 
 The worker persists the raw verified batch before normalized events. MongoDB's unique `batch_id` and `event_id` indexes provide retry-safe idempotency. Reusing an ID with different verified content is a collision and quarantines the source file. `dedup_hash` is deliberately non-unique: it signals similar content but never acts as event identity or drops a legitimate repeated security event.
 
-After storage succeeds, `completeProcessingJob()` atomically renames the claimed file from `processing/` to `processed/`. If the process crashes after this rename but before BullMQ records completion, the reader can securely reread the file from `processed/`; HMAC and queued-digest verification run again, persistence returns existing records, and completion returns `already_completed`.
+After storage succeeds, `completeProcessingJob()` publishes the claimed file in `processed/` with an exclusive hard link, then removes its `processing/` name. Publication cannot overwrite an existing destination. If a process crashes between these steps, recovery recognizes the same nonzero inode/device at both names and removes only the source name. Different destination files, including same-size files, are preserved and cause a retryable failure. This requires a filesystem supporting hard links within the handoff volume. If the process crashes after finalization but before BullMQ records completion, the reader can securely reread the file from `processed/`; HMAC and queued-digest verification run again, persistence returns existing records, and completion returns `already_completed`.
+
+## Completed duplicate delivery
+
+`run-collector-intake-cycle.ts` wires `VerifyAndQueueClaimedBatchService` to
+`BullMqProcessingQueue` and `FinalizeCompletedCollectorDuplicateService` through
+`createConfiguredCollectorIntakeCycle()`. Incoming claims always pass the existing
+strict parser, trust/HMAC, schema, semantic, filename/batch, and collector checks.
+
+The queue compares the immutable batch ID, collector, and canonical unsigned digest
+with persisted job data, including after a concurrent `add()` race. Conflicts are
+quarantined without retrying the existing job. Missing jobs are enqueued; failed
+matching jobs retain their original data and use the existing retry path. Waiting,
+delayed, active, prioritized, and waiting-children jobs leave the new claim durable
+for a later cycle. A job disappearing during inspection causes a retryable failure.
+`already_exists` includes the observed state and never means ingestion succeeded.
+
+For a completed job, the finalizer reads the authoritative raw archive by batch ID
+and compares its collector and canonical digest against the newly verified claim
+and the original queued identity. It separately verifies the original claim's file
+**only in `processed/`**: legacy workers return void for both processed and
+quarantine outcomes, so completed queue state plus a raw archive alone is insufficient.
+The original claim name is evidence only; finalization always uses the incoming
+duplicate's own claim name and size. Normalized events must all exist under the
+configured organization, batch, and collector. This also proves tenant binding for
+legacy raw archives without `org_id`; an explicit conflicting archive organization
+is rejected. Missing/unverifiable historical evidence or unavailable storage leaves
+the new claim recoverable. Empty legacy batches without tenant evidence fail closed.
+
+```mermaid
+flowchart TD
+    IN[Verified incoming claim] --> Q[Inspect persisted job identity and state]
+    Q -->|conflict| QUAR[Quarantine incoming claim]
+    Q -->|missing| ADD[Enqueue]
+    Q -->|failed matching job| RETRY[Retry existing job]
+    Q -->|waiting/delayed/active| KEEP[Keep incoming claim in processing]
+    Q -->|completed| RAW[Read authoritative raw archive]
+    RAW --> ORIGINAL[Verify original processed evidence]
+    ORIGINAL --> TENANT[Check persisted normalized-event tenant binding]
+    TENANT --> FINAL[Finalize incoming claim into processed under its own name]
+```
+
+The finalizer has read-only archive/event repository dependencies and the filesystem
+completion contract. It has no processing, normalization, feature, detection, AI,
+correlation, incident, notification, or audit write dependencies. Intake lazily opens
+MongoDB only for completed-duplicate proof and closes it with the queue. Normal
+durable enqueue remains available during MongoDB outages. The CLI reports verified
+finalizations separately as `processing.completedDuplicates`.
 
 Filesystem and MongoDB failures escape the application services so BullMQ can retry them. Contract, identity, HMAC, batch-ID, digest, and event-ID collision failures are permanent quarantine outcomes.
 

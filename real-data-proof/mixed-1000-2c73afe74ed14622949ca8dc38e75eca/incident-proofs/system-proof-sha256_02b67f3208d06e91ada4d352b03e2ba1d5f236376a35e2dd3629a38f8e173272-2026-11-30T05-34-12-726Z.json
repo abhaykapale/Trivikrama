@@ -1,0 +1,204 @@
+{
+  "proof": "trivikrama-end-to-end-siem",
+  "proofVersion": "1.0",
+  "generatedAt": "2026-11-30T05:34:12.726Z",
+  "passed": true,
+  "eventSelection": "explicit",
+  "eventId": "sha256:02b67f3208d06e91ada4d352b03e2ba1d5f236376a35e2dd3629a38f8e173272",
+  "organizationId": "default",
+  "stages": [
+    {
+      "id": "event_selection",
+      "label": "Evidence event selected",
+      "status": "PASS",
+      "summary": "Selected event sha256:02b67f3208d06e91ada4d352b03e2ba1d5f236376a35e2dd3629a38f8e173272.",
+      "details": {
+        "method": "explicit"
+      }
+    },
+    {
+      "id": "normalized_event",
+      "label": "OCSF event normalized and stored",
+      "status": "PASS",
+      "summary": "The tenant-scoped normalized OCSF event is present.",
+      "details": {
+        "batchId": "1c74abbf-edda-4d1f-9a75-4d98ed31bafb",
+        "collectorId": "collector-dev-01",
+        "classUid": 3002,
+        "severityId": 3,
+        "ingestedAt": "2026-11-30T05:30:29.199Z"
+      }
+    },
+    {
+      "id": "verified_archive",
+      "label": "Signed collector batch verified and archived",
+      "status": "PASS",
+      "summary": "The verified collector batch and canonical digest are present.",
+      "details": {
+        "batchId": "1c74abbf-edda-4d1f-9a75-4d98ed31bafb",
+        "collectorId": "collector-dev-01",
+        "eventCount": 1000,
+        "storedEventCount": 1000,
+        "canonicalUnsignedSha256": "sha256:5ef5b6917ddaff6ce1e7c7661f7f56096344189c7320c1865ca86e9fc75c0bfc",
+        "archivedAt": "2026-11-30T05:30:29.199Z"
+      }
+    },
+    {
+      "id": "feature_extraction",
+      "label": "AI feature vector extracted",
+      "status": "PASS",
+      "summary": "All 20 model features are stored and finite.",
+      "details": {
+        "expectedFeatureCount": 20,
+        "missingFeatures": []
+      }
+    },
+    {
+      "id": "ai_inference",
+      "label": "AI inference persisted",
+      "status": "PASS",
+      "summary": "A contract-valid, non-fallback model result is stored.",
+      "details": {
+        "modelName": "isolation_forest_v1",
+        "modelVersion": "v20261029_061230",
+        "anomalyScore": 0.729923,
+        "confidence": 0.6898,
+        "isAnomaly": true,
+        "shapFeatureCount": 20,
+        "processingTimeMs": 94
+      }
+    },
+    {
+      "id": "detection",
+      "label": "Rule or AI alert persisted",
+      "status": "PASS",
+      "summary": "1 persisted alert(s) reference the selected event.",
+      "details": {
+        "matchingAlertCount": 1,
+        "alertTypes": [
+          "ai"
+        ],
+        "ruleNames": []
+      }
+    },
+    {
+      "id": "incident_correlation",
+      "label": "Incident correlated and risk scored",
+      "status": "PASS",
+      "summary": "The tenant-scoped incident, evidence counts, and risk score are consistent.",
+      "details": {
+        "incidentId": "a5445345-8e5b-4bb9-8cca-1f5db6586e9d",
+        "status": "open",
+        "severity": "high",
+        "source": "both",
+        "riskScore": 67.29,
+        "alertCount": 20,
+        "eventCount": 26,
+        "primaryEntity": "112.95.230.3"
+      }
+    },
+    {
+      "id": "immutable_audit",
+      "label": "Immutable incident audit recorded",
+      "status": "PASS",
+      "summary": "The incident creation audit record is present.",
+      "details": {
+        "auditId": "5833a19e-53d5-4d07-83de-f1081bbb0f72",
+        "action": "incident_create",
+        "createdAt": "2026-11-30T05:30:32.828Z"
+      }
+    },
+    {
+      "id": "notification_outbox",
+      "label": "Replay-safe notification queued",
+      "status": "PASS",
+      "summary": "The notification is published.",
+      "details": {
+        "notificationId": "fc1b5b22-9b86-8a71-98ef-6615deca3aae",
+        "type": "INCIDENT_UPDATED",
+        "channel": "incidents:updated",
+        "status": "published",
+        "attemptCount": 1,
+        "publishedAt": "2026-11-30T05:31:10.025Z"
+      }
+    },
+    {
+      "id": "redis_publication",
+      "label": "Redis notification publication verified",
+      "status": "PASS",
+      "summary": "The published outbox row and Redis deduplication marker agree.",
+      "details": {
+        "required": true,
+        "markerMatches": true
+      }
+    },
+    {
+      "id": "collector_heartbeat",
+      "label": "Collector heartbeat recorded",
+      "status": "PASS",
+      "summary": "Collector status is online.",
+      "details": {
+        "required": true,
+        "collectorId": "collector-dev-01",
+        "status": "online",
+        "lastHeartbeatAt": "2026-11-30T05:33:54.888Z",
+        "filesProcessed": 0,
+        "eventsCollected": 1100,
+        "errorsCount": 0
+      }
+    }
+  ],
+  "evidence": {
+    "normalizedEvent": {
+      "eventId": "sha256:02b67f3208d06e91ada4d352b03e2ba1d5f236376a35e2dd3629a38f8e173272",
+      "batchId": "1c74abbf-edda-4d1f-9a75-4d98ed31bafb",
+      "collectorId": "collector-dev-01",
+      "classUid": 3002,
+      "severityId": 3,
+      "schemaValid": true,
+      "ingestedAt": "2026-11-30T05:30:29.199Z",
+      "pipelineDurationMs": null
+    },
+    "verifiedBatch": {
+      "batchId": "1c74abbf-edda-4d1f-9a75-4d98ed31bafb",
+      "collectorId": "collector-dev-01",
+      "canonicalUnsignedSha256": "sha256:5ef5b6917ddaff6ce1e7c7661f7f56096344189c7320c1865ca86e9fc75c0bfc",
+      "eventCount": 1000,
+      "archivedAt": "2026-11-30T05:30:29.199Z"
+    },
+    "aiResult": {
+      "modelName": "isolation_forest_v1",
+      "modelVersion": "v20261029_061230",
+      "anomalyScore": 0.729923,
+      "confidence": 0.6898,
+      "isAnomaly": true,
+      "processingTimeMs": 94,
+      "shapFeatureCount": 20,
+      "createdAt": "2026-11-30T05:30:32.621Z"
+    },
+    "incident": {
+      "id": "a5445345-8e5b-4bb9-8cca-1f5db6586e9d",
+      "status": "open",
+      "severity": "high",
+      "riskScore": 67.29,
+      "source": "both",
+      "alertCount": 20,
+      "eventCount": 26,
+      "primaryEntity": "112.95.230.3",
+      "createdAt": "2026-11-30T05:30:32.828Z"
+    },
+    "alerts": [
+      {
+        "id": "bc4ab2ac-fb93-8756-9f48-9664671c45a2",
+        "type": "ai",
+        "ruleName": null,
+        "anomalyScore": 0.7299,
+        "severity": "high"
+      }
+    ],
+    "timing": {
+      "storedPipelineDurationMs": null,
+      "ingestionToIncidentMs": 3629
+    }
+  }
+}

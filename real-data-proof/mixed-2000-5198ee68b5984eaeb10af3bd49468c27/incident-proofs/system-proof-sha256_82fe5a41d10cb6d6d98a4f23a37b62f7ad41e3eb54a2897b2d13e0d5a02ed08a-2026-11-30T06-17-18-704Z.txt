@@ -1,0 +1,40 @@
+TRIVIKRAMA END-TO-END SIEM PROOF
+================================
+Generated: 2026-11-30T06:17:18.704Z
+Event ID:  sha256:82fe5a41d10cb6d6d98a4f23a37b62f7ad41e3eb54a2897b2d13e0d5a02ed08a
+Selection: explicit
+
+PASS  Evidence event selected
+      Selected event sha256:82fe5a41d10cb6d6d98a4f23a37b62f7ad41e3eb54a2897b2d13e0d5a02ed08a.
+PASS  OCSF event normalized and stored
+      The tenant-scoped normalized OCSF event is present.
+PASS  Signed collector batch verified and archived
+      The verified collector batch and canonical digest are present.
+PASS  AI feature vector extracted
+      All 20 model features are stored and finite.
+PASS  AI inference persisted
+      A contract-valid, non-fallback model result is stored.
+PASS  Rule or AI alert persisted
+      1 persisted alert(s) reference the selected event.
+PASS  Incident correlated and risk scored
+      The tenant-scoped incident, evidence counts, and risk score are consistent.
+PASS  Immutable incident audit recorded
+      The incident creation audit record is present.
+PASS  Replay-safe notification queued
+      The notification is published.
+PASS  Redis notification publication verified
+      The published outbox row and Redis deduplication marker agree.
+PASS  Collector heartbeat recorded
+      Collector status is online.
+
+RESULT SUMMARY
+--------------
+Incident ID:        f3f88ac6-e6ad-4abd-bdea-ba95610c6e81
+Severity:           medium
+Risk score:         42.44
+Detection source:   ai
+AI model:           v20261029_061230
+AI anomaly score:   0.667521
+SHAP features:      20
+
+OVERALL RESULT: PASS

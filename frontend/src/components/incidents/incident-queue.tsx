@@ -48,12 +48,10 @@ export function IncidentQueue() {
   const searchParameters = useSearchParams();
   const searchString = searchParameters.toString();
   const query = useMemo(() => parseIncidentQueueQuery(new URLSearchParams(searchString)), [searchString]);
-  const [searchInput, setSearchInput] = useState(query.search ?? "");
-  const [previousSearch, setPreviousSearch] = useState(query.search);
-  if (previousSearch !== query.search) {
-    setPreviousSearch(query.search);
-    setSearchInput(query.search ?? "");
-  }
+  const [searchDraft, setSearchDraft] = useState({ source: query.search, value: query.search ?? "" });
+  if (searchDraft.source !== query.search) setSearchDraft({ source: query.search, value: query.search ?? "" });
+  const searchInput = searchDraft.source === query.search ? searchDraft.value : query.search ?? "";
+  const setSearchInput = (value: string) => setSearchDraft({ source: query.search, value });
   const { data, loading, refreshing, error, lastUpdated, refresh } = useIncidentQueue(query);
   const handleRealtimeNotification = useCallback(() => void refresh(), [refresh]);
   const realtimeStatus = useIncidentRealtime(handleRealtimeNotification);
@@ -171,7 +169,7 @@ export function IncidentQueue() {
           </div>
         </div>
 
-        {error && !data ? <QueueError message={error} onRetry={() => void refresh(true)} /> : null}
+        {error && !data ? <QueueError message={error} onRetry={() => void refresh()} /> : null}
         {loading && !data ? <QueueSkeleton /> : null}
         {data ? <IncidentTable incidents={data.data} currentUserId={user?.id ?? null} query={query} error={error} onRetry={() => void refresh()} onSort={(sort) => updateQuery({ sort, order: query.sort === sort && query.order === "desc" ? "asc" : "desc" })} /> : null}
         {data ? <QueuePagination query={query} pagination={data.pagination} onPage={(page) => updateQuery({ page }, false)} /> : null}

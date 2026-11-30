@@ -323,6 +323,19 @@ flowchart TD
 | `correlation.max_duration_hours` | `24` | Hard cap — after 24h, force-close and start a new incident |
 | `correlation.extend_on_alert` | `true` | Each new alert extends the window by `time_window_minutes` from the alert's timestamp |
 
+**Implemented temporal clarification (2026-11-29):** Correlation uses normalized
+evidence time separately from alert/inference creation and processing time. A
+single-event AI alert anchors at that event; a multi-event rule anchors at the
+latest referenced event. Activity must fall within 15 minutes in either temporal
+direction, inclusively. Processing order is anchor then stable alert ID.
+Processing-age expiry remains based on incident `created_at` and evaluation time.
+An explicitly approved additional constraint caps the combined evidence span at
+strictly less than 24 hours, including backward extension by out-of-order evidence.
+An indivisible rule whose own evidence spans 24 hours or more is rejected before
+persistence. Missing or invalid referenced evidence is rejected without substituting
+creation time. See the incidents module `ARCHITECTURE.md` and the
+[repair report](incident-correlation-repair-2026-11-29.md) for limits and validation.
+
 **Example: Sliding Window**
 
 ```

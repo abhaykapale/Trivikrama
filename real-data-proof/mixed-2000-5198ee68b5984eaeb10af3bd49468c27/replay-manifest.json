@@ -1,0 +1,15 @@
+﻿{
+    "runId":  "5198ee68b5984eaeb10af3bd49468c27",
+    "preparedAtUtc":  "2026-11-30T06:09:25.3367453Z",
+    "eventCount":  2000,
+    "failedLogins":  1990,
+    "successfulLogins":  10,
+    "sourceIps":  33,
+    "replayFromUtc":  "2026-11-15T03:43:40.0234658Z",
+    "replayToUtc":  "2026-11-16T06:09:25.0234658Z",
+    "originalDurationSeconds":  95145,
+    "inputBytes":  1831965,
+    "inputSha256":  "B1FE78EC14D256F4562055C5512B0117BE0117E46ED85B1DEF2EE4B5BE237798",
+    "baselineCandidateOverlaps":  0,
+    "state":  "prepared-only; not appended"
+}

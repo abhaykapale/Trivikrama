@@ -12,13 +12,14 @@ import type { IUnitOfWork, TransactionContext, TransactionOptions } from "../../
 import type { IJwtService, JwtClaims, SessionRecord, UserRecord } from "../../../src/modules/auth/domain/index.js";
 import { createIncidentCommandDependencies } from "../../../src/modules/incidents/composition/incident-command.dependencies.js";
 import { createIncidentQueryRouter } from "../../../src/modules/incidents/http/incident-query.routes.js";
+import { requirePostgresTestUrl } from "../helpers/isolated-test-connections.js";
 
 const ROLLBACK = new Error("INC-03B expected transaction rollback");
 
 test("INC-03B atomically assigns a same-tenant user and writes immutable audit", async () => {
   if (process.env.NODE_ENV === "production") throw new Error("INC-03B integration tests refuse to run in production.");
   const postgres = createPostgresClient({
-    connectionString: process.env.DATABASE_URL ?? "postgresql://trivikrama_app:trivikrama_app_password@localhost:5432/trivikrama",
+    connectionString: requirePostgresTestUrl(),
     poolMin: 0, poolMax: 2, acquireConnectionTimeoutMs: 5_000,
   });
   let server: Server | null = null;
@@ -140,7 +141,7 @@ function close(server: Server): Promise<void> {
 
 const TEST_CONFIG: AppConfig = {
   server: { port: 3000, nodeEnv: "test", apiPrefix: "/api/v1" },
-  database: { DATABASE_URL: "postgres://example.test/trivikrama", MONGODB_URI: "mongodb://example.test/trivikrama", REDIS_URL: "redis://example.test:6379", postgres: { poolMin: 1, poolMax: 2, connectionTimeoutMs: 5000, queryTimeoutMs: 30000 }, mongodb: { poolSize: 2, serverSelectionTimeoutMs: 5000 }, redis: { keyPrefix: "trivikrama-test" } },
+  database: { DATABASE_URL: "unused-auth-test-configuration", MONGODB_URI: "unused-auth-test-configuration", REDIS_URL: "unused-auth-test-configuration", postgres: { poolMin: 1, poolMax: 2, connectionTimeoutMs: 5000, queryTimeoutMs: 30000 }, mongodb: { poolSize: 2, serverSelectionTimeoutMs: 5000 }, redis: { keyPrefix: "trivikrama-test" } },
   jwt: { algorithm: "HS256", secret: "test-jwt-secret-that-is-long-enough-for-inc-03b-integration", accessTokenExpiry: "1h", refreshWindow: "5m", maxSessionDuration: "7d", issuer: "ai-siem", cookie: { name: "siem_token", httpOnly: true, secure: true, sameSite: "strict" } },
   auth: { bcryptRounds: 12, lockoutAttempts: 5, lockoutMinutes: 15, rateLimitPerMinute: 10 },
   security: { bcryptSaltRounds: 12, collectorHmacSecret: "collector-hmac-secret-for-inc-03b-integration" },

@@ -1,0 +1,121 @@
+[
+  {
+    "check": "backend readiness",
+    "status": 200,
+    "dependencies": {
+      "postgres": {
+        "status": "UP",
+        "latencyMs": 2
+      },
+      "mongodb": {
+        "status": "UP",
+        "latencyMs": 2
+      },
+      "redis": {
+        "status": "UP",
+        "latencyMs": 1
+      }
+    },
+    "health": "UP"
+  },
+  {
+    "check": "AI health",
+    "status": 200,
+    "modelLoaded": true,
+    "health": "healthy"
+  },
+  {
+    "check": "AI model metadata",
+    "status": 200,
+    "metadataPresent": true
+  },
+  {
+    "check": "anonymous /auth/me",
+    "status": 401
+  },
+  {
+    "check": "anonymous /ai-insights/overview",
+    "status": 401
+  },
+  {
+    "check": "anonymous /ai-insights/anomalies",
+    "status": 401
+  },
+  {
+    "check": "anonymous /collector/status",
+    "status": 401
+  },
+  {
+    "check": "anonymous /collector/quarantine",
+    "status": 401
+  },
+  {
+    "check": "anonymous /audit",
+    "status": 401
+  },
+  {
+    "check": "anonymous /config",
+    "status": 401
+  },
+  {
+    "check": "anonymous /users",
+    "status": 401
+  },
+  {
+    "check": "anonymous /assets",
+    "status": 401
+  },
+  {
+    "check": "anonymous /rules",
+    "status": 401
+  },
+  {
+    "check": "frontend /login",
+    "status": 200,
+    "redirect": null,
+    "frameOptions": "DENY",
+    "noSniff": "nosniff"
+  },
+  {
+    "check": "frontend /ai-insights",
+    "status": 307,
+    "redirect": "/login?next=%2Fai-insights",
+    "frameOptions": "DENY",
+    "noSniff": "nosniff"
+  },
+  {
+    "check": "frontend /assets",
+    "status": 307,
+    "redirect": "/login?next=%2Fassets",
+    "frameOptions": "DENY",
+    "noSniff": "nosniff"
+  },
+  {
+    "check": "frontend /audit",
+    "status": 307,
+    "redirect": "/login?next=%2Faudit",
+    "frameOptions": "DENY",
+    "noSniff": "nosniff"
+  },
+  {
+    "check": "frontend /collector",
+    "status": 307,
+    "redirect": "/login?next=%2Fcollector",
+    "frameOptions": "DENY",
+    "noSniff": "nosniff"
+  },
+  {
+    "check": "frontend /settings",
+    "status": 307,
+    "redirect": "/login?next=%2Fsettings",
+    "frameOptions": "DENY",
+    "noSniff": "nosniff"
+  },
+  {
+    "check": "frontend /settings/users",
+    "status": 307,
+    "redirect": "/login?next=%2Fsettings%2Fusers",
+    "frameOptions": "DENY",
+    "noSniff": "nosniff"
+  }
+]

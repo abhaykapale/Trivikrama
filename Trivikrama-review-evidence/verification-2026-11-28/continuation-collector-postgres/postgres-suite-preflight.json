@@ -1,0 +1,1798 @@
+[
+  {
+    "file": "assets/asset-01a-asset-inventory.integration.test.ts",
+    "connections": [
+      {
+        "line": 13,
+        "text": "connectionString: process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL ?? \"<redacted-uri>\","
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 29,
+        "text": ".delete();"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 17,
+        "text": "const suffix = randomUUID();"
+      },
+      {
+        "line": 18,
+        "text": "const orgId = `asset-01a-${suffix}`;"
+      },
+      {
+        "line": 19,
+        "text": "const otherOrgId = `asset-01a-other-${suffix}`;"
+      },
+      {
+        "line": 20,
+        "text": "const actorId = randomUUID();"
+      },
+      {
+        "line": 44,
+        "text": "const foreign = await repositories.assets.create({ name: \"foreign-host\", assetType: \"server\", orgId: otherOrgId });"
+      }
+    ]
+  },
+  {
+    "file": "audit/audit-01a-audit-investigation.integration.test.ts",
+    "connections": [
+      {
+        "line": 10,
+        "text": "const postgres = createPostgresClient({ connectionString: process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL ?? \"<redacted-uri>\", poolMin: 0, poolMax: 2 });"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 14,
+        "text": "context.after(async () => { try { await transaction.rollback(); } finally { await closePostgres(postgres); } });"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 12,
+        "text": "const now = new Date(); const orgId = `audit-01a-${randomUUID()}`; const otherOrgId = `audit-01a-other-${randomUUID()}`;"
+      },
+      {
+        "line": 13,
+        "text": "const ids = [randomUUID(), randomUUID(), randomUUID()];"
+      }
+    ]
+  },
+  {
+    "file": "auth/be01b-postgres-session-validator.integration.ts",
+    "connections": [
+      {
+        "line": 34,
+        "text": "if (!env.database.DATABASE_URL) {"
+      },
+      {
+        "line": 35,
+        "text": "throw new Error(\"DATABASE_URL is required for BE-01B integration tests.\");"
+      },
+      {
+        "line": 40,
+        "text": "connection: env.database.DATABASE_URL,"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 119,
+        "text": ".delete();"
+      },
+      {
+        "line": 121,
+        "text": "await knex(\"users\").where(\"org_id\", orgId).delete();"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 47,
+        "text": "const orgId = `be01b_test_${Date.now()}`;"
+      }
+    ]
+  },
+  {
+    "file": "collector-monitoring/be-cmon-01a-http.integration.test.ts",
+    "connections": [
+      {
+        "line": 41,
+        "text": "connectionString:"
+      },
+      {
+        "line": 42,
+        "text": "process.env.DATABASE_URL ??"
+      },
+      {
+        "line": 83,
+        "text": "redisUrl: process.env.REDIS_URL ?? \"<redacted-uri>\","
+      },
+      {
+        "line": 240,
+        "text": "DATABASE_URL: \"<redacted-uri>\","
+      },
+      {
+        "line": 241,
+        "text": "MONGODB_URI: \"<redacted-uri>\","
+      },
+      {
+        "line": 242,
+        "text": "REDIS_URL: \"<redacted-uri>\","
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 171,
+        "text": ".delete()"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 35,
+        "text": "const suffix = randomUUID();"
+      },
+      {
+        "line": 38,
+        "text": "const visibleOrgId = `be-cmon-01a-org-${suffix}`;"
+      },
+      {
+        "line": 39,
+        "text": "const hiddenOrgId = `be-cmon-01a-other-${suffix}`;"
+      },
+      {
+        "line": 111,
+        "text": "id: randomUUID(),"
+      }
+    ]
+  },
+  {
+    "file": "configuration/config-01a-configuration.integration.test.ts",
+    "connections": [
+      {
+        "line": 11,
+        "text": "const postgres = createPostgresClient({ connectionString: process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL ?? \"<redacted-uri>\", poolMin: 0, poolMax: 2 });"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 14,
+        "text": "context.after(async () => { try { await transaction.rollback(); } finally { await closePostgres(postgres); } });"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 13,
+        "text": "const suffix = randomUUID(); const actorId = randomUUID(); const orgId = `config-01a-${suffix}`;"
+      }
+    ]
+  },
+  {
+    "file": "dashboard/dash-01a-dashboard-analytics.integration.test.ts",
+    "connections": [
+      {
+        "line": 18,
+        "text": "const postgres = createPostgresClient({ connectionString: process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL ?? \"<redacted-uri>\", poolMin: 0, poolMax: 2 });"
+      },
+      {
+        "line": 20,
+        "text": "await connectMongoDb(mongo, { uri: process.env.TEST_MONGODB_URI ?? process.env.MONGODB_URI ?? \"<redacted-uri>\", maxPoolSize: 2, serverSelectionTimeoutMs: 5_000 });"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 29,
+        "text": "await eventCollection.deleteMany({ org_id: { $in: [orgId, otherOrgId] } });"
+      },
+      {
+        "line": 30,
+        "text": "await postgres(\"public.alerts\").whereIn(\"org_id\", [orgId, otherOrgId]).delete();"
+      },
+      {
+        "line": 31,
+        "text": "await postgres(\"public.incidents\").whereIn(\"org_id\", [orgId, otherOrgId]).delete();"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 21,
+        "text": "const suffix = randomUUID();"
+      },
+      {
+        "line": 22,
+        "text": "const orgId = `dash-01a-${suffix}`;"
+      },
+      {
+        "line": 23,
+        "text": "const otherOrgId = `dash-01a-other-${suffix}`;"
+      },
+      {
+        "line": 35,
+        "text": "const incidentIds = [randomUUID(), randomUUID(), randomUUID()];"
+      },
+      {
+        "line": 40,
+        "text": "incident(randomUUID(), otherOrgId, \"open\", \"critical\", \"foreign-host\", new Date(\"2026-10-27T11:20:00.000Z\")),"
+      },
+      {
+        "line": 43,
+        "text": "alert(randomUUID(), orgId, \"rule\", new Date(\"2026-10-27T11:20:00.000Z\")),"
+      },
+      {
+        "line": 44,
+        "text": "alert(randomUUID(), orgId, \"ai\", new Date(\"2026-10-27T11:30:00.000Z\")),"
+      },
+      {
+        "line": 45,
+        "text": "alert(randomUUID(), otherOrgId, \"ai\", new Date(\"2026-10-27T11:40:00.000Z\")),"
+      }
+    ]
+  },
+  {
+    "file": "detection/be-det-01b-postgres-rule-loading.integration.test.ts",
+    "connections": [
+      {
+        "line": 25,
+        "text": "connectionString:"
+      },
+      {
+        "line": 26,
+        "text": "process.env.TEST_DATABASE_URL ??"
+      },
+      {
+        "line": 27,
+        "text": "process.env.DATABASE_URL ??"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 37,
+        "text": "await postgres(\"public.rules\").whereIn(\"org_id\", [visibleOrg, hiddenOrg]).delete();"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 21,
+        "text": "const suffix = randomUUID();"
+      }
+    ]
+  },
+  {
+    "file": "detection/be-det-01e-alert-persistence.integration.test.ts",
+    "connections": [
+      {
+        "line": 26,
+        "text": "connectionString:"
+      },
+      {
+        "line": 27,
+        "text": "process.env.TEST_DATABASE_URL ??"
+      },
+      {
+        "line": 28,
+        "text": "process.env.DATABASE_URL ??"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 39,
+        "text": "await postgres(\"public.alerts\").where(\"org_id\", orgId).delete();"
+      },
+      {
+        "line": 40,
+        "text": "await postgres(\"public.rules\").where(\"org_id\", orgId).delete();"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 23,
+        "text": "const suffix = randomUUID();"
+      },
+      {
+        "line": 24,
+        "text": "const orgId = `be-det-01e-${suffix}`;"
+      }
+    ]
+  },
+  {
+    "file": "detection/be-det-01f-ingestion-detection.integration.test.ts",
+    "connections": [
+      {
+        "line": 25,
+        "text": "connectionString:"
+      },
+      {
+        "line": 26,
+        "text": "process.env.TEST_DATABASE_URL ??"
+      },
+      {
+        "line": 27,
+        "text": "process.env.DATABASE_URL ??"
+      },
+      {
+        "line": 33,
+        "text": "const redis = new Redis(process.env.REDIS_URL ?? \"<redacted-uri>\", {"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 45,
+        "text": "if (keys.length > 0) await redis.del(...keys).catch(() => undefined);"
+      },
+      {
+        "line": 46,
+        "text": "await postgres(\"public.alerts\").where(\"org_id\", orgId).delete();"
+      },
+      {
+        "line": 47,
+        "text": "await postgres(\"public.rules\").where(\"org_id\", orgId).delete();"
+      },
+      {
+        "line": 49,
+        "text": "redis.disconnect();"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 21,
+        "text": "const suffix = randomUUID();"
+      },
+      {
+        "line": 22,
+        "text": "const orgId = `be-det-01f-${suffix}`;"
+      }
+    ]
+  },
+  {
+    "file": "detection/rule-02a-rule-query.integration.test.ts",
+    "connections": [
+      {
+        "line": 11,
+        "text": "connectionString: process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL ?? \"<redacted-uri>\","
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 23,
+        "text": "await postgres(\"public.alerts\").whereIn(\"org_id\", [orgId, otherOrgId]).delete();"
+      },
+      {
+        "line": 24,
+        "text": "await postgres(\"public.rules\").whereIn(\"org_id\", [orgId, otherOrgId]).delete();"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 15,
+        "text": "const suffix = randomUUID();"
+      },
+      {
+        "line": 16,
+        "text": "const orgId = `rule-02a-${suffix}`;"
+      },
+      {
+        "line": 17,
+        "text": "const otherOrgId = `rule-02a-other-${suffix}`;"
+      },
+      {
+        "line": 18,
+        "text": "const visibleId = randomUUID();"
+      },
+      {
+        "line": 19,
+        "text": "const hiddenId = randomUUID();"
+      },
+      {
+        "line": 37,
+        "text": "alertRow(randomUUID(), visibleId, orgId, firstTriggeredAt),"
+      },
+      {
+        "line": 38,
+        "text": "alertRow(randomUUID(), visibleId, orgId, lastTriggeredAt),"
+      }
+    ]
+  },
+  {
+    "file": "detection/rule-02b-rule-creation.integration.test.ts",
+    "connections": [
+      {
+        "line": 15,
+        "text": "connectionString: process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL ?? \"<redacted-uri>\","
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 29,
+        "text": "await postgres(\"public.rules\").where(\"org_id\", orgId).delete();"
+      },
+      {
+        "line": 94,
+        "text": "sigmaId: \"rule-02b-rollback\","
+      },
+      {
+        "line": 100,
+        "text": "yamlContent: ruleYaml(\"rule-02b-rollback\", \"Rollback Rule\"),"
+      },
+      {
+        "line": 109,
+        "text": "throw new Error(\"force rollback after rule insert\");"
+      },
+      {
+        "line": 111,
+        "text": "/force rollback/u,"
+      },
+      {
+        "line": 113,
+        "text": "assert.equal(await repositories.rules.findBySigmaId(\"rule-02b-rollback\", orgId), null);"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 19,
+        "text": "const suffix = randomUUID();"
+      },
+      {
+        "line": 20,
+        "text": "const orgId = `rule-02b-${suffix}`;"
+      },
+      {
+        "line": 21,
+        "text": "const actorId = randomUUID();"
+      }
+    ]
+  },
+  {
+    "file": "detection/rule-02c-rule-commands.integration.test.ts",
+    "connections": [
+      {
+        "line": 16,
+        "text": "connectionString: process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL ?? \"<redacted-uri>\","
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 33,
+        "text": "await postgres(\"public.rules\").where(\"org_id\", orgId).delete();"
+      },
+      {
+        "line": 84,
+        "text": "const rollbackDisable = new ChangeRuleStatusUseCase({"
+      },
+      {
+        "line": 89,
+        "text": "throw new Error(\"force rollback after status and audit writes\");"
+      },
+      {
+        "line": 96,
+        "text": "() => rollbackDisable.execute({ orgId, ruleId, actor }),"
+      },
+      {
+        "line": 97,
+        "text": "/force rollback/u,"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 20,
+        "text": "const suffix = randomUUID();"
+      },
+      {
+        "line": 21,
+        "text": "const orgId = `rule-02c-${suffix}`;"
+      },
+      {
+        "line": 22,
+        "text": "const otherOrgId = `rule-02c-other-${suffix}`;"
+      },
+      {
+        "line": 23,
+        "text": "const actorId = randomUUID();"
+      },
+      {
+        "line": 24,
+        "text": "const ruleId = randomUUID();"
+      },
+      {
+        "line": 25,
+        "text": "const conflictRuleId = randomUUID();"
+      }
+    ]
+  },
+  {
+    "file": "detection/rule-02d-rule-operations.integration.test.ts",
+    "connections": [
+      {
+        "line": 23,
+        "text": "connectionString: process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL ?? \"<redacted-uri>\","
+      },
+      {
+        "line": 29,
+        "text": "uri: process.env.TEST_MONGODB_URI ?? process.env.MONGODB_URI ?? \"<redacted-uri>\","
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 45,
+        "text": "await eventsCollection.deleteMany({"
+      },
+      {
+        "line": 51,
+        "text": "await postgres(\"public.rules\").where(\"org_id\", orgId).delete();"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 34,
+        "text": "const suffix = randomUUID();"
+      },
+      {
+        "line": 35,
+        "text": "const orgId = `rule-02d-${suffix}`;"
+      },
+      {
+        "line": 36,
+        "text": "const otherOrgId = `rule-02d-other-${suffix}`;"
+      },
+      {
+        "line": 37,
+        "text": "const actorId = randomUUID();"
+      },
+      {
+        "line": 38,
+        "text": "const archiveRuleId = randomUUID();"
+      },
+      {
+        "line": 39,
+        "text": "const dryRunRuleId = randomUUID();"
+      }
+    ]
+  },
+  {
+    "file": "incidents/inc-02a-incident-query.integration.test.ts",
+    "connections": [
+      {
+        "line": 41,
+        "text": "connectionString:"
+      },
+      {
+        "line": 42,
+        "text": "process.env.DATABASE_URL ??"
+      },
+      {
+        "line": 241,
+        "text": "DATABASE_URL: \"<redacted-uri>\","
+      },
+      {
+        "line": 242,
+        "text": "MONGODB_URI: \"<redacted-uri>\","
+      },
+      {
+        "line": 243,
+        "text": "REDIS_URL: \"<redacted-uri>\","
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 152,
+        "text": ".delete()"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 34,
+        "text": "const visibleHighId = randomUUID();"
+      },
+      {
+        "line": 35,
+        "text": "const visibleMediumId = randomUUID();"
+      },
+      {
+        "line": 36,
+        "text": "const hiddenId = randomUUID();"
+      },
+      {
+        "line": 37,
+        "text": "const userId = randomUUID();"
+      },
+      {
+        "line": 38,
+        "text": "const visibleOrgId = `inc-02a-visible-${randomUUID()}`;"
+      },
+      {
+        "line": 39,
+        "text": "const hiddenOrgId = `inc-02a-hidden-${randomUUID()}`;"
+      },
+      {
+        "line": 178,
+        "text": "jti: `inc-02a-jwt-${randomUUID()}`,"
+      },
+      {
+        "line": 196,
+        "text": "id: randomUUID(),"
+      }
+    ]
+  },
+  {
+    "file": "incidents/inc-02b-incident-timeline.integration.test.ts",
+    "connections": [
+      {
+        "line": 55,
+        "text": "connectionString:"
+      },
+      {
+        "line": 56,
+        "text": "process.env.DATABASE_URL ??"
+      },
+      {
+        "line": 70,
+        "text": "process.env.MONGODB_URI ??"
+      },
+      {
+        "line": 377,
+        "text": "DATABASE_URL: \"<redacted-uri>\","
+      },
+      {
+        "line": 378,
+        "text": "MONGODB_URI: \"<redacted-uri>\","
+      },
+      {
+        "line": 379,
+        "text": "REDIS_URL: \"<redacted-uri>\","
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 38,
+        "text": "const ROLLBACK = new Error(\"INC-02B expected transaction rollback\");"
+      },
+      {
+        "line": 290,
+        "text": ".deleteMany({ event_id: eventId })"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 45,
+        "text": "const incidentId = randomUUID();"
+      },
+      {
+        "line": 46,
+        "text": "const hiddenIncidentId = randomUUID();"
+      },
+      {
+        "line": 47,
+        "text": "const alertId = randomUUID();"
+      },
+      {
+        "line": 48,
+        "text": "const auditId = randomUUID();"
+      },
+      {
+        "line": 49,
+        "text": "const userId = randomUUID();"
+      },
+      {
+        "line": 50,
+        "text": "const eventId = `inc-02b-event-${randomUUID()}`;"
+      },
+      {
+        "line": 51,
+        "text": "const visibleOrgId = `inc-02b-visible-${randomUUID()}`;"
+      },
+      {
+        "line": 52,
+        "text": "const hiddenOrgId = `inc-02b-hidden-${randomUUID()}`;"
+      },
+      {
+        "line": 305,
+        "text": "jti: `inc-02b-jwt-${randomUUID()}`,"
+      },
+      {
+        "line": 321,
+        "text": "id: randomUUID(),"
+      }
+    ]
+  },
+  {
+    "file": "incidents/inc-02d-incident-context.integration.test.ts",
+    "connections": [
+      {
+        "line": 57,
+        "text": "connectionString:"
+      },
+      {
+        "line": 58,
+        "text": "process.env.DATABASE_URL ??"
+      },
+      {
+        "line": 323,
+        "text": "DATABASE_URL: \"<redacted-uri>\","
+      },
+      {
+        "line": 324,
+        "text": "MONGODB_URI: \"<redacted-uri>\","
+      },
+      {
+        "line": 325,
+        "text": "REDIS_URL: \"<redacted-uri>\","
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 31,
+        "text": "const ROLLBACK = new Error(\"INC-02D expected transaction rollback\");"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 38,
+        "text": "const currentId = randomUUID();"
+      },
+      {
+        "line": 39,
+        "text": "const previousId = randomUUID();"
+      },
+      {
+        "line": 40,
+        "text": "const oldId = randomUUID();"
+      },
+      {
+        "line": 41,
+        "text": "const foreignId = randomUUID();"
+      },
+      {
+        "line": 42,
+        "text": "const userId = randomUUID();"
+      },
+      {
+        "line": 43,
+        "text": "const visibleOrgId = `inc-02d-visible-${randomUUID()}`;"
+      },
+      {
+        "line": 44,
+        "text": "const foreignOrgId = `inc-02d-hidden-${randomUUID()}`;"
+      },
+      {
+        "line": 45,
+        "text": "const host = `inc-02d-host-${randomUUID()}`;"
+      },
+      {
+        "line": 248,
+        "text": "jti: `inc-02d-jwt-${randomUUID()}`,"
+      },
+      {
+        "line": 264,
+        "text": "id: randomUUID(),"
+      }
+    ]
+  },
+  {
+    "file": "incidents/inc-03a-incident-status.integration.test.ts",
+    "connections": [
+      {
+        "line": 42,
+        "text": "connectionString:"
+      },
+      {
+        "line": 43,
+        "text": "process.env.DATABASE_URL ??"
+      },
+      {
+        "line": 274,
+        "text": "DATABASE_URL: \"<redacted-uri>\","
+      },
+      {
+        "line": 275,
+        "text": "MONGODB_URI: \"<redacted-uri>\","
+      },
+      {
+        "line": 276,
+        "text": "REDIS_URL: \"<redacted-uri>\","
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 34,
+        "text": "const ROLLBACK = new Error(\"INC-03A expected transaction rollback\");"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 56,
+        "text": "const orgId = `inc-03a-visible-${randomUUID()}`;"
+      },
+      {
+        "line": 57,
+        "text": "const foreignOrgId = `inc-03a-hidden-${randomUUID()}`;"
+      },
+      {
+        "line": 58,
+        "text": "const userId = randomUUID();"
+      },
+      {
+        "line": 59,
+        "text": "const incidentId = randomUUID();"
+      },
+      {
+        "line": 60,
+        "text": "const foreignIncidentId = randomUUID();"
+      },
+      {
+        "line": 64,
+        "text": "username: `inc-03a-${randomUUID()}`,"
+      },
+      {
+        "line": 65,
+        "text": "email: `inc-03a-${randomUUID()}@example.test`,"
+      },
+      {
+        "line": 217,
+        "text": "jti: `inc-03a-jwt-${randomUUID()}`,"
+      },
+      {
+        "line": 233,
+        "text": "id: randomUUID(),"
+      }
+    ]
+  },
+  {
+    "file": "incidents/inc-03b-incident-assignment.integration.test.ts",
+    "connections": [
+      {
+        "line": 21,
+        "text": "connectionString: process.env.DATABASE_URL ?? \"<redacted-uri>\","
+      },
+      {
+        "line": 143,
+        "text": "database: { DATABASE_URL: \"<redacted-uri>\", MONGODB_URI: \"<redacted-uri>\", REDIS_URL: \"<redacted-uri>\", postgres: { poolMin: 1, poolMax: 2, connectionTimeoutMs: 5000, queryTimeoutMs: 30000 }, mongodb: { poolSize: 2, serverSelectionTimeoutMs: 5000 }, redis: { keyPrefix: \"trivikrama-test\" } },"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 16,
+        "text": "const ROLLBACK = new Error(\"INC-03B expected transaction rollback\");"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 30,
+        "text": "const orgId = `inc-03b-visible-${randomUUID()}`;"
+      },
+      {
+        "line": 31,
+        "text": "const foreignOrgId = `inc-03b-hidden-${randomUUID()}`;"
+      },
+      {
+        "line": 32,
+        "text": "const actorId = randomUUID();"
+      },
+      {
+        "line": 33,
+        "text": "const assigneeId = randomUUID();"
+      },
+      {
+        "line": 34,
+        "text": "const foreignAssigneeId = randomUUID();"
+      },
+      {
+        "line": 35,
+        "text": "const incidentId = randomUUID();"
+      },
+      {
+        "line": 37,
+        "text": "id: actorId, username: `inc-03b-actor-${randomUUID()}`,"
+      },
+      {
+        "line": 38,
+        "text": "email: `inc-03b-actor-${randomUUID()}@example.test`, passwordHash: \"hash\","
+      },
+      {
+        "line": 42,
+        "text": "id: assigneeId, username: `inc-03b-assignee-${randomUUID()}`,"
+      },
+      {
+        "line": 43,
+        "text": "email: `inc-03b-assignee-${randomUUID()}@example.test`, passwordHash: \"hash\","
+      },
+      {
+        "line": 47,
+        "text": "id: foreignAssigneeId, username: `inc-03b-foreign-${randomUUID()}`,"
+      },
+      {
+        "line": 48,
+        "text": "email: `inc-03b-foreign-${randomUUID()}@example.test`, passwordHash: \"hash\","
+      },
+      {
+        "line": 122,
+        "text": "this.claims = { sub: userId, username: \"inc-03b-engineer\", role: \"security_engineer\", jti: `inc-03b-${randomUUID()}`, iat: now, exp: now + 3600, iss: \"ai-siem\" };"
+      },
+      {
+        "line": 129,
+        "text": "return { id: randomUUID(), userId, jwtId, ipAddress: \"127.0.0.1\", userAgent: \"inc-03b-integration\", expiresAt: new Date(Date.now() + 60_000), createdAt: new Date(), revokedAt: null };"
+      }
+    ]
+  },
+  {
+    "file": "incidents/inc-03c-incident-notes.integration.test.ts",
+    "connections": [
+      {
+        "line": 42,
+        "text": "connectionString:"
+      },
+      {
+        "line": 43,
+        "text": "process.env.DATABASE_URL ??"
+      },
+      {
+        "line": 282,
+        "text": "DATABASE_URL: \"<redacted-uri>\","
+      },
+      {
+        "line": 283,
+        "text": "MONGODB_URI: \"<redacted-uri>\","
+      },
+      {
+        "line": 284,
+        "text": "REDIS_URL: \"<redacted-uri>\","
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 34,
+        "text": "const ROLLBACK = new Error(\"INC-03C expected transaction rollback\");"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 56,
+        "text": "const orgId = `inc-03c-visible-${randomUUID()}`;"
+      },
+      {
+        "line": 57,
+        "text": "const foreignOrgId = `inc-03c-hidden-${randomUUID()}`;"
+      },
+      {
+        "line": 58,
+        "text": "const actorId = randomUUID();"
+      },
+      {
+        "line": 59,
+        "text": "const incidentId = randomUUID();"
+      },
+      {
+        "line": 60,
+        "text": "const foreignIncidentId = randomUUID();"
+      },
+      {
+        "line": 63,
+        "text": "username: `inc-03c-analyst-${randomUUID()}`,"
+      },
+      {
+        "line": 64,
+        "text": "email: `inc-03c-analyst-${randomUUID()}@example.test`,"
+      },
+      {
+        "line": 225,
+        "text": "jti: `inc-03c-${randomUUID()}`,"
+      },
+      {
+        "line": 241,
+        "text": "id: randomUUID(),"
+      }
+    ]
+  },
+  {
+    "file": "incidents/inc-03d-incident-resolution.integration.test.ts",
+    "connections": [
+      {
+        "line": 22,
+        "text": "connectionString: process.env.DATABASE_URL ?? \"<redacted-uri>\","
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 17,
+        "text": "const ROLLBACK = new Error(\"INC-03D expected transaction rollback\");"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 31,
+        "text": "const orgId = `inc-03d-visible-${randomUUID()}`;"
+      },
+      {
+        "line": 32,
+        "text": "const foreignOrgId = `inc-03d-hidden-${randomUUID()}`;"
+      },
+      {
+        "line": 33,
+        "text": "const actorId = randomUUID();"
+      },
+      {
+        "line": 34,
+        "text": "const incidentId = randomUUID();"
+      },
+      {
+        "line": 35,
+        "text": "const foreignIncidentId = randomUUID();"
+      },
+      {
+        "line": 37,
+        "text": "id: actorId, username: `inc-03d-analyst-${randomUUID()}`,"
+      },
+      {
+        "line": 38,
+        "text": "email: `inc-03d-analyst-${randomUUID()}@example.test`, passwordHash: \"not-a-real-password-hash\","
+      },
+      {
+        "line": 134,
+        "text": "this.claims = { sub: userId, username: \"inc-03d-analyst\", role: \"soc_analyst\", jti: `inc-03d-${randomUUID()}`, iat: now, exp: now + 3600, iss: \"ai-siem\" };"
+      },
+      {
+        "line": 141,
+        "text": "return { id: randomUUID(), userId, jwtId, ipAddress: \"127.0.0.1\", userAgent: \"inc-03d-integration\", expiresAt: new Date(Date.now() + 60_000), createdAt: new Date(), revokedAt: null };"
+      }
+    ]
+  },
+  {
+    "file": "ingestion/be-ing-01f-heartbeat-persistence.integration.test.ts",
+    "connections": [
+      {
+        "line": 20,
+        "text": "connectionString:"
+      },
+      {
+        "line": 21,
+        "text": "process.env.DATABASE_URL ??"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 31,
+        "text": "await postgres(\"monitor.collector_status\").where(\"collector_id\", collectorId).delete();"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 2,
+        "text": "import { randomUUID } from \"node:crypto\";"
+      },
+      {
+        "line": 18,
+        "text": "const collectorId = `be-ing-01f-${randomUUID()}`;"
+      }
+    ]
+  },
+  {
+    "file": "repositories/be-01a-auth-repository-capabilities.integration.ts",
+    "connections": [
+      {
+        "line": 31,
+        "text": "process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL;"
+      },
+      {
+        "line": 34,
+        "text": "throw new Error(\"TEST_DATABASE_URL or DATABASE_URL is required.\");"
+      },
+      {
+        "line": 38,
+        "text": "connectionString: databaseUrl,"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 116,
+        "text": "await cleanup(context).catch(() => undefined);"
+      },
+      {
+        "line": 421,
+        "text": "await postgres(\"audit.audit_logs\").where(\"id\", loginFailed.id).delete();"
+      },
+      {
+        "line": 544,
+        "text": "const rollbackUser = await createTestUser(repositories, orgId, \"uow-rollback\");"
+      },
+      {
+        "line": 545,
+        "text": "await repositories.users.incrementFailedLoginCount(rollbackUser.id);"
+      },
+      {
+        "line": 546,
+        "text": "await repositories.users.incrementFailedLoginCount(rollbackUser.id);"
+      },
+      {
+        "line": 547,
+        "text": "const beforeRollback = await repositories.users.findById(rollbackUser.id);"
+      },
+      {
+        "line": 550,
+        "text": "const rollbackJwtId = `be01a-rollback-${crypto.randomUUID()}`;"
+      },
+      {
+        "line": 551,
+        "text": "const rollbackAuditId = crypto.randomUUID();"
+      },
+      {
+        "line": 556,
+        "text": "await transactional.users.resetLoginFailures(rollbackUser.id);"
+      },
+      {
+        "line": 557,
+        "text": "await transactional.users.markLastLogin(rollbackUser.id, new Date());"
+      },
+      {
+        "line": 559,
+        "text": "userId: rollbackUser.id,"
+      },
+      {
+        "line": 560,
+        "text": "jwtId: rollbackJwtId,"
+      },
+      {
+        "line": 564,
+        "text": "id: rollbackAuditId,"
+      },
+      {
+        "line": 567,
+        "text": "actorUsername: rollbackUser.username,"
+      },
+      {
+        "line": 568,
+        "text": "actorRole: rollbackUser.role,"
+      },
+      {
+        "line": 570,
+        "text": "targetId: rollbackUser.id,"
+      },
+      {
+        "line": 571,
+        "text": "details: { outcome: \"must_rollback\" },"
+      },
+      {
+        "line": 575,
+        "text": "throw new Error(\"BE-01A forced rollback\");"
+      },
+      {
+        "line": 577,
+        "text": "/BE-01A forced rollback/u,"
+      },
+      {
+        "line": 580,
+        "text": "const afterRollback = await repositories.users.findById(rollbackUser.id);"
+      },
+      {
+        "line": 587,
+        "text": "assert.equal(await repositories.sessions.findByJwtId(rollbackJwtId), null);"
+      },
+      {
+        "line": 588,
+        "text": "assert.equal(await repositories.audit.findById(rollbackAuditId), null);"
+      },
+      {
+        "line": 593,
+        "text": "\"uow-failed-login-rollback\","
+      },
+      {
+        "line": 619,
+        "text": "details: { outcome: \"must_rollback\" },"
+      },
+      {
+        "line": 623,
+        "text": "throw new Error(\"BE-01A forced failed-login rollback\");"
+      },
+      {
+        "line": 625,
+        "text": "/BE-01A forced failed-login rollback/u,"
+      },
+      {
+        "line": 656,
+        "text": "async function cleanup({ postgres, orgId }: TestContext): Promise<void> {"
+      },
+      {
+        "line": 663,
+        "text": ".delete();"
+      },
+      {
+        "line": 664,
+        "text": "await transaction(\"public.users\").where(\"org_id\", orgId).delete();"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 17,
+        "text": "const TEST_ORG_PREFIX = \"be01a-test\";"
+      },
+      {
+        "line": 57,
+        "text": "orgId: `${TEST_ORG_PREFIX}-${crypto.randomUUID()}`,"
+      },
+      {
+        "line": 254,
+        "text": "const oldJwtId = `be01a-old-${crypto.randomUUID()}`;"
+      },
+      {
+        "line": 255,
+        "text": "const newJwtId = `be01a-new-${crypto.randomUUID()}`;"
+      },
+      {
+        "line": 288,
+        "text": "`be01a-replay-${crypto.randomUUID()}`,"
+      },
+      {
+        "line": 292,
+        "text": "const raceOldJwtId = `be01a-race-old-${crypto.randomUUID()}`;"
+      },
+      {
+        "line": 294,
+        "text": "`be01a-race-new-${crypto.randomUUID()}`,"
+      },
+      {
+        "line": 295,
+        "text": "`be01a-race-new-${crypto.randomUUID()}`,"
+      },
+      {
+        "line": 345,
+        "text": "`be01a-after-revoke-${crypto.randomUUID()}`,"
+      },
+      {
+        "line": 349,
+        "text": "const expiredJwtId = `be01a-expired-${crypto.randomUUID()}`;"
+      },
+      {
+        "line": 362,
+        "text": "`be01a-expired-rotation-${crypto.randomUUID()}`,"
+      },
+      {
+        "line": 405,
+        "text": "targetId: `be01a-session-${crypto.randomUUID()}`,"
+      },
+      {
+        "line": 452,
+        "text": "const successfulJwtId = `be01a-success-${crypto.randomUUID()}`;"
+      },
+      {
+        "line": 453,
+        "text": "const successfulAuditId = crypto.randomUUID();"
+      },
+      {
+        "line": 504,
+        "text": "const failedAuditId = crypto.randomUUID();"
+      },
+      {
+        "line": 550,
+        "text": "const rollbackJwtId = `be01a-rollback-${crypto.randomUUID()}`;"
+      },
+      {
+        "line": 551,
+        "text": "const rollbackAuditId = crypto.randomUUID();"
+      },
+      {
+        "line": 599,
+        "text": "const failedRollbackAuditId = crypto.randomUUID();"
+      },
+      {
+        "line": 644,
+        "text": "const unique = crypto.randomUUID();"
+      }
+    ]
+  },
+  {
+    "file": "repositories/mongodb-repositories.integration.ts",
+    "connections": [],
+    "cleanup": [],
+    "fixtureIsolation": [
+      {
+        "line": 4,
+        "text": "TEST_ORG_ID,"
+      },
+      {
+        "line": 64,
+        "text": "org_id: TEST_ORG_ID,"
+      },
+      {
+        "line": 91,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 132,
+        "text": "org_id: TEST_ORG_ID,"
+      },
+      {
+        "line": 154,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 174,
+        "text": "org_id: TEST_ORG_ID,"
+      }
+    ]
+  },
+  {
+    "file": "repositories/postgres-repositories.integration.ts",
+    "connections": [],
+    "cleanup": [],
+    "fixtureIsolation": [
+      {
+        "line": 5,
+        "text": "TEST_KEY_PREFIX,"
+      },
+      {
+        "line": 6,
+        "text": "TEST_ORG_ID,"
+      },
+      {
+        "line": 7,
+        "text": "TEST_QUEUE_PREFIX,"
+      },
+      {
+        "line": 29,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 40,
+        "text": "TEST_ORG_ID,"
+      },
+      {
+        "line": 61,
+        "text": "key: `${TEST_KEY_PREFIX}sample`,"
+      },
+      {
+        "line": 69,
+        "text": "`${TEST_KEY_PREFIX}sample`,"
+      },
+      {
+        "line": 74,
+        "text": "`${TEST_KEY_PREFIX}sample`,"
+      },
+      {
+        "line": 116,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 167,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 177,
+        "text": "TEST_ORG_ID,"
+      },
+      {
+        "line": 198,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 221,
+        "text": "queueName: `${TEST_QUEUE_PREFIX}pipeline`,"
+      },
+      {
+        "line": 237,
+        "text": "`${TEST_QUEUE_PREFIX}pipeline`,"
+      },
+      {
+        "line": 247,
+        "text": "id: crypto.randomUUID(),"
+      },
+      {
+        "line": 256,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 265,
+        "text": "keyPrefix: TEST_KEY_PREFIX,"
+      },
+      {
+        "line": 274,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 305,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 325,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 355,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 458,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 469,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 480,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 491,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 495,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 501,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 517,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 524,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 546,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 552,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 577,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 583,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 608,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 614,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 659,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 665,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 671,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 730,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 756,
+        "text": "await repositories.users.deactivateByIdAndOrg(user.id, TEST_ORG_ID);"
+      }
+    ]
+  },
+  {
+    "file": "repositories/run-repository-integration-tests.ts",
+    "connections": [],
+    "cleanup": [
+      {
+        "line": 2,
+        "text": "cleanupRepositoryIntegrationData,"
+      },
+      {
+        "line": 22,
+        "text": "await cleanupRepositoryIntegrationData(context);"
+      }
+    ],
+    "fixtureIsolation": []
+  },
+  {
+    "file": "repositories/test-harness.ts",
+    "connections": [
+      {
+        "line": 52,
+        "text": "const postgresUrl = getRequiredEnv(\"TEST_DATABASE_URL\", process.env.DATABASE_URL);"
+      },
+      {
+        "line": 53,
+        "text": "const mongoUri = getRequiredEnv(\"TEST_MONGODB_URI\", process.env.MONGODB_URI);"
+      },
+      {
+        "line": 56,
+        "text": "connectionString: postgresUrl,"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 98,
+        "text": "export async function cleanupRepositoryIntegrationData("
+      },
+      {
+        "line": 101,
+        "text": "await cleanupPostgresIntegrationData(context.postgres);"
+      },
+      {
+        "line": 102,
+        "text": "await cleanupMongoIntegrationData(context.mongo);"
+      },
+      {
+        "line": 115,
+        "text": "await cleanupRepositoryIntegrationData(context);"
+      },
+      {
+        "line": 117,
+        "text": "await cleanupRepositoryIntegrationData(context);"
+      },
+      {
+        "line": 125,
+        "text": "await cleanupRepositoryIntegrationData(context).catch(() => undefined);"
+      },
+      {
+        "line": 175,
+        "text": "async function cleanupPostgresIntegrationData(postgres: PostgresClient): Promise<void> {"
+      },
+      {
+        "line": 177,
+        "text": "await trx(\"public.incident_events\").whereLike(\"event_id\", \"db09-test-%\").delete();"
+      },
+      {
+        "line": 178,
+        "text": "await trx(\"public.alerts\").where(\"org_id\", TEST_ORG_ID).delete();"
+      },
+      {
+        "line": 181,
+        "text": ".delete();"
+      },
+      {
+        "line": 182,
+        "text": "await trx(\"public.incidents\").where(\"org_id\", TEST_ORG_ID).delete();"
+      },
+      {
+        "line": 185,
+        "text": ".delete();"
+      },
+      {
+        "line": 186,
+        "text": "await trx(\"public.rules\").where(\"org_id\", TEST_ORG_ID).delete();"
+      },
+      {
+        "line": 187,
+        "text": "await trx(\"public.configuration\").whereLike(\"key\", `${TEST_KEY_PREFIX}%`).delete();"
+      },
+      {
+        "line": 188,
+        "text": "await trx(\"monitor.collector_status\").where(\"org_id\", TEST_ORG_ID).delete();"
+      },
+      {
+        "line": 189,
+        "text": "await trx(\"monitor.queue_metrics\").whereLike(\"queue_name\", `${TEST_QUEUE_PREFIX}%`).delete();"
+      },
+      {
+        "line": 190,
+        "text": "await trx(\"public.assets\").where(\"org_id\", TEST_ORG_ID).delete();"
+      },
+      {
+        "line": 199,
+        "text": ".delete();"
+      },
+      {
+        "line": 211,
+        "text": "async function cleanupMongoIntegrationData(mongo: MongoDbClient): Promise<void> {"
+      },
+      {
+        "line": 217,
+        "text": "mongo.db.collection(\"normalized_events\").deleteMany({ org_id: TEST_ORG_ID }),"
+      },
+      {
+        "line": 218,
+        "text": "mongo.db.collection(\"ai_results\").deleteMany({ org_id: TEST_ORG_ID }),"
+      },
+      {
+        "line": 219,
+        "text": "mongo.db.collection(\"raw_events_archive\").deleteMany({ org_id: TEST_ORG_ID }),"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 23,
+        "text": "export const TEST_ORG_ID = \"db09-test\";"
+      },
+      {
+        "line": 24,
+        "text": "export const TEST_KEY_PREFIX = \"test.db09.\";"
+      },
+      {
+        "line": 25,
+        "text": "export const TEST_QUEUE_PREFIX = \"db09-test-\";"
+      },
+      {
+        "line": 168,
+        "text": "return crypto.randomUUID();"
+      },
+      {
+        "line": 178,
+        "text": "await trx(\"public.alerts\").where(\"org_id\", TEST_ORG_ID).delete();"
+      },
+      {
+        "line": 180,
+        "text": ".whereIn(\"incident_id\", trx(\"public.incidents\").select(\"id\").where(\"org_id\", TEST_ORG_ID))"
+      },
+      {
+        "line": 182,
+        "text": "await trx(\"public.incidents\").where(\"org_id\", TEST_ORG_ID).delete();"
+      },
+      {
+        "line": 184,
+        "text": ".whereIn(\"user_id\", trx(\"public.users\").select(\"id\").where(\"org_id\", TEST_ORG_ID))"
+      },
+      {
+        "line": 186,
+        "text": "await trx(\"public.rules\").where(\"org_id\", TEST_ORG_ID).delete();"
+      },
+      {
+        "line": 187,
+        "text": "await trx(\"public.configuration\").whereLike(\"key\", `${TEST_KEY_PREFIX}%`).delete();"
+      },
+      {
+        "line": 188,
+        "text": "await trx(\"monitor.collector_status\").where(\"org_id\", TEST_ORG_ID).delete();"
+      },
+      {
+        "line": 189,
+        "text": "await trx(\"monitor.queue_metrics\").whereLike(\"queue_name\", `${TEST_QUEUE_PREFIX}%`).delete();"
+      },
+      {
+        "line": 190,
+        "text": "await trx(\"public.assets\").where(\"org_id\", TEST_ORG_ID).delete();"
+      },
+      {
+        "line": 193,
+        "text": ".where(\"org_id\", TEST_ORG_ID)"
+      },
+      {
+        "line": 202,
+        "text": ".where(\"org_id\", TEST_ORG_ID)"
+      },
+      {
+        "line": 217,
+        "text": "mongo.db.collection(\"normalized_events\").deleteMany({ org_id: TEST_ORG_ID }),"
+      },
+      {
+        "line": 218,
+        "text": "mongo.db.collection(\"ai_results\").deleteMany({ org_id: TEST_ORG_ID }),"
+      },
+      {
+        "line": 219,
+        "text": "mongo.db.collection(\"raw_events_archive\").deleteMany({ org_id: TEST_ORG_ID }),"
+      }
+    ]
+  },
+  {
+    "file": "repositories/unit-of-work.integration.ts",
+    "connections": [],
+    "cleanup": [
+      {
+        "line": 66,
+        "text": "username: \"db09_uow_rollback\","
+      },
+      {
+        "line": 67,
+        "text": "email: \"db09-uow-rollback@example.local\","
+      },
+      {
+        "line": 74,
+        "text": "throw new Error(\"intentional rollback test\");"
+      },
+      {
+        "line": 82,
+        "text": "thrown = error instanceof Error && error.message === \"intentional rollback test\";"
+      }
+    ],
+    "fixtureIsolation": [
+      {
+        "line": 5,
+        "text": "TEST_ORG_ID,"
+      },
+      {
+        "line": 24,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 28,
+        "text": "id: crypto.randomUUID(),"
+      },
+      {
+        "line": 37,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 71,
+        "text": "orgId: TEST_ORG_ID,"
+      },
+      {
+        "line": 112,
+        "text": "orgId: TEST_ORG_ID,"
+      }
+    ]
+  }
+]

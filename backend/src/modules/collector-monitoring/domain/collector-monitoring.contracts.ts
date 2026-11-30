@@ -53,6 +53,8 @@ export interface QuarantinedFileRecord {
 export interface ListQuarantinedFileRecordsInput {
   readonly offset: number;
   readonly limit: number;
+  /** Collector identities already authorized for the authenticated tenant. */
+  readonly collectorIds: ReadonlySet<string>;
 }
 
 export interface QuarantinedFileRecordPage {

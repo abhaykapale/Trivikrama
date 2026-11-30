@@ -9,6 +9,8 @@ export interface CollectorProcessingJob {
     readonly enqueuedAt: string;
 }
 
+export type ProcessingQueueJobState = "waiting" | "delayed" | "active" | "failed" | "completed" | "waiting-children" | "prioritized" | "unknown";
+
 export type ProcessingQueueEnqueueResult =
     | {
           readonly status: "enqueued";
@@ -16,6 +18,12 @@ export type ProcessingQueueEnqueueResult =
       }
     | {
           readonly status: "already_exists";
+          readonly jobId: string;
+          readonly state: ProcessingQueueJobState;
+          readonly job: CollectorProcessingJob;
+      }
+    | {
+          readonly status: "batch_id_collision";
           readonly jobId: string;
       };
 

@@ -8,11 +8,12 @@ import { createPostgresUnitOfWork } from "../../../src/database/transactions/pos
 import { CreateRuleUseCase } from "../../../src/modules/detection/application/create-rule.use-case.js";
 import { DuplicateSigmaRuleError } from "../../../src/modules/detection/domain/rule-command.contracts.js";
 import { PostgresRuleCreationUnitOfWork } from "../../../src/modules/detection/infrastructure/postgres-rule-creation-unit-of-work.js";
+import { requirePostgresTestUrl } from "../helpers/isolated-test-connections.js";
 
 test("RULE-02B commits a tenant rule with audit, enforces uniqueness, and rolls back failed transactions", async (context) => {
   if (process.env.NODE_ENV === "production") throw new Error("RULE-02B integration tests refuse to run in production.");
   const postgres = createPostgresClient({
-    connectionString: process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL ?? "postgres://postgres:postgres@localhost:5432/trivikrama",
+    connectionString: requirePostgresTestUrl(),
     poolMin: 0,
     poolMax: 2,
   });

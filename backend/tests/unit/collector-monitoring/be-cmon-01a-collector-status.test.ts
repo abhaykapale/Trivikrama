@@ -70,6 +70,25 @@ test("returns null for unavailable optional heartbeat metrics", async () => {
   assert.equal(result.collectors[0]?.lastBatchId, null);
 });
 
+test("counts quarantine files only for collectors owned by the authenticated tenant", async () => {
+  const repository: ICollectorMonitoringRepository = {
+    async listByOrgId() { return [createRecord()]; },
+  };
+  const catalogInputs: Array<ReadonlySet<string>> = [];
+  const useCase = new GetCollectorStatusUseCase(
+    repository,
+    { async getStatus() { return QUEUE_STATUS; } },
+    { async getStatus() { return { count: 99 }; } },
+    { async getStatus() { return AI_ENGINE_STATUS; } },
+    { async list(input) { catalogInputs.push(input.collectorIds); return { items: [], total: 2 }; } },
+  );
+
+  const result = await useCase.execute({ orgId: "org-alpha" });
+  assert.deepEqual(catalogInputs, [new Set(["collector-alpha"])]);
+  assert.equal(result.quarantine.count, 2);
+  assert.equal(result.queue.deadLettered, 2);
+});
+
 test("rejects a blank organization boundary", async () => {
   const repository: ICollectorMonitoringRepository = {
     async listByOrgId() {

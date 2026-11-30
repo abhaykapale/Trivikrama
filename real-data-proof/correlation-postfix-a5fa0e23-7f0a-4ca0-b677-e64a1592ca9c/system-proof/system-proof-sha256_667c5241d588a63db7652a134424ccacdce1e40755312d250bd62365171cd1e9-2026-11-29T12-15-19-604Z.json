@@ -1,0 +1,214 @@
+{
+  "proof": "trivikrama-end-to-end-siem",
+  "proofVersion": "1.0",
+  "generatedAt": "2026-11-29T12:15:19.604Z",
+  "passed": true,
+  "eventSelection": "explicit",
+  "eventId": "sha256:667c5241d588a63db7652a134424ccacdce1e40755312d250bd62365171cd1e9",
+  "organizationId": "default",
+  "stages": [
+    {
+      "id": "event_selection",
+      "label": "Evidence event selected",
+      "status": "PASS",
+      "summary": "Selected event sha256:667c5241d588a63db7652a134424ccacdce1e40755312d250bd62365171cd1e9.",
+      "details": {
+        "method": "explicit"
+      }
+    },
+    {
+      "id": "normalized_event",
+      "label": "OCSF event normalized and stored",
+      "status": "PASS",
+      "summary": "The tenant-scoped normalized OCSF event is present.",
+      "details": {
+        "batchId": "8f7ed628-4f76-473f-b06b-c7a062222901",
+        "collectorId": "collector-dev-01",
+        "classUid": 3002,
+        "severityId": 3,
+        "ingestedAt": "2026-11-29T12:13:44.889Z"
+      }
+    },
+    {
+      "id": "verified_archive",
+      "label": "Signed collector batch verified and archived",
+      "status": "PASS",
+      "summary": "The verified collector batch and canonical digest are present.",
+      "details": {
+        "batchId": "8f7ed628-4f76-473f-b06b-c7a062222901",
+        "collectorId": "collector-dev-01",
+        "eventCount": 10,
+        "storedEventCount": 10,
+        "canonicalUnsignedSha256": "sha256:d566bde94308eb12fc51bf0f7f62bb2a9835bf057706c544e384a967c04ebd92",
+        "archivedAt": "2026-11-29T12:13:44.889Z"
+      }
+    },
+    {
+      "id": "feature_extraction",
+      "label": "AI feature vector extracted",
+      "status": "PASS",
+      "summary": "All 20 model features are stored and finite.",
+      "details": {
+        "expectedFeatureCount": 20,
+        "missingFeatures": []
+      }
+    },
+    {
+      "id": "ai_inference",
+      "label": "AI inference persisted",
+      "status": "PASS",
+      "summary": "A contract-valid, non-fallback model result is stored.",
+      "details": {
+        "modelName": "isolation_forest_v1",
+        "modelVersion": "v20261029_061230",
+        "anomalyScore": 0.654172,
+        "confidence": 0.5104,
+        "isAnomaly": true,
+        "shapFeatureCount": 20,
+        "processingTimeMs": 94
+      }
+    },
+    {
+      "id": "detection",
+      "label": "Rule or AI alert persisted",
+      "status": "PASS",
+      "summary": "2 persisted alert(s) reference the selected event.",
+      "details": {
+        "matchingAlertCount": 2,
+        "alertTypes": [
+          "ai",
+          "rule"
+        ],
+        "ruleNames": [
+          "SSH Brute Force"
+        ]
+      }
+    },
+    {
+      "id": "incident_correlation",
+      "label": "Incident correlated and risk scored",
+      "status": "PASS",
+      "summary": "The tenant-scoped incident, evidence counts, and risk score are consistent.",
+      "details": {
+        "incidentId": "f1bf6c20-66f4-4add-987a-b3d2f13480d4",
+        "status": "open",
+        "severity": "medium",
+        "source": "both",
+        "riskScore": 54.17,
+        "alertCount": 5,
+        "eventCount": 10,
+        "primaryEntity": "112.95.230.3"
+      }
+    },
+    {
+      "id": "immutable_audit",
+      "label": "Immutable incident audit recorded",
+      "status": "PASS",
+      "summary": "The incident creation audit record is present.",
+      "details": {
+        "auditId": "bf0ba69d-38de-4b64-989e-3703f979dbfb",
+        "action": "incident_create",
+        "createdAt": "2026-11-29T12:13:45.202Z"
+      }
+    },
+    {
+      "id": "notification_outbox",
+      "label": "Replay-safe notification queued",
+      "status": "PASS",
+      "summary": "The notification is published.",
+      "details": {
+        "notificationId": "abac9a15-324a-8ca1-b240-69b21983720b",
+        "type": "INCIDENT_CREATED",
+        "channel": "incidents:new",
+        "status": "published",
+        "attemptCount": 1,
+        "publishedAt": "2026-11-29T12:13:45.887Z"
+      }
+    },
+    {
+      "id": "redis_publication",
+      "label": "Redis notification publication verified",
+      "status": "PASS",
+      "summary": "The published outbox row and Redis deduplication marker agree.",
+      "details": {
+        "required": true,
+        "markerMatches": true
+      }
+    },
+    {
+      "id": "collector_heartbeat",
+      "label": "Collector heartbeat recorded",
+      "status": "PASS",
+      "summary": "Collector status is online.",
+      "details": {
+        "required": true,
+        "collectorId": "collector-dev-01",
+        "status": "online",
+        "lastHeartbeatAt": "2026-11-29T12:15:11.799Z",
+        "filesProcessed": 0,
+        "eventsCollected": 111,
+        "errorsCount": 0
+      }
+    }
+  ],
+  "evidence": {
+    "normalizedEvent": {
+      "eventId": "sha256:667c5241d588a63db7652a134424ccacdce1e40755312d250bd62365171cd1e9",
+      "batchId": "8f7ed628-4f76-473f-b06b-c7a062222901",
+      "collectorId": "collector-dev-01",
+      "classUid": 3002,
+      "severityId": 3,
+      "schemaValid": true,
+      "ingestedAt": "2026-11-29T12:13:44.889Z",
+      "pipelineDurationMs": null
+    },
+    "verifiedBatch": {
+      "batchId": "8f7ed628-4f76-473f-b06b-c7a062222901",
+      "collectorId": "collector-dev-01",
+      "canonicalUnsignedSha256": "sha256:d566bde94308eb12fc51bf0f7f62bb2a9835bf057706c544e384a967c04ebd92",
+      "eventCount": 10,
+      "archivedAt": "2026-11-29T12:13:44.889Z"
+    },
+    "aiResult": {
+      "modelName": "isolation_forest_v1",
+      "modelVersion": "v20261029_061230",
+      "anomalyScore": 0.654172,
+      "confidence": 0.5104,
+      "isAnomaly": true,
+      "processingTimeMs": 94,
+      "shapFeatureCount": 20,
+      "createdAt": "2026-11-29T12:13:45.141Z"
+    },
+    "incident": {
+      "id": "f1bf6c20-66f4-4add-987a-b3d2f13480d4",
+      "status": "open",
+      "severity": "medium",
+      "riskScore": 54.17,
+      "source": "both",
+      "alertCount": 5,
+      "eventCount": 10,
+      "primaryEntity": "112.95.230.3",
+      "createdAt": "2026-11-29T12:13:45.202Z"
+    },
+    "alerts": [
+      {
+        "id": "5764489d-00aa-8cc2-ab4a-2558ca1ca69c",
+        "type": "ai",
+        "ruleName": null,
+        "anomalyScore": 0.6542,
+        "severity": "high"
+      },
+      {
+        "id": "e55a2873-5034-8813-95b5-d3a9df7fb174",
+        "type": "rule",
+        "ruleName": "SSH Brute Force",
+        "anomalyScore": null,
+        "severity": "high"
+      }
+    ],
+    "timing": {
+      "storedPipelineDurationMs": null,
+      "ingestionToIncidentMs": 313
+    }
+  }
+}

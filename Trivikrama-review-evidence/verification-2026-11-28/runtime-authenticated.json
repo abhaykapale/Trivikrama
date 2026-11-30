@@ -1,0 +1,6 @@
+[
+  {
+    "check": "supported admin login",
+    "status": 401
+  }
+]

@@ -26,6 +26,7 @@ import type {
 import { createCollectorMonitoringDependencies } from "../../../src/modules/collector-monitoring/composition/collector-monitoring.dependencies.js";
 import type { CollectorMonitoringDependencies } from "../../../src/modules/collector-monitoring/composition/collector-monitoring.dependencies.js";
 import { createCollectorMonitoringRouter } from "../../../src/modules/collector-monitoring/http/collector-monitoring.routes.js";
+import { requirePostgresTestUrl, requireRedisTestUrl } from "../helpers/isolated-test-connections.js";
 
 test("GET /collector/status returns only the authenticated organization", async () => {
   if (process.env.NODE_ENV === "production") {
@@ -39,8 +40,7 @@ test("GET /collector/status returns only the authenticated organization", async 
   const hiddenOrgId = `be-cmon-01a-other-${suffix}`;
   const postgres = createPostgresClient({
     connectionString:
-      process.env.DATABASE_URL ??
-      "postgresql://trivikrama_app:trivikrama_app_password@localhost:5432/trivikrama",
+      requirePostgresTestUrl(),
     poolMin: 0,
     poolMax: 2,
     acquireConnectionTimeoutMs: 5_000,
@@ -80,7 +80,7 @@ test("GET /collector/status returns only the authenticated organization", async 
 
     monitoring = createCollectorMonitoringDependencies({
       collectorStatusRepository: collectorStatuses,
-      redisUrl: process.env.REDIS_URL ?? "redis://localhost:6379",
+      redisUrl: requireRedisTestUrl(),
       collectorHandoffRoot: process.env.COLLECTOR_DIR ?? "./collector",
       queueName: `be-cmon-01a-${suffix}`,
       aiEngineUrl: "http://127.0.0.1:1",
@@ -237,9 +237,9 @@ function close(server: Server): Promise<void> {
 const TEST_CONFIG: AppConfig = {
   server: { port: 3000, nodeEnv: "test", apiPrefix: "/api/v1" },
   database: {
-    DATABASE_URL: "postgres://example.test/trivikrama",
-    MONGODB_URI: "mongodb://example.test/trivikrama",
-    REDIS_URL: "redis://example.test:6379",
+    DATABASE_URL: "unused-auth-test-configuration",
+    MONGODB_URI: "unused-auth-test-configuration",
+    REDIS_URL: "unused-auth-test-configuration",
     postgres: {
       poolMin: 1,
       poolMax: 2,

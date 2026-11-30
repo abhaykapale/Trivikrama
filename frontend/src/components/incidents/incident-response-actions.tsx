@@ -43,7 +43,7 @@ export function IncidentResponseActions({ incident, onChanged }: { readonly inci
   const open = (next: Exclude<Dialog, null>) => {
     setError(null); setNote(""); setResolution("tp_mitigated"); setAssignment(incident.assignedTo); setUserSearch(""); setUserPage(1); setDialog(next);
   };
-  const close = () => { if (!pending) { setError(null); setDialog(null); } };
+  const close = () => { if (!pending) { setDialog(null); setError(null); } };
   const execute = async (operation: () => Promise<unknown>, message: string) => {
     if (pending) return;
     setPending(true); setError(null);

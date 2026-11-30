@@ -10,6 +10,7 @@ interface UnifiedAlertBase {
   readonly weight: number;
   readonly tags: readonly string[];
   readonly matchedEventIds: readonly string[];
+  /** Source alert/inference creation time; correlation uses normalized evidence time separately. */
   readonly timestamp: Date;
   readonly entities: readonly IncidentEntity[];
   readonly metadata: Readonly<Record<string, unknown>>;

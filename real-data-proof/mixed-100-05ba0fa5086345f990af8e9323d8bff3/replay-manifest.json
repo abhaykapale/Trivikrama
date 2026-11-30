@@ -1,0 +1,12 @@
+﻿{
+    "runId":  "05ba0fa5086345f990af8e9323d8bff3",
+    "eventCount":  100,
+    "failedLogins":  90,
+    "successfulLogins":  10,
+    "replayFromUtc":  "2026-11-28T09:08:40.4201876Z",
+    "replayToUtc":  "2026-11-29T11:34:25.4201876Z",
+    "originalDurationSeconds":  95145,
+    "inputSha256":  "CAEEF98D9574F28A1A612EC75936CCFFF577E6FB54A7B15C663560D39CD06843",
+    "appendAttemptUtc":  "2026-11-29T11:34:30.4522771Z",
+    "state":  "prepared-before-append; actual delivery requires reconciliation"
+}

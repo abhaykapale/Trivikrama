@@ -65,12 +65,15 @@ export function createCollectorMonitoringDependencies(
       queueMonitor,
       quarantineMonitor,
       aiEngineHealthMonitor,
+      quarantineFileCatalog,
     ),
     listQuarantinedFilesUseCase: new ListQuarantinedFilesUseCase(
       quarantineFileCatalog,
+      repository,
     ),
     retryQuarantinedFileUseCase: new RetryQuarantinedFileUseCase(
       quarantineFileRequeuer,
+      repository,
     ),
     async close(): Promise<void> {
       await Promise.all([

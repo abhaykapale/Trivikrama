@@ -1,9 +1,11 @@
 import type {
+  ICollectorMonitoringRepository,
   IQuarantineFileCatalog,
   QuarantinedFileRecord,
 } from "../domain/collector-monitoring.contracts.js";
 
 export interface ListQuarantinedFilesInput {
+  readonly orgId: string;
   readonly page: number;
   readonly limit: number;
 }
@@ -30,13 +32,21 @@ export interface ListQuarantinedFilesResult {
 }
 
 export class ListQuarantinedFilesUseCase {
-  public constructor(private readonly catalog: IQuarantineFileCatalog) {}
+  public constructor(
+    private readonly catalog: IQuarantineFileCatalog,
+    private readonly collectors: ICollectorMonitoringRepository,
+  ) {}
 
   public async execute(
     input: ListQuarantinedFilesInput,
   ): Promise<ListQuarantinedFilesResult> {
     assertPositiveSafeInteger(input.page, "page");
     assertPositiveSafeInteger(input.limit, "limit");
+    const orgId = input.orgId.trim();
+
+    if (orgId.length === 0) {
+      throw new Error("orgId must not be blank.");
+    }
 
     if (input.limit > 100) {
       throw new Error("limit must not exceed 100.");
@@ -48,7 +58,14 @@ export class ListQuarantinedFilesUseCase {
       throw new Error("The requested quarantine page is too large.");
     }
 
-    const result = await this.catalog.list({ offset, limit: input.limit });
+    const authorizedCollectors = await this.collectors.listByOrgId(orgId);
+    const result = await this.catalog.list({
+      offset,
+      limit: input.limit,
+      collectorIds: new Set(
+        authorizedCollectors.map((collector) => collector.collectorId),
+      ),
+    });
 
     return {
       data: result.items.map(toView),

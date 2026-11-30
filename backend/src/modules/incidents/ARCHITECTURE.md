@@ -445,6 +445,45 @@ flowchart TD
 - Ranking order is entity overlap, recent activity, matching source, creation
   time, then incident ID for a deterministic final tie-break.
 
+### Evidence time and historical replay (2026-11-29 repair)
+
+`ProcessCollectorProcessingJobService` supplies persisted rule/AI detections,
+the normalized batch evidence, and a separate processing `evaluatedAt` to
+`TransactionalIncidentCorrelator`. The configured worker constructs it with
+`PostgresIncidentCorrelationUnitOfWork`, which wraps the existing repository
+unit of work in a retrying SERIALIZABLE transaction.
+
+After tenant/entity validation and deduplication, `withIncidentEvidenceTime`
+derives an internal evidence range from **only the alert's referenced events**.
+For an AI alert this is its single event; for a count rule the latest referenced
+event is the deterministic anchor and the earliest event supplies the other
+duration bound. Missing, ambiguous, foreign, or invalid referenced evidence
+fails before persistence. An indivisible alert spanning 24 hours or more also
+fails before persistence; its stable identity is never split. Unreferenced event
+timestamps supply neither anchor nor bounds. No evidence lookup per alert is added.
+
+Alerts are processed by anchor ascending, then alert ID. Both candidate repository
+paths apply inclusive `anchor - 15 minutes <= last_event_at <= anchor + 15 minutes`,
+and the ranker checks the same absolute difference. Out-of-order evidence can
+extend `first_event_at` backwards without moving `last_event_at` backwards.
+Both extrema continue to come from linked normalized events.
+
+The documented processing-age expiry remains `evaluatedAt - createdAt >= 24h`.
+With explicit user approval for this repair, an additional strict evidence-span
+cap requires `max(existing last, incoming last) - min(existing first, incoming first)
+< 24h`. A span-ineligible candidate is skipped, not closed for processing expiry.
+The original alert/inference creation timestamp, incident creation timestamps,
+audit timestamps and processing notification/closure timestamps retain their meaning.
+
+Before the candidate limit, PostgreSQL filters activity in both directions,
+capacity and evidence-span eligibility; it orders unexpired rows before expired
+rows and then uses the ranker's overlap/recency/source/creation/ID order. The
+existing tenant/primary-entity/activity partial index supplies the bounded range.
+Lookup still requires a matching primary entity; secondary-only matches are not
+expanded by this repair. Expired candidates returned within the bounded lookup
+retain the existing transactional audit/outbox closure path. This is demand-driven
+expiry, not a background sweep.
+
 ## Risk-scoring invariants
 
 - The authoritative weights are `0.30/0.25/0.20/0.15/0.10` and must sum to 1.

@@ -55,7 +55,10 @@ export class FilesystemQuarantineFileCatalog
 
       const identity = parseQuarantineFileName(entry.name);
 
-      if (identity === undefined) {
+      if (
+        identity === undefined ||
+        !input.collectorIds.has(identity.collectorId)
+      ) {
         continue;
       }
 

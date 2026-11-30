@@ -16,17 +16,18 @@ import { RuleCommandNotFoundError } from "../../../src/modules/detection/domain/
 import { MongoRuleDryRunEventRepository } from "../../../src/modules/detection/infrastructure/mongo-rule-dry-run-event.repository.js";
 import { PostgresRuleCommandUnitOfWork, PostgresRuleCreationUnitOfWork } from "../../../src/modules/detection/infrastructure/postgres-rule-creation-unit-of-work.js";
 import { PostgresRuleQueryRepository } from "../../../src/modules/detection/infrastructure/postgres-rule-query.repository.js";
+import { requirePostgresTestUrl, requireMongoTestUri } from "../helpers/isolated-test-connections.js";
 
 test("RULE-02D archives, imports, exports, and dry-runs through real tenant stores", async (context) => {
   if (process.env.NODE_ENV === "production") throw new Error("RULE-02D integration tests refuse to run in production.");
   const postgres = createPostgresClient({
-    connectionString: process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL ?? "postgres://postgres:postgres@localhost:5432/trivikrama",
+    connectionString: requirePostgresTestUrl(),
     poolMin: 0,
     poolMax: 2,
   });
   const mongo = createMongoDbClient();
   await connectMongoDb(mongo, {
-    uri: process.env.TEST_MONGODB_URI ?? process.env.MONGODB_URI ?? "mongodb://localhost:27017/trivikrama",
+    uri: requireMongoTestUri(),
     maxPoolSize: 2,
     serverSelectionTimeoutMs: 5_000,
   });

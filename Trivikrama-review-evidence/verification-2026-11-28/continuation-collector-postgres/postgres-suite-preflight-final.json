@@ -1,0 +1,1036 @@
+[
+  {
+    "file": "assets/asset-01a-asset-inventory.integration.test.ts",
+    "sha256": "46cbe77f008304286458f464c9cd79bb36b09ed6844149f6d6183621291e418b",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 9,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 14,
+        "text": "connectionString: requirePostgresTestUrl(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 30,
+        "text": ".delete();"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "audit/audit-01a-audit-investigation.integration.test.ts",
+    "sha256": "64d2fc4f6e2152d0e674f464763184f5a74aa06bc1fad8b34a07c4dfc16b6868",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 7,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 11,
+        "text": "const postgres = createPostgresClient({ connectionString: requirePostgresTestUrl(), poolMin: 0, poolMax: 2 });"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 15,
+        "text": "context.after(async () => { try { await transaction.rollback(); } finally { await closePostgres(postgres); } });"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "auth/be01b-postgres-session-validator.integration.ts",
+    "sha256": "b07855d419d5117943771925476554cf3a9465a418689d318972f2db0da502a5",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 7,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 37,
+        "text": "connection: requirePostgresTestUrl(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 116,
+        "text": ".delete();"
+      },
+      {
+        "line": 118,
+        "text": "await knex(\"users\").where(\"org_id\", orgId).delete();"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "collector-monitoring/be-cmon-01a-http.integration.test.ts",
+    "sha256": "02fbfd8454e760420f55a9bd2fec7df0b76797ed6cd351a1706d349989c62cf0",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": true,
+    "connections": [
+      {
+        "line": 29,
+        "text": "import { requirePostgresTestUrl, requireRedisTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 42,
+        "text": "connectionString:"
+      },
+      {
+        "line": 43,
+        "text": "requirePostgresTestUrl(),"
+      },
+      {
+        "line": 83,
+        "text": "redisUrl: requireRedisTestUrl(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 171,
+        "text": ".delete()"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "configuration/config-01a-configuration.integration.test.ts",
+    "sha256": "a2971d110708953714f771acc6bdbfc67e3ac455872ac9a1ce5f7215247019b4",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 8,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 12,
+        "text": "const postgres = createPostgresClient({ connectionString: requirePostgresTestUrl(), poolMin: 0, poolMax: 2 });"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 15,
+        "text": "context.after(async () => { try { await transaction.rollback(); } finally { await closePostgres(postgres); } });"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "dashboard/dash-01a-dashboard-analytics.integration.test.ts",
+    "sha256": "8c17959b3ac1749ef622139011fc577337d764180cd3f246cdf49cf37cc53d16",
+    "postgresGuard": true,
+    "mongoGuard": true,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 15,
+        "text": "import { requirePostgresTestUrl, requireMongoTestUri } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 19,
+        "text": "const postgres = createPostgresClient({ connectionString: requirePostgresTestUrl(), poolMin: 0, poolMax: 2 });"
+      },
+      {
+        "line": 21,
+        "text": "await connectMongoDb(mongo, { uri: requireMongoTestUri(), maxPoolSize: 2, serverSelectionTimeoutMs: 5_000 });"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 30,
+        "text": "await eventCollection.deleteMany({ org_id: { $in: [orgId, otherOrgId] } });"
+      },
+      {
+        "line": 31,
+        "text": "await postgres(\"public.alerts\").whereIn(\"org_id\", [orgId, otherOrgId]).delete();"
+      },
+      {
+        "line": 32,
+        "text": "await postgres(\"public.incidents\").whereIn(\"org_id\", [orgId, otherOrgId]).delete();"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "detection/be-det-01b-postgres-rule-loading.integration.test.ts",
+    "sha256": "2339f725222559c8797c48b742c29e81fd93e46368b43963d9aebe50be8016bb",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 15,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 26,
+        "text": "connectionString:"
+      },
+      {
+        "line": 27,
+        "text": "requirePostgresTestUrl(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 36,
+        "text": "await postgres(\"public.rules\").whereIn(\"org_id\", [visibleOrg, hiddenOrg]).delete();"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "detection/be-det-01e-alert-persistence.integration.test.ts",
+    "sha256": "81ea3bf004e9efa2df399019f787d86aa8b93bae117d5b5de67205d77a5fe3e1",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 17,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 27,
+        "text": "connectionString:"
+      },
+      {
+        "line": 28,
+        "text": "requirePostgresTestUrl(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 38,
+        "text": "await postgres(\"public.alerts\").where(\"org_id\", orgId).delete();"
+      },
+      {
+        "line": 39,
+        "text": "await postgres(\"public.rules\").where(\"org_id\", orgId).delete();"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "detection/be-det-01f-ingestion-detection.integration.test.ts",
+    "sha256": "c0861bb08eac99b0c0f3eafe442d22930350da75d25dc84ccfd91ff4a45079c7",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": true,
+    "connections": [
+      {
+        "line": 15,
+        "text": "import { requirePostgresTestUrl, requireRedisTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 26,
+        "text": "connectionString:"
+      },
+      {
+        "line": 27,
+        "text": "requirePostgresTestUrl(),"
+      },
+      {
+        "line": 32,
+        "text": "const redis = new Redis(requireRedisTestUrl(), {"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 44,
+        "text": "if (keys.length > 0) await redis.del(...keys).catch(() => undefined);"
+      },
+      {
+        "line": 45,
+        "text": "await postgres(\"public.alerts\").where(\"org_id\", orgId).delete();"
+      },
+      {
+        "line": 46,
+        "text": "await postgres(\"public.rules\").where(\"org_id\", orgId).delete();"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "detection/rule-02a-rule-query.integration.test.ts",
+    "sha256": "81c56e80986eac2fe1cdbd728d34383aae7e635404d9d085a6378647e44c113a",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 7,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 12,
+        "text": "connectionString: requirePostgresTestUrl(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 24,
+        "text": "await postgres(\"public.alerts\").whereIn(\"org_id\", [orgId, otherOrgId]).delete();"
+      },
+      {
+        "line": 25,
+        "text": "await postgres(\"public.rules\").whereIn(\"org_id\", [orgId, otherOrgId]).delete();"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "detection/rule-02b-rule-creation.integration.test.ts",
+    "sha256": "b87351fd6e8bcad18d07a001659ea30e6c1f4313153d53e2caad1af224e02e18",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 11,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 16,
+        "text": "connectionString: requirePostgresTestUrl(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 30,
+        "text": "await postgres(\"public.rules\").where(\"org_id\", orgId).delete();"
+      },
+      {
+        "line": 95,
+        "text": "sigmaId: \"rule-02b-rollback\","
+      },
+      {
+        "line": 101,
+        "text": "yamlContent: ruleYaml(\"rule-02b-rollback\", \"Rollback Rule\"),"
+      },
+      {
+        "line": 110,
+        "text": "throw new Error(\"force rollback after rule insert\");"
+      },
+      {
+        "line": 112,
+        "text": "/force rollback/u,"
+      },
+      {
+        "line": 114,
+        "text": "assert.equal(await repositories.rules.findBySigmaId(\"rule-02b-rollback\", orgId), null);"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "detection/rule-02c-rule-commands.integration.test.ts",
+    "sha256": "d030f418d4f5703b87a7332bf73609749525efeaf4cfdf016f30be097b91046e",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 12,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 17,
+        "text": "connectionString: requirePostgresTestUrl(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 34,
+        "text": "await postgres(\"public.rules\").where(\"org_id\", orgId).delete();"
+      },
+      {
+        "line": 85,
+        "text": "const rollbackDisable = new ChangeRuleStatusUseCase({"
+      },
+      {
+        "line": 90,
+        "text": "throw new Error(\"force rollback after status and audit writes\");"
+      },
+      {
+        "line": 97,
+        "text": "() => rollbackDisable.execute({ orgId, ruleId, actor }),"
+      },
+      {
+        "line": 98,
+        "text": "/force rollback/u,"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "detection/rule-02d-rule-operations.integration.test.ts",
+    "sha256": "a17fc6a5f9e941520af47902f973fef4037e7a1924e94957f65aab5579bce06d",
+    "postgresGuard": true,
+    "mongoGuard": true,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 19,
+        "text": "import { requirePostgresTestUrl, requireMongoTestUri } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 24,
+        "text": "connectionString: requirePostgresTestUrl(),"
+      },
+      {
+        "line": 30,
+        "text": "uri: requireMongoTestUri(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 46,
+        "text": "await eventsCollection.deleteMany({"
+      },
+      {
+        "line": 52,
+        "text": "await postgres(\"public.rules\").where(\"org_id\", orgId).delete();"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "incidents/inc-02a-incident-query.integration.test.ts",
+    "sha256": "db2f4f601b95b26258d1b79cfd678a8f7aa6515efac5dd37c8f5e8f9e92a0e4d",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 28,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 42,
+        "text": "connectionString:"
+      },
+      {
+        "line": 43,
+        "text": "requirePostgresTestUrl(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 152,
+        "text": ".delete()"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "incidents/inc-02b-incident-timeline.integration.test.ts",
+    "sha256": "b116f245747ae15dc648c9a3624f1bd8c1c37a33511da335fbdaf5d6371b4143",
+    "postgresGuard": true,
+    "mongoGuard": true,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 37,
+        "text": "import { requirePostgresTestUrl, requireMongoTestUri } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 56,
+        "text": "connectionString:"
+      },
+      {
+        "line": 57,
+        "text": "requirePostgresTestUrl(),"
+      },
+      {
+        "line": 69,
+        "text": "uri:"
+      },
+      {
+        "line": 70,
+        "text": "requireMongoTestUri(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 39,
+        "text": "const ROLLBACK = new Error(\"INC-02B expected transaction rollback\");"
+      },
+      {
+        "line": 289,
+        "text": ".deleteMany({ event_id: eventId })"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "incidents/inc-02d-incident-context.integration.test.ts",
+    "sha256": "46f0249a017824a0f9431f095c66709326bd6c891a59130544c1c092c2d0a4a0",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 30,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 58,
+        "text": "connectionString:"
+      },
+      {
+        "line": 59,
+        "text": "requirePostgresTestUrl(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 32,
+        "text": "const ROLLBACK = new Error(\"INC-02D expected transaction rollback\");"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "incidents/inc-03a-incident-status.integration.test.ts",
+    "sha256": "6eb19b3b1450420790586abc73d70125a497095627503b06ee5ad5a534dfde1c",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 33,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 43,
+        "text": "connectionString:"
+      },
+      {
+        "line": 44,
+        "text": "requirePostgresTestUrl(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 35,
+        "text": "const ROLLBACK = new Error(\"INC-03A expected transaction rollback\");"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "incidents/inc-03b-incident-assignment.integration.test.ts",
+    "sha256": "5f57cd12527ad62767dc2a2e529649df197268404099c9cc24643614f4d6f024",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 15,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 22,
+        "text": "connectionString: requirePostgresTestUrl(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 17,
+        "text": "const ROLLBACK = new Error(\"INC-03B expected transaction rollback\");"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "incidents/inc-03c-incident-notes.integration.test.ts",
+    "sha256": "a69c6e6152d4d014d839d907538c23bed486e31f742107ca23a95ec1050465ce",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 33,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 43,
+        "text": "connectionString:"
+      },
+      {
+        "line": 44,
+        "text": "requirePostgresTestUrl(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 35,
+        "text": "const ROLLBACK = new Error(\"INC-03C expected transaction rollback\");"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "incidents/inc-03d-incident-resolution.integration.test.ts",
+    "sha256": "368eb7af0dbaf58274c1b1c26e44866ed504c7a23a58f995148723e278f6d3e4",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 16,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 23,
+        "text": "connectionString: requirePostgresTestUrl(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 18,
+        "text": "const ROLLBACK = new Error(\"INC-03D expected transaction rollback\");"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "ingestion/be-ing-01f-heartbeat-persistence.integration.test.ts",
+    "sha256": "ea1a6f27f70254d30ff564c58ae4e735295f66dd1db078caacaa225e3703b4e4",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 12,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 22,
+        "text": "connectionString:"
+      },
+      {
+        "line": 23,
+        "text": "requirePostgresTestUrl(),"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 32,
+        "text": "await postgres(\"monitor.collector_status\").where(\"collector_id\", collectorId).delete();"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "realtime/ws-01a-realtime.integration.test.ts",
+    "sha256": "73dd380c289212b76beedd433a64e2f9d6c692e7e70239f1ee9da53aafdaf41f",
+    "postgresGuard": false,
+    "mongoGuard": false,
+    "redisGuard": true,
+    "connections": [
+      {
+        "line": 3,
+        "text": "import { requireRedisTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 16,
+        "text": "const redis = createRedisClient({ url: requireRedisTestUrl(process.env, true), keyPrefix: `${tenantId}:` });"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 56,
+        "text": "let buffer = Buffer.alloc(0); const timeout = setTimeout(() => { cleanup(); reject(new Error(\"WebSocket message timeout\")); }, 3_000);"
+      },
+      {
+        "line": 57,
+        "text": "const onData = (chunk: Buffer) => { buffer = Buffer.concat([buffer, chunk]); if (buffer.length < 2) return; let length = buffer[1]! & 0x7f; let offset = 2; if (length === 126) { if (buffer.length < 4) return; length = buffer.readUInt16BE(2); offset = 4; } if (buffer.length < offset + length) return; cleanup(); resolve(buffer.subarray(offset, offset + length).toString(\"utf8\")); };"
+      },
+      {
+        "line": 58,
+        "text": "const onError = (error: Error) => { cleanup(); reject(error); };"
+      },
+      {
+        "line": 59,
+        "text": "const cleanup = () => { clearTimeout(timeout); socket.off(\"data\", onData); socket.off(\"error\", onError); };"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Separate Redis Pub/Sub server not configured"
+  },
+  {
+    "file": "repositories/be-01a-auth-repository-capabilities.integration.ts",
+    "sha256": "6f193dd75fcfd45a72785cc4a35750380e2d76100c6dc1b91a7f11b7851162c5",
+    "postgresGuard": true,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 15,
+        "text": "import { requirePostgresTestUrl } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 32,
+        "text": "requirePostgresTestUrl();"
+      },
+      {
+        "line": 36,
+        "text": "connectionString: databaseUrl,"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 114,
+        "text": "await cleanup(context).catch(() => undefined);"
+      },
+      {
+        "line": 425,
+        "text": "// This is an expected rejection regression, never fixture cleanup. The"
+      },
+      {
+        "line": 428,
+        "text": "postgres(\"audit.audit_logs\").where(\"id\", loginFailed.id).delete(),"
+      },
+      {
+        "line": 544,
+        "text": "const rollbackUser = await createTestUser(repositories, orgId, \"uow-rollback\");"
+      },
+      {
+        "line": 545,
+        "text": "await repositories.users.incrementFailedLoginCount(rollbackUser.id);"
+      },
+      {
+        "line": 546,
+        "text": "await repositories.users.incrementFailedLoginCount(rollbackUser.id);"
+      },
+      {
+        "line": 547,
+        "text": "const beforeRollback = await repositories.users.findById(rollbackUser.id);"
+      },
+      {
+        "line": 550,
+        "text": "const rollbackJwtId = `be01a-rollback-${crypto.randomUUID()}`;"
+      },
+      {
+        "line": 551,
+        "text": "const rollbackAuditId = crypto.randomUUID();"
+      },
+      {
+        "line": 556,
+        "text": "await transactional.users.resetLoginFailures(rollbackUser.id);"
+      },
+      {
+        "line": 557,
+        "text": "await transactional.users.markLastLogin(rollbackUser.id, new Date());"
+      },
+      {
+        "line": 559,
+        "text": "userId: rollbackUser.id,"
+      },
+      {
+        "line": 560,
+        "text": "jwtId: rollbackJwtId,"
+      },
+      {
+        "line": 564,
+        "text": "id: rollbackAuditId,"
+      },
+      {
+        "line": 567,
+        "text": "actorUsername: rollbackUser.username,"
+      },
+      {
+        "line": 568,
+        "text": "actorRole: rollbackUser.role,"
+      },
+      {
+        "line": 570,
+        "text": "targetId: rollbackUser.id,"
+      },
+      {
+        "line": 571,
+        "text": "details: { outcome: \"must_rollback\" },"
+      },
+      {
+        "line": 575,
+        "text": "throw new Error(\"BE-01A forced rollback\");"
+      },
+      {
+        "line": 577,
+        "text": "/BE-01A forced rollback/u,"
+      },
+      {
+        "line": 580,
+        "text": "const afterRollback = await repositories.users.findById(rollbackUser.id);"
+      },
+      {
+        "line": 587,
+        "text": "assert.equal(await repositories.sessions.findByJwtId(rollbackJwtId), null);"
+      },
+      {
+        "line": 588,
+        "text": "assert.equal(await repositories.audit.findById(rollbackAuditId), null);"
+      },
+      {
+        "line": 593,
+        "text": "\"uow-failed-login-rollback\","
+      },
+      {
+        "line": 619,
+        "text": "details: { outcome: \"must_rollback\" },"
+      },
+      {
+        "line": 623,
+        "text": "throw new Error(\"BE-01A forced failed-login rollback\");"
+      },
+      {
+        "line": 625,
+        "text": "/BE-01A forced failed-login rollback/u,"
+      },
+      {
+        "line": 656,
+        "text": "async function cleanup({ postgres, orgId }: TestContext): Promise<void> {"
+      },
+      {
+        "line": 663,
+        "text": ".delete();"
+      },
+      {
+        "line": 664,
+        "text": "await transaction(\"public.users\").where(\"org_id\", orgId).delete();"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "repositories/mongodb-repositories.integration.ts",
+    "sha256": "fb7deae785c6b2d11be0b77148f54186a623fb720f56f93cfa44bb8369470a56",
+    "postgresGuard": false,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [],
+    "cleanup": [],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "repositories/postgres-repositories.integration.ts",
+    "sha256": "539f7c4190e4036abcc725f204b560d85fdc7ccec832f0ac223b884c91d43676",
+    "postgresGuard": false,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [],
+    "cleanup": [],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "repositories/run-repository-integration-tests.ts",
+    "sha256": "88939454ceb0226b4cd997c624d5f1f8bea02f02cb23cc815b3320dfdd83d6cb",
+    "postgresGuard": false,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [],
+    "cleanup": [
+      {
+        "line": 2,
+        "text": "cleanupRepositoryIntegrationData,"
+      },
+      {
+        "line": 22,
+        "text": "await cleanupRepositoryIntegrationData(context);"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "repositories/test-harness.ts",
+    "sha256": "4c2b682d94cac1489beb0a99375929ca271ce1e72f55fa3e7978a8828e81a474",
+    "postgresGuard": true,
+    "mongoGuard": true,
+    "redisGuard": false,
+    "connections": [
+      {
+        "line": 20,
+        "text": "import { requirePostgresTestUrl, requireMongoTestUri } from \"../helpers/isolated-test-connections.js\";"
+      },
+      {
+        "line": 56,
+        "text": "const postgresUrl = requirePostgresTestUrl();"
+      },
+      {
+        "line": 57,
+        "text": "const mongoUri = requireMongoTestUri();"
+      },
+      {
+        "line": 60,
+        "text": "connectionString: postgresUrl,"
+      },
+      {
+        "line": 68,
+        "text": "uri: mongoUri,"
+      }
+    ],
+    "cleanup": [
+      {
+        "line": 102,
+        "text": "export async function cleanupRepositoryIntegrationData("
+      },
+      {
+        "line": 105,
+        "text": "await cleanupPostgresIntegrationData(context.postgres);"
+      },
+      {
+        "line": 106,
+        "text": "await cleanupMongoIntegrationData(context.mongo);"
+      },
+      {
+        "line": 119,
+        "text": "await cleanupRepositoryIntegrationData(context);"
+      },
+      {
+        "line": 121,
+        "text": "await cleanupRepositoryIntegrationData(context);"
+      },
+      {
+        "line": 129,
+        "text": "await cleanupRepositoryIntegrationData(context).catch(() => undefined);"
+      },
+      {
+        "line": 179,
+        "text": "async function cleanupPostgresIntegrationData(postgres: PostgresClient): Promise<void> {"
+      },
+      {
+        "line": 181,
+        "text": "await trx(\"public.incident_events\").whereIn(\"incident_id\", trx(\"public.incidents\").select(\"id\").where(\"org_id\", TEST_ORG_ID)).delete();"
+      },
+      {
+        "line": 182,
+        "text": "await trx(\"public.alerts\").where(\"org_id\", TEST_ORG_ID).delete();"
+      },
+      {
+        "line": 185,
+        "text": ".delete();"
+      },
+      {
+        "line": 186,
+        "text": "await trx(\"public.incidents\").where(\"org_id\", TEST_ORG_ID).delete();"
+      },
+      {
+        "line": 189,
+        "text": ".delete();"
+      },
+      {
+        "line": 190,
+        "text": "await trx(\"public.rules\").where(\"org_id\", TEST_ORG_ID).delete();"
+      },
+      {
+        "line": 191,
+        "text": "await trx(\"public.configuration\").whereLike(\"key\", `${TEST_KEY_PREFIX}%`).delete();"
+      },
+      {
+        "line": 192,
+        "text": "await trx(\"monitor.collector_status\").where(\"org_id\", TEST_ORG_ID).delete();"
+      },
+      {
+        "line": 193,
+        "text": "await trx(\"monitor.queue_metrics\").whereLike(\"queue_name\", `${TEST_QUEUE_PREFIX}%`).delete();"
+      },
+      {
+        "line": 194,
+        "text": "await trx(\"public.assets\").where(\"org_id\", TEST_ORG_ID).delete();"
+      },
+      {
+        "line": 203,
+        "text": ".delete();"
+      },
+      {
+        "line": 215,
+        "text": "async function cleanupMongoIntegrationData(mongo: MongoDbClient): Promise<void> {"
+      },
+      {
+        "line": 221,
+        "text": "mongo.db.collection(\"normalized_events\").deleteMany({ org_id: TEST_ORG_ID }),"
+      },
+      {
+        "line": 222,
+        "text": "mongo.db.collection(\"ai_results\").deleteMany({ org_id: TEST_ORG_ID }),"
+      },
+      {
+        "line": 223,
+        "text": "mongo.db.collection(\"raw_events_archive\").deleteMany({ org_id: TEST_ORG_ID }),"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  },
+  {
+    "file": "repositories/unit-of-work.integration.ts",
+    "sha256": "d009d86f40f3142ab7e1832083028b0dcc4fc44be589a8e4ea0ba49fd161ab12",
+    "postgresGuard": false,
+    "mongoGuard": false,
+    "redisGuard": false,
+    "connections": [],
+    "cleanup": [
+      {
+        "line": 66,
+        "text": "username: \"db09_uow_rollback\","
+      },
+      {
+        "line": 67,
+        "text": "email: \"db09-uow-rollback@example.local\","
+      },
+      {
+        "line": 74,
+        "text": "throw new Error(\"intentional rollback test\");"
+      },
+      {
+        "line": 82,
+        "text": "thrown = error instanceof Error && error.message === \"intentional rollback test\";"
+      }
+    ],
+    "executionStatus": "BLOCKED",
+    "blocker": "Isolated PostgreSQL schema bootstrap permissions and authorized migration privilege statements unavailable"
+  }
+]

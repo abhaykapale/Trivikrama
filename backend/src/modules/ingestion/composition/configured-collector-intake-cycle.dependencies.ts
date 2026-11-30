@@ -6,11 +6,16 @@ import { CollectorFileIntakeService } from "../infrastructure/collector-file-int
 import { ClaimedCollectorBatchReader } from "../infrastructure/claimed-collector-batch.reader.js";
 import { BullMqProcessingQueue } from "../infrastructure/bullmq-processing.queue.js";
 import { createConfiguredCollectorMessageVerifier } from "./configured-ingestion-verification.dependencies.js";
+import { FinalizeCompletedCollectorDuplicateService } from "../application/finalize-completed-collector-duplicate.service.js";
+import { createMongoDbClient, connectMongoDb, closeMongoDb, type MongoDbClientOptions } from "../../../database/mongodb/client.js";
+import { createMongoRepositories } from "../../../database/repositories/mongodb/mongo-repository.factory.js";
 
 export interface CollectorIntakeCycleRuntimeConfiguration {
     readonly handoffRoot: string;
     readonly redisUrl: string;
     readonly collectorTrust: CollectorVerificationRuntimeConfiguration;
+    readonly organizationId: string;
+    readonly mongo: MongoDbClientOptions;
 }
 
 export interface ConfiguredCollectorIntakeCycle {
@@ -29,6 +34,9 @@ export interface ConfiguredCollectorIntakeCycle {
 export function createConfiguredCollectorIntakeCycle(
     configuration: CollectorIntakeCycleRuntimeConfiguration,
 ): ConfiguredCollectorIntakeCycle {
+    const mongoClient = createMongoDbClient();
+    let mongoConnection: Promise<void> | undefined;
+    const repositories = createMongoRepositories(mongoClient);
     const fileIntake = new CollectorFileIntakeService({
         handoffRoot: configuration.handoffRoot,
     });
@@ -48,6 +56,25 @@ export function createConfiguredCollectorIntakeCycle(
         reader,
         verifier,
         processingQueue,
+        completedDuplicateFinalizer: new FinalizeCompletedCollectorDuplicateService({
+            organizationId: configuration.organizationId,
+            rawEventArchive: {
+                async findByBatchId(batchId) {
+                    // Mongo is needed only for completed-duplicate proof. A
+                    // storage outage must not block ordinary durable enqueue.
+                    mongoConnection ??= connectMongoDb(mongoClient, configuration.mongo).catch(error => {
+                        mongoConnection = undefined;
+                        throw error;
+                    });
+                    await mongoConnection;
+                    return repositories.rawEventArchive.findByBatchId(batchId);
+                },
+            },
+            normalizedEvents: repositories.normalizedEvents,
+            reader,
+            verifier,
+            fileIntake,
+        }),
     });
 
     return {
@@ -57,7 +84,7 @@ export function createConfiguredCollectorIntakeCycle(
         }),
 
         async close(): Promise<void> {
-            await processingQueue.close();
+            await Promise.allSettled([processingQueue.close(), closeMongoDb(mongoClient)]);
         },
     };
 }

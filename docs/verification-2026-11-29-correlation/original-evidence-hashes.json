@@ -1,0 +1,57 @@
+[
+  {
+    "path": "real-data-proof/mixed-100-05ba0fa5086345f990af8e9323d8bff3/collector-batches.csv",
+    "bytes": 152,
+    "sha256": "BD00A1A5E65A204FA6B0A81149A0B8797BA98C38D15B29E75DB22197884F01BF"
+  },
+  {
+    "path": "real-data-proof/mixed-100-05ba0fa5086345f990af8e9323d8bff3/collector-event-ids.csv",
+    "bytes": 20256,
+    "sha256": "827375EA796EFD84A461798B6B45C92CECD3C5E03841D6898B1DEC9FB5770EE5"
+  },
+  {
+    "path": "real-data-proof/mixed-100-05ba0fa5086345f990af8e9323d8bff3/correlation-by-source.csv",
+    "bytes": 599,
+    "sha256": "6AE9091C0E7419E794AE78C65BC0BF68DFD8F6451AE675F5AB72B3F6078C5F08"
+  },
+  {
+    "path": "real-data-proof/mixed-100-05ba0fa5086345f990af8e9323d8bff3/detection-reconciliation-1795952296388.json",
+    "bytes": 31928,
+    "sha256": "D47AE5DD9514B302575ABBDBE8FDFDDD3D1D32B7127C5FB028712AEE52249EC7"
+  },
+  {
+    "path": "real-data-proof/mixed-100-05ba0fa5086345f990af8e9323d8bff3/mongo-reconciliation-1795952247968.json",
+    "bytes": 37107,
+    "sha256": "A13417A172F0EC6F9B1B9C8B54513C55105296EB0A4A96BFBD234F9C3AA97647"
+  },
+  {
+    "path": "real-data-proof/mixed-100-05ba0fa5086345f990af8e9323d8bff3/replay-input.jsonl",
+    "bytes": 85285,
+    "sha256": "CAEEF98D9574F28A1A612EC75936CCFFF577E6FB54A7B15C663560D39CD06843"
+  },
+  {
+    "path": "real-data-proof/mixed-100-05ba0fa5086345f990af8e9323d8bff3/replay-manifest.json",
+    "bytes": 517,
+    "sha256": "96963CB10EA0CDCDC23B0DAE14F443A94B2411EEBB5E809A47DF40EB6EA8EBC8"
+  },
+  {
+    "path": "real-data-proof/mixed-100-05ba0fa5086345f990af8e9323d8bff3/selected-original-events.csv",
+    "bytes": 18479,
+    "sha256": "743F3195F5B2EBCED41E1925036DD2C55489C0A7A02934CF88234C7F037B9DA4"
+  },
+  {
+    "path": "real-data-proof/mixed-100-05ba0fa5086345f990af8e9323d8bff3/selection-manifest.json",
+    "bytes": 663,
+    "sha256": "81B1D50F87FE5B7242920BB5B5CB142D4FA14DEACD6C43A95C1590F2A9C96070"
+  },
+  {
+    "path": "real-data-proof/mixed-100-05ba0fa5086345f990af8e9323d8bff3/signed-batches/batch_55e33dfc-8dce-43fb-ab94-d71b1e7077a0.json",
+    "bytes": 242923,
+    "sha256": "DE949BF73DC0508E66C1CF32792ADC9DE1EBB8E2D22C20AC028CD1D3D59953B3"
+  },
+  {
+    "path": "real-data-proof/source/openssh-original/SSH.log",
+    "bytes": 73417506,
+    "sha256": "89EEE9E36C182722F9FADC6E5617A4818FFC66109E7E222B8F9E8B78FC3AA2F3"
+  }
+]

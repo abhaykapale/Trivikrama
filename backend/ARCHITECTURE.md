@@ -6,7 +6,8 @@ The backend is a modular Express service with a single composition root in `src/
 
 - Initialize configuration, Postgres, MongoDB, and Redis before the service listens for traffic.
 - Assemble module dependencies for auth, users, health, ingestion, incidents,
-  Collector monitoring, event investigation, Sigma rule queries, and system proof.
+  Collector monitoring, event investigation, AI insights, Sigma rule queries,
+  and system proof.
 - Mount routes in `app.ts` and start the HTTP listener in `server.ts`.
 - Apply global security middleware and centralized error handling.
 - Handle graceful shutdown through `ShutdownCoordinator`.
@@ -24,6 +25,7 @@ flowchart TD
     USERS["src/modules/users/"]
     INGEST["src/modules/ingestion/"]
     EVENTS["src/modules/events/"]
+    AIINSIGHTS["src/modules/ai-insights/"]
     DETECTION["src/modules/detection/"]
     HEALTH["src/modules/health/"]
     MW["src/middleware/"]
@@ -35,6 +37,7 @@ flowchart TD
     MAIN --> USERS
     MAIN --> INGEST
     MAIN --> EVENTS
+    MAIN --> AIINSIGHTS
     MAIN --> DETECTION
     MAIN --> HEALTH
     MAIN --> APP
@@ -46,12 +49,15 @@ flowchart TD
     APP --> USERS
     APP --> HEALTH
     APP --> EVENTS
+    APP --> AIINSIGHTS
     APP --> DETECTION
 
     AUTH --> DB
     USERS --> DB
     INGEST --> FS["collector handoff filesystem"]
     EVENTS --> DB
+    AIINSIGHTS --> DB
+    AIINSIGHTS --> AIENGINE["internal AI Engine"]
     DETECTION --> DB
 ```
 
@@ -192,6 +198,10 @@ flowchart TD
   PostgreSQL incidents/alerts, MongoDB normalized events, and the existing
   cached AI health monitor. Time ranges, bucket counts, and top-entity results
   are bounded, and only aggregate DTOs leave the module.
+- The AI Insights query module exposes bounded tenant-scoped analytics over
+  persisted AI results and normalized event evidence. It excludes raw feature
+  vectors and tenant identifiers, while active-model metadata is retrieved by
+  a timeout-bounded cached backend adapter rather than from the browser.
 - AUDIT-01A exposes the immutable audit trail to Admin and Security Engineer
   roles through a tenant-derived, read-only investigation API. Its filters,
   time horizon, pagination, and sorting are bounded; internal tenant and state
@@ -220,6 +230,7 @@ flowchart TD
 - [`src/modules/incidents/ARCHITECTURE.md`](./src/modules/incidents/ARCHITECTURE.md): incident correlation, query, and transactional command invariants.
 - [`src/modules/system-proof/ARCHITECTURE.md`](./src/modules/system-proof/ARCHITECTURE.md): fail-closed end-to-end evidence verification.
 - [`src/modules/events/ARCHITECTURE.md`](./src/modules/events/ARCHITECTURE.md): tenant-safe OCSF event search, detail, AI evidence, and export.
+- [`src/modules/ai-insights/ARCHITECTURE.md`](./src/modules/ai-insights/ARCHITECTURE.md): tenant-safe AI analytics and internal active-model metadata.
 - [`src/modules/detection/ARCHITECTURE.md`](./src/modules/detection/ARCHITECTURE.md): Sigma evaluation and tenant-safe rule query APIs.
 - [`src/modules/assets/ARCHITECTURE.md`](./src/modules/assets/ARCHITECTURE.md): tenant-safe asset inventory queries and transactional commands.
 - [`src/modules/dashboard/ARCHITECTURE.md`](./src/modules/dashboard/ARCHITECTURE.md): bounded tenant dashboard analytics across PostgreSQL and MongoDB.

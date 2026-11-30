@@ -3,7 +3,8 @@ import { isDeepStrictEqual } from "node:util";
 import type { AlertRecord, CreateAlertInput } from "../../../database/repositories/alerts/alert.repository.js";
 import type { CreateIncidentEventInput } from "../../../database/repositories/incident-events/incident-event.repository.js";
 import type { IncidentRecord } from "../../../database/repositories/incidents/incident.repository.js";
-import { IncidentCandidateSelector } from "./incident-candidate-ranker.js";
+import { DEFAULT_INCIDENT_CORRELATION_CONFIGURATION, IncidentCandidateSelector } from "./incident-candidate-ranker.js";
+import { withIncidentEvidenceTime, type EvidenceTimedAlert } from "./incident-evidence-time.js";
 import { IncidentRiskScorer } from "./incident-risk-scorer.js";
 import {
   assertSameIncidentNotification,
@@ -69,7 +70,10 @@ export class TransactionalIncidentCorrelator {
     if (enriched.alerts.length === 0) return emptyResult();
 
     const eventsById = new Map(input.events.map((event) => [event.event_id, event]));
-    const alerts = [...enriched.alerts].sort(compareAlerts);
+    const alerts = enriched.alerts.map((alert) => withIncidentEvidenceTime(alert, eventsById,
+      DEFAULT_INCIDENT_CORRELATION_CONFIGURATION.maxDurationHours * 3_600_000))
+      .sort((left, right) => left.evidenceTime.lastEventAt.getTime() -
+        right.evidenceTime.lastEventAt.getTime() || left.id.localeCompare(right.id));
 
     return this.dependencies.unitOfWork.execute(async (transaction) => {
       const persistence = await transaction.alerts.createManyIfAbsent(
@@ -98,7 +102,7 @@ export class TransactionalIncidentCorrelator {
 
   private async correlateAlert(
     transaction: IncidentCorrelationTransaction,
-    alert: UnifiedAlert,
+    alert: EvidenceTimedAlert,
     persisted: AlertRecord,
     eventsById: ReadonlyMap<string, IncidentCorrelationEventSource>,
     evaluatedAt: Date,
@@ -124,7 +128,7 @@ export class TransactionalIncidentCorrelator {
       findOpenCandidates: (candidateInput) =>
         transaction.incidents.findOpenCandidatesForUpdate(candidateInput),
     });
-    const selection = await selector.select({ alert, evaluatedAt });
+    const selection = await selector.select({ alert, evidenceTime: alert.evidenceTime, evaluatedAt });
 
     for (const expiredId of selection.expiredCandidateIds) {
       const expired = await requireIncident(transaction, expiredId, alert.orgId);

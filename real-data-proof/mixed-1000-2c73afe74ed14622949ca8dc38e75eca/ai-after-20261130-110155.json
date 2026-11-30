@@ -1,0 +1,10 @@
+﻿{
+    "status":  "healthy",
+    "model_loaded":  true,
+    "model_version":  "v20261029_061230",
+    "uptime_seconds":  1595.453,
+    "total_predictions":  11,
+    "avg_latency_ms":  132.091,
+    "p99_latency_ms":  172.0,
+    "errors_total":  0
+}

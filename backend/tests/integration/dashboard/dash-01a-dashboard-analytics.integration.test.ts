@@ -12,12 +12,13 @@ import { GetDashboardTimelineUseCase } from "../../../src/modules/dashboard/appl
 import { GetDashboardTopAssetsUseCase } from "../../../src/modules/dashboard/application/get-dashboard-top-assets.use-case.js";
 import { MongoDashboardEventRepository } from "../../../src/modules/dashboard/infrastructure/mongo-dashboard-event.repository.js";
 import { PostgresDashboardRepository } from "../../../src/modules/dashboard/infrastructure/postgres-dashboard.repository.js";
+import { requirePostgresTestUrl, requireMongoTestUri } from "../helpers/isolated-test-connections.js";
 
 test("DASH-01A aggregates real tenant stores without cross-tenant leakage", async (context) => {
   if (process.env.NODE_ENV === "production") throw new Error("DASH-01A integration tests refuse to run in production.");
-  const postgres = createPostgresClient({ connectionString: process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL ?? "postgres://postgres:postgres@localhost:5432/trivikrama", poolMin: 0, poolMax: 2 });
+  const postgres = createPostgresClient({ connectionString: requirePostgresTestUrl(), poolMin: 0, poolMax: 2 });
   const mongo = createMongoDbClient();
-  await connectMongoDb(mongo, { uri: process.env.TEST_MONGODB_URI ?? process.env.MONGODB_URI ?? "mongodb://localhost:27017/trivikrama", maxPoolSize: 2, serverSelectionTimeoutMs: 5_000 });
+  await connectMongoDb(mongo, { uri: requireMongoTestUri(), maxPoolSize: 2, serverSelectionTimeoutMs: 5_000 });
   const suffix = randomUUID();
   const orgId = `dash-01a-${suffix}`;
   const otherOrgId = `dash-01a-other-${suffix}`;

@@ -1,0 +1,168 @@
+[
+  {
+    "archive": "AI-INSIGHTS-secure-frontend-workspace.zip",
+    "sourceFiles": 140,
+    "missing": [],
+    "differentFromSnapshot": [
+      "frontend/src/hooks/use-collector-status.ts",
+      "frontend/src/hooks/use-dashboard-data.ts",
+      "frontend/src/hooks/use-incident-queue.ts",
+      "frontend/src/hooks/use-incident-resource.ts",
+      "frontend/src/utils/audit-query.ts",
+      "frontend/src/components/configuration/configuration-workspace.tsx",
+      "frontend/src/components/ai-insights/ai-insight-workspace.tsx",
+      "frontend/src/components/incidents/incident-queue.tsx",
+      "frontend/src/components/incidents/incident-response-actions.tsx",
+      "frontend/src/components/incidents/incident-detail.tsx",
+      "frontend/src/stores/auth-store.ts"
+    ]
+  },
+  {
+    "archive": "AI-INSIGHTS-secure-query-api.zip",
+    "sourceFiles": 22,
+    "missing": [],
+    "differentFromSnapshot": []
+  },
+  {
+    "archive": "FE-04D-sigma-rule-import-export-ui.zip",
+    "sourceFiles": 104,
+    "missing": [],
+    "differentFromSnapshot": [
+      "frontend/src/stores/auth-store.ts",
+      "frontend/src/services/api/user-schemas.ts",
+      "frontend/src/services/api/users.ts",
+      "frontend/src/hooks/use-dashboard-data.ts",
+      "frontend/src/hooks/use-incident-queue.ts",
+      "frontend/src/hooks/use-incident-resource.ts",
+      "frontend/src/components/incidents/incident-detail.tsx",
+      "frontend/src/components/incidents/incident-queue.tsx",
+      "frontend/src/components/incidents/incident-response-actions.tsx",
+      "frontend/src/components/layout/navigation.ts",
+      "frontend/src/app/(dashboard)/settings/users/page.tsx",
+      "frontend/src/app/(dashboard)/settings/page.tsx",
+      "frontend/src/app/(dashboard)/collector/page.tsx",
+      "frontend/src/app/(dashboard)/audit/page.tsx"
+    ]
+  },
+  {
+    "archive": "FE-05A-collector-processing-health-workspace.zip",
+    "sourceFiles": 110,
+    "missing": [],
+    "differentFromSnapshot": [
+      "frontend/src/components/incidents/incident-response-actions.tsx",
+      "frontend/src/components/incidents/incident-detail.tsx",
+      "frontend/src/components/incidents/incident-queue.tsx",
+      "frontend/src/components/layout/navigation.ts",
+      "frontend/src/components/collector/collector-workspace.tsx",
+      "frontend/src/stores/auth-store.ts",
+      "frontend/src/app/(dashboard)/audit/page.tsx",
+      "frontend/src/app/(dashboard)/settings/page.tsx",
+      "frontend/src/app/(dashboard)/settings/users/page.tsx",
+      "frontend/src/hooks/use-dashboard-data.ts",
+      "frontend/src/hooks/use-incident-resource.ts",
+      "frontend/src/hooks/use-incident-queue.ts",
+      "frontend/src/hooks/use-collector-status.ts",
+      "frontend/src/services/api/user-schemas.ts",
+      "frontend/src/services/api/users.ts"
+    ]
+  },
+  {
+    "archive": "FE-05B-quarantine-investigation-safe-retry.zip",
+    "sourceFiles": 127,
+    "missing": [],
+    "differentFromSnapshot": [
+      "frontend/src/stores/auth-store.ts",
+      "frontend/src/components/incidents/incident-response-actions.tsx",
+      "frontend/src/components/incidents/incident-queue.tsx",
+      "frontend/src/components/incidents/incident-detail.tsx",
+      "frontend/src/components/layout/navigation.ts",
+      "frontend/src/hooks/use-collector-status.ts",
+      "frontend/src/hooks/use-incident-resource.ts",
+      "frontend/src/hooks/use-dashboard-data.ts",
+      "frontend/src/hooks/use-incident-queue.ts",
+      "frontend/src/services/api/user-schemas.ts",
+      "frontend/src/services/api/users.ts",
+      "frontend/src/app/(dashboard)/settings/users/page.tsx",
+      "frontend/src/app/(dashboard)/settings/page.tsx",
+      "frontend/src/app/(dashboard)/audit/page.tsx"
+    ]
+  },
+  {
+    "archive": "FE-06A-immutable-audit-investigation-workspace.zip",
+    "sourceFiles": 120,
+    "missing": [],
+    "differentFromSnapshot": [
+      "frontend/src/app/(dashboard)/settings/users/page.tsx",
+      "frontend/src/app/(dashboard)/settings/page.tsx",
+      "frontend/src/utils/audit-query.ts",
+      "frontend/src/stores/auth-store.ts",
+      "frontend/src/components/layout/navigation.ts",
+      "frontend/src/components/incidents/incident-queue.tsx",
+      "frontend/src/components/incidents/incident-response-actions.tsx",
+      "frontend/src/components/incidents/incident-detail.tsx",
+      "frontend/src/services/api/user-schemas.ts",
+      "frontend/src/services/api/users.ts",
+      "frontend/src/hooks/use-incident-resource.ts",
+      "frontend/src/hooks/use-incident-queue.ts",
+      "frontend/src/hooks/use-collector-status.ts",
+      "frontend/src/hooks/use-dashboard-data.ts"
+    ]
+  },
+  {
+    "archive": "FE-07A-secure-configuration-management-workspace.zip",
+    "sourceFiles": 125,
+    "missing": [],
+    "differentFromSnapshot": [
+      "frontend/src/hooks/use-collector-status.ts",
+      "frontend/src/hooks/use-incident-resource.ts",
+      "frontend/src/hooks/use-incident-queue.ts",
+      "frontend/src/hooks/use-dashboard-data.ts",
+      "frontend/src/services/api/user-schemas.ts",
+      "frontend/src/services/api/users.ts",
+      "frontend/src/stores/auth-store.ts",
+      "frontend/src/components/layout/navigation.ts",
+      "frontend/src/components/incidents/incident-queue.tsx",
+      "frontend/src/components/incidents/incident-detail.tsx",
+      "frontend/src/components/incidents/incident-response-actions.tsx",
+      "frontend/src/components/configuration/configuration-workspace.tsx",
+      "frontend/src/app/(dashboard)/settings/users/page.tsx",
+      "frontend/src/utils/audit-query.ts"
+    ]
+  },
+  {
+    "archive": "FE-08A-secure-administrator-user-management-workspace.zip",
+    "sourceFiles": 128,
+    "missing": [],
+    "differentFromSnapshot": [
+      "frontend/src/hooks/use-collector-status.ts",
+      "frontend/src/hooks/use-incident-resource.ts",
+      "frontend/src/hooks/use-incident-queue.ts",
+      "frontend/src/hooks/use-dashboard-data.ts",
+      "frontend/src/stores/auth-store.ts",
+      "frontend/src/components/layout/navigation.ts",
+      "frontend/src/components/incidents/incident-queue.tsx",
+      "frontend/src/components/incidents/incident-detail.tsx",
+      "frontend/src/components/incidents/incident-response-actions.tsx",
+      "frontend/src/components/configuration/configuration-workspace.tsx",
+      "frontend/src/utils/audit-query.ts"
+    ]
+  },
+  {
+    "archive": "FE-09A-secure-asset-inventory-criticality-workspace.zip",
+    "sourceFiles": 134,
+    "missing": [],
+    "differentFromSnapshot": [
+      "frontend/src/utils/audit-query.ts",
+      "frontend/src/hooks/use-incident-queue.ts",
+      "frontend/src/hooks/use-collector-status.ts",
+      "frontend/src/hooks/use-dashboard-data.ts",
+      "frontend/src/hooks/use-incident-resource.ts",
+      "frontend/src/stores/auth-store.ts",
+      "frontend/src/components/configuration/configuration-workspace.tsx",
+      "frontend/src/components/incidents/incident-detail.tsx",
+      "frontend/src/components/incidents/incident-queue.tsx",
+      "frontend/src/components/incidents/incident-response-actions.tsx",
+      "frontend/src/components/layout/navigation.ts"
+    ]
+  }
+]

@@ -84,7 +84,9 @@ async function handleRetryQuarantinedFile(
     const filename = z.string().trim().min(1).max(512).parse(
       request.params.filename,
     );
+    const principal = requireAuthenticatedPrincipal(request);
     const result = await dependencies.retryQuarantinedFileUseCase.execute({
+      orgId: principal.orgId,
       filename,
     });
 
@@ -148,7 +150,11 @@ async function handleListQuarantinedFiles(
     }
 
     const query = listQuarantineQuerySchema.parse(request.query);
-    const result = await dependencies.listQuarantinedFilesUseCase.execute(query);
+    const principal = requireAuthenticatedPrincipal(request);
+    const result = await dependencies.listQuarantinedFilesUseCase.execute({
+      ...query,
+      orgId: principal.orgId,
+    });
 
     response.status(200).json(result);
   } catch (error: unknown) {

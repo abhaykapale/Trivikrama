@@ -1,0 +1,898 @@
+{
+  "generatedAt": "2026-11-29T11:38:16.387Z",
+  "runId": "05ba0fa5086345f990af8e9323d8bff3",
+  "expectedEvents": 100,
+  "matchingAlerts": 37,
+  "ruleAlerts": 3,
+  "aiAlerts": 34,
+  "linkedEvents": 58,
+  "unlinkedEvents": 42,
+  "incidentIds": [
+    "071b7b3d-bb18-4b6b-ba20-423987ea50e8",
+    "07b35f6f-bd2a-49b7-9726-5a99bb5397a2",
+    "14d7a3f0-c4e7-42c8-90d3-7418aeb4ca25",
+    "1d8cde86-96bd-4247-9919-1c2b462cbc87",
+    "2414be8f-d4c0-48d2-ac24-da91631fba60",
+    "273f1792-dda7-41f4-87da-9a121b650e01",
+    "2a3e5bdf-b777-4c59-a197-4944932def91",
+    "305cbd68-95b3-4c35-a5de-855cd8bead10",
+    "37bf90c0-0ba5-4ff9-a5c5-6eeee8a4bf69",
+    "397982a6-5b46-411d-9744-83ee1588adbe",
+    "44900907-872a-4900-89b6-bd06c27c17e9",
+    "4a23322c-e15f-4dd2-860a-2da3ff76ddfe",
+    "4a238ea1-ae1a-45fc-af05-6bcc987be728",
+    "53fae0a2-7fb7-4732-b477-84ee808cf831",
+    "586b4725-c93a-4519-860c-9d5d429ac82a",
+    "5a4e335b-1ac0-4f37-9ebc-01e9e1092a83",
+    "6e8e1859-3757-4afd-9a1c-9f5989a3ba44",
+    "80816739-c195-4867-96ff-d10fcc81ceb6",
+    "834d16b3-a3ca-4b42-b7fc-5aacfc3643f8",
+    "878c34f4-b83f-467f-b9bd-cbc28c628bb6",
+    "88e43a5b-2b9f-40b2-86f3-8e11da15cf99",
+    "8ca79224-8e14-412b-aac8-578b595409bd",
+    "91ee6c13-a8b8-471a-b633-b19b68405414",
+    "9d216281-e32e-4d68-8d55-42b2007dbb3f",
+    "9eab8edd-11c9-4cb5-ab82-345ea6877537",
+    "a33d5fc3-2e6f-459d-a100-f50fa7ae4829",
+    "a501b880-50d0-4c50-9db7-4151ad4ab0c5",
+    "ad42281e-b247-4f6f-9906-db767a0a30ce",
+    "ae0ef79f-668b-4b6a-8007-6a1dd0a7fa50",
+    "b3f31a36-5817-4543-9374-65a98c7f2260",
+    "b5cf1b5c-ee23-46ac-b759-50fb69c18034",
+    "bded1e4c-ce12-4a83-95ef-8a3e01d01bf0",
+    "beaf2623-1310-45e0-8830-6e043499d3f8",
+    "c00639f7-569a-407e-a034-828f8991197a",
+    "db55d8d8-20f0-48f8-a5d8-f41e3b91d15a",
+    "ddfb2790-fdd3-4a0f-b440-fbcd49fd95db",
+    "ef85e99e-2af3-43da-b875-1a9da038ff82"
+  ],
+  "alerts": [
+    {
+      "id": "53867c07-e476-88d0-8264-b334122aa43f",
+      "incident_id": "5a4e335b-1ac0-4f37-9ebc-01e9e1092a83",
+      "alert_type": "rule",
+      "rule_name": "SSH Brute Force",
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:6f67553df2b150c491f5487faf98ade6465bd46b3e850b4fcf384d48962e855d",
+        "sha256:8b488dd72354bf786164890afb0f04a4c68f7c3bc7b889624c3aac3dc2f0e8c9",
+        "sha256:37ef657e4333be6e2d9974b547699fcdb5a6854af07dea09bd2f79b926ce6391",
+        "sha256:b3684a54386cea5c54026b987bbdd9fda90950e3477a2a475e5d35e51c16a18f",
+        "sha256:d3c221e850a863a425172d574b842f6c05dd841f23f928f60da22cbd995fa0ca",
+        "sha256:0222953d6f855b637b1b7fcf8b11aa8aa3638f9206875789633f2a7ae20104e0",
+        "sha256:961a79e8314bd7e2369d40c4d85e7236f96107ec1ec6afbac8ac4a19e0f0dcb4",
+        "sha256:b71454fb5581b0141810dc207391e1fd9d3ec7f784b5cd82611835dd5cdc3677",
+        "sha256:6c910ff8d4036f5011c50828358641fa45ba00883b9b4c81469a1bf316323ead",
+        "sha256:7188a9534efc96934c792f2782b7e25de903dc3918f04924647cfd53f7cde3cb"
+      ]
+    },
+    {
+      "id": "84deb561-0544-857a-971c-25114741abbe",
+      "incident_id": "beaf2623-1310-45e0-8830-6e043499d3f8",
+      "alert_type": "rule",
+      "rule_name": "SSH Brute Force",
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:1c9ca3937c2b8877b32d9c91dc21840f8235926cd20c2036862557b8f1c16562",
+        "sha256:45cc56ff2a8625a3558156127c346573bbe60b5c56e940cdcbf68db3ab87c321",
+        "sha256:76307443c8a82938fe38d9d4417ffd496445be32e45860e69d429986301d3c65",
+        "sha256:9a9ab149154cd0a2725b7b93c5aa8cd79fd303c513573efdf8ed32ed17ac8ff3",
+        "sha256:0594d1a238602b67320dfdd7b724b2a8d12b422261634cdc20ce37a963d1cb5f",
+        "sha256:411e06ede05095a1a693fcc8366df7bdd8a1b03a74b17a054d96169b6c3922bd",
+        "sha256:61a60834aeba0d6af7b81c600af583c3f56ad5b1ce2ebd253ebfbd1915ebeee3",
+        "sha256:52b2a41e1f29e24f53f4c99f16f2034ac6eae2387bf0bcbcc59135d13dd5d829",
+        "sha256:98737ded6e9066aa7cbfccf4af0fdeaeaeb928730e5b78f8941a9f9a0143c1c5",
+        "sha256:f8be9d0c7159e7ea24f1f7730c623785f0bdb2b800f83a9833959f43a78b79f3"
+      ]
+    },
+    {
+      "id": "f6e364c6-98f2-8b88-8c0f-8d85f50c1fe3",
+      "incident_id": "c00639f7-569a-407e-a034-828f8991197a",
+      "alert_type": "rule",
+      "rule_name": "SSH Brute Force",
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:00a59705647e44eebc497ecfcc8eccd9a621744837c21ad517e8ef2bf9836674",
+        "sha256:ec187228fc5e76f401d295f6fbec4879edafb0e157301e63daa92c68ea33eb97",
+        "sha256:670c29cb187fc8a6dff9b94bbfe43c19a83715be8591d2db51a18cb6ca31c604",
+        "sha256:a3b2ad381053249ae4e7f2c59556dd13ba94092658d5d9e790584476a2d117f0",
+        "sha256:a4ec63f275281e54b5aae59c1002b57525ef30de93fd1f0511cde7786175786e",
+        "sha256:5bc29b1e689dc54ec75c9ad49e6d2587b8926240c1c367b72f015b92856be067",
+        "sha256:660f1880a80fdab18ad76b95f479802efabacb363da623fdd642b20ef643fe3e",
+        "sha256:1f4ecf1a5a1688b66c8a00a812bbcab462040c2dac3046073319e12ae73c3b0f",
+        "sha256:620607574ee0d08889c51beaaa53d6b8a9efcad8c9e4a63e4fd3bdbd64ef8eff",
+        "sha256:7d11b18469eeaa8883d96e4edbad8bd709bc0fd69c83a04469481661e172bb1b"
+      ]
+    },
+    {
+      "id": "003dd261-ccbf-8ab2-b90c-8e1785e3d0b6",
+      "incident_id": "1d8cde86-96bd-4247-9919-1c2b462cbc87",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:0222953d6f855b637b1b7fcf8b11aa8aa3638f9206875789633f2a7ae20104e0"
+      ]
+    },
+    {
+      "id": "0721e9e4-88e4-8a17-acf2-2100e58d00b6",
+      "incident_id": "2414be8f-d4c0-48d2-ac24-da91631fba60",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:6b4a2a075f6634f57e05a6302b9bef8d68b4ec16604b39907fff0c47e26fd67d"
+      ]
+    },
+    {
+      "id": "0e8d35c4-5f6f-867b-890f-6ff2dd4bf8b6",
+      "incident_id": "bded1e4c-ce12-4a83-95ef-8a3e01d01bf0",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:5cb1cffb51c90b6981bdb0e7511e846d8ae365143eea976b1ca40e1c7ede2202"
+      ]
+    },
+    {
+      "id": "0ed3c830-e116-8df0-9f25-441d24dd771a",
+      "incident_id": "586b4725-c93a-4519-860c-9d5d429ac82a",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:2428efb70c4d57311222ddb72f368abed405a4b8c93f6bda0855ecab6595332c"
+      ]
+    },
+    {
+      "id": "114e1e23-92fc-8a15-b925-aabf29f66512",
+      "incident_id": "397982a6-5b46-411d-9744-83ee1588adbe",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:b6ca34862703cdb855382e14cb2b835f4d80e00f5ba1b6b79fa81bcd651e5380"
+      ]
+    },
+    {
+      "id": "1da05e95-b035-8521-ad10-ab338ca2fc07",
+      "incident_id": "4a23322c-e15f-4dd2-860a-2da3ff76ddfe",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:37ef657e4333be6e2d9974b547699fcdb5a6854af07dea09bd2f79b926ce6391"
+      ]
+    },
+    {
+      "id": "2358d7d4-bec7-8a3c-bdb8-0517e000466f",
+      "incident_id": "4a238ea1-ae1a-45fc-af05-6bcc987be728",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:62c68f69308145ed22a050f61b5ea39acc880aae276aaa9b208331e7abfbfe30"
+      ]
+    },
+    {
+      "id": "29077cfa-c4d0-812a-92ee-ad78d85bf0b6",
+      "incident_id": "ddfb2790-fdd3-4a0f-b440-fbcd49fd95db",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:6c910ff8d4036f5011c50828358641fa45ba00883b9b4c81469a1bf316323ead"
+      ]
+    },
+    {
+      "id": "2ac95f17-5018-8cba-ac68-66f5e22b9857",
+      "incident_id": "a501b880-50d0-4c50-9db7-4151ad4ab0c5",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:2bbe8ca389a5a0e172538347d56c83bee15cc45f48b3aa672995c72fed40e9ea"
+      ]
+    },
+    {
+      "id": "3182b1c1-0f4b-82f9-9257-70480d320e69",
+      "incident_id": "2a3e5bdf-b777-4c59-a197-4944932def91",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:7188a9534efc96934c792f2782b7e25de903dc3918f04924647cfd53f7cde3cb"
+      ]
+    },
+    {
+      "id": "3efa1f33-4170-8a75-869f-8ba13eb4f39b",
+      "incident_id": "88e43a5b-2b9f-40b2-86f3-8e11da15cf99",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:08b38a398e58f77794d6ef93c5754685ae415826b6a6cc33eed0f34a70c69cd8"
+      ]
+    },
+    {
+      "id": "47ec9a12-94b1-86f3-8420-54a32d81097c",
+      "incident_id": "ad42281e-b247-4f6f-9906-db767a0a30ce",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:aec9120c2975af9c42fa3c8d7d4e0675f4ffc79fd4144d14b749745767d3f182"
+      ]
+    },
+    {
+      "id": "486077c9-0524-8c4c-82f0-b14ffb917ec5",
+      "incident_id": "a33d5fc3-2e6f-459d-a100-f50fa7ae4829",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:b71454fb5581b0141810dc207391e1fd9d3ec7f784b5cd82611835dd5cdc3677"
+      ]
+    },
+    {
+      "id": "4fb47cc0-545c-8585-ab52-baf1b25e5ff3",
+      "incident_id": "db55d8d8-20f0-48f8-a5d8-f41e3b91d15a",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:79850d32f7fff69d2ceb49b1ee783ae90b8d70c017722000ef1ff335e3fcfb2a"
+      ]
+    },
+    {
+      "id": "57a5a393-5798-83d4-abfa-e1b73089c9c0",
+      "incident_id": "14d7a3f0-c4e7-42c8-90d3-7418aeb4ca25",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:1a24c3b9aeac44bf4d03f9b4b5d5d52bb5aa99795a0de0a92d7a7f3808341bb9"
+      ]
+    },
+    {
+      "id": "62bc6c29-4fb2-8e39-9e14-033c0bf00381",
+      "incident_id": "53fae0a2-7fb7-4732-b477-84ee808cf831",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:4005fd8bd433f44730c907eee14ff81a75b43bb4580663f9763f5dbbe01f55fa"
+      ]
+    },
+    {
+      "id": "6514972e-256a-8934-bb85-ed523184ec13",
+      "incident_id": "305cbd68-95b3-4c35-a5de-855cd8bead10",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:4562d942b150c0c35590dc6d71321b1260977b0c60e4dd6ea840ba272de908fd"
+      ]
+    },
+    {
+      "id": "76d206f0-8fd3-899a-ae48-7354d51eebd2",
+      "incident_id": "071b7b3d-bb18-4b6b-ba20-423987ea50e8",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:961a79e8314bd7e2369d40c4d85e7236f96107ec1ec6afbac8ac4a19e0f0dcb4"
+      ]
+    },
+    {
+      "id": "85727d9b-0eb2-8d2d-808f-8f5eaccc2acf",
+      "incident_id": "91ee6c13-a8b8-471a-b633-b19b68405414",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:464ee09f890aa7ddbaf056e69296b2bef7eb58a914dca01a298cdd10f2786c92"
+      ]
+    },
+    {
+      "id": "99e18f06-2a04-873a-a686-3122185cadd5",
+      "incident_id": "07b35f6f-bd2a-49b7-9726-5a99bb5397a2",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:cf959a6527bb4886ab21172a9e3b48a36181a81c42e6afcc400b3bbe1e2d7596"
+      ]
+    },
+    {
+      "id": "a1adb224-6b6c-8879-84fb-31d437c8f7e7",
+      "incident_id": "9d216281-e32e-4d68-8d55-42b2007dbb3f",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:98a7a8621eaf308bb8d8487f92d3a7ee097dfca791ea3b41bf06eaadf74250fc"
+      ]
+    },
+    {
+      "id": "a1ba108d-27e8-8cee-a501-5b9ab72298cb",
+      "incident_id": "b3f31a36-5817-4543-9374-65a98c7f2260",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:a7c551e281f57a27d5993043c7a4765f9398513d15841c9ee5d22a5a33579936"
+      ]
+    },
+    {
+      "id": "aba59c99-e3f5-807a-9e29-98a8ee4fe69d",
+      "incident_id": "9eab8edd-11c9-4cb5-ab82-345ea6877537",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:5f0f8c0f3367f71d0004c48990489ad46a9ca7895146c50823a0bbd9677eb232"
+      ]
+    },
+    {
+      "id": "b72c2cb9-1e2d-8f67-a5b6-175118227c64",
+      "incident_id": "ae0ef79f-668b-4b6a-8007-6a1dd0a7fa50",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:96d6e02357988a6b72091a50aecfc435f0bfddafd773e70bfb2761b4666cd6f3"
+      ]
+    },
+    {
+      "id": "c21732f3-0141-89a6-9f8e-860310fb743b",
+      "incident_id": "878c34f4-b83f-467f-b9bd-cbc28c628bb6",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:55f548905849d03334fca28acd0d940017e6309f9c674521a8ed11616a24131d"
+      ]
+    },
+    {
+      "id": "c5f6ac2b-2d4c-80ae-81ea-dd04419bb7ad",
+      "incident_id": "6e8e1859-3757-4afd-9a1c-9f5989a3ba44",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:9d4d9cd84ef1e2cb272f727a9848d1d2575c932b5849b33f99afddb9e6f998ab"
+      ]
+    },
+    {
+      "id": "c6fa515f-2930-89ee-9f98-39996df165cf",
+      "incident_id": "b5cf1b5c-ee23-46ac-b759-50fb69c18034",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:d9c456c2f0caf7c533bda705034e132bdf701e523c4e9ff91a287298d5e3b324"
+      ]
+    },
+    {
+      "id": "c9cfda92-49de-8698-bc38-2b8ee33dee90",
+      "incident_id": "37bf90c0-0ba5-4ff9-a5c5-6eeee8a4bf69",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:607ba3bdab35362d54d8100a33df59ac7607ef134401dd268d2425c0dd069f85"
+      ]
+    },
+    {
+      "id": "d661e1b5-34f3-854b-9e48-c521ee1d41a7",
+      "incident_id": "44900907-872a-4900-89b6-bd06c27c17e9",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:bd41e2169ab596dc91ce8624bd97b2721f0f64c5e86fe7ee9be5065cb06034bf"
+      ]
+    },
+    {
+      "id": "db7a6af7-6408-81fa-bc4d-c3f7cdc41500",
+      "incident_id": "273f1792-dda7-41f4-87da-9a121b650e01",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:9dcdbed23c9c68c71178d4ba9377d033ea21fdcd2ad301435bb632959ec0a00f"
+      ]
+    },
+    {
+      "id": "e846281c-075b-8423-bbd5-83e0517ab457",
+      "incident_id": "834d16b3-a3ca-4b42-b7fc-5aacfc3643f8",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:e189292a712d453fd2717f8537de786d468debcd629df22cea6f55f10c866375"
+      ]
+    },
+    {
+      "id": "e9b2183f-0778-8801-9a61-5cbbdee49301",
+      "incident_id": "8ca79224-8e14-412b-aac8-578b595409bd",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:5327641405a924cea9d83e58411fbf28e425d1676f1ff35f6fbdb30a277b4f70"
+      ]
+    },
+    {
+      "id": "f352440c-258c-8ad8-8f2a-094d0c4add71",
+      "incident_id": "80816739-c195-4867-96ff-d10fcc81ceb6",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:999cc1bc37bbec4f6359f4230a8259dfc3de3fa2a9a9469215cc8a64be5b8a4c"
+      ]
+    },
+    {
+      "id": "fc1eb626-213e-8df1-a648-7f8468ff564d",
+      "incident_id": "ef85e99e-2af3-43da-b875-1a9da038ff82",
+      "alert_type": "ai",
+      "rule_name": null,
+      "severity": "high",
+      "matched_event_ids": [
+        "sha256:8ce60eef2fb85b293b7a279dbbb764960271a45fff911287ede3affdef7c1147"
+      ]
+    }
+  ],
+  "incidentLinks": [
+    {
+      "event_id": "sha256:961a79e8314bd7e2369d40c4d85e7236f96107ec1ec6afbac8ac4a19e0f0dcb4",
+      "incident_id": "071b7b3d-bb18-4b6b-ba20-423987ea50e8",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "42.85"
+    },
+    {
+      "event_id": "sha256:cf959a6527bb4886ab21172a9e3b48a36181a81c42e6afcc400b3bbe1e2d7596",
+      "incident_id": "07b35f6f-bd2a-49b7-9726-5a99bb5397a2",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.26"
+    },
+    {
+      "event_id": "sha256:1a24c3b9aeac44bf4d03f9b4b5d5d52bb5aa99795a0de0a92d7a7f3808341bb9",
+      "incident_id": "14d7a3f0-c4e7-42c8-90d3-7418aeb4ca25",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.29"
+    },
+    {
+      "event_id": "sha256:0222953d6f855b637b1b7fcf8b11aa8aa3638f9206875789633f2a7ae20104e0",
+      "incident_id": "1d8cde86-96bd-4247-9919-1c2b462cbc87",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "42.30"
+    },
+    {
+      "event_id": "sha256:6b4a2a075f6634f57e05a6302b9bef8d68b4ec16604b39907fff0c47e26fd67d",
+      "incident_id": "2414be8f-d4c0-48d2-ac24-da91631fba60",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.52"
+    },
+    {
+      "event_id": "sha256:9dcdbed23c9c68c71178d4ba9377d033ea21fdcd2ad301435bb632959ec0a00f",
+      "incident_id": "273f1792-dda7-41f4-87da-9a121b650e01",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.56"
+    },
+    {
+      "event_id": "sha256:7188a9534efc96934c792f2782b7e25de903dc3918f04924647cfd53f7cde3cb",
+      "incident_id": "2a3e5bdf-b777-4c59-a197-4944932def91",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.09"
+    },
+    {
+      "event_id": "sha256:4562d942b150c0c35590dc6d71321b1260977b0c60e4dd6ea840ba272de908fd",
+      "incident_id": "305cbd68-95b3-4c35-a5de-855cd8bead10",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "42.16"
+    },
+    {
+      "event_id": "sha256:607ba3bdab35362d54d8100a33df59ac7607ef134401dd268d2425c0dd069f85",
+      "incident_id": "37bf90c0-0ba5-4ff9-a5c5-6eeee8a4bf69",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.41"
+    },
+    {
+      "event_id": "sha256:b6ca34862703cdb855382e14cb2b835f4d80e00f5ba1b6b79fa81bcd651e5380",
+      "incident_id": "397982a6-5b46-411d-9744-83ee1588adbe",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.49"
+    },
+    {
+      "event_id": "sha256:bd41e2169ab596dc91ce8624bd97b2721f0f64c5e86fe7ee9be5065cb06034bf",
+      "incident_id": "44900907-872a-4900-89b6-bd06c27c17e9",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "42.45"
+    },
+    {
+      "event_id": "sha256:37ef657e4333be6e2d9974b547699fcdb5a6854af07dea09bd2f79b926ce6391",
+      "incident_id": "4a23322c-e15f-4dd2-860a-2da3ff76ddfe",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "42.11"
+    },
+    {
+      "event_id": "sha256:62c68f69308145ed22a050f61b5ea39acc880aae276aaa9b208331e7abfbfe30",
+      "incident_id": "4a238ea1-ae1a-45fc-af05-6bcc987be728",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "42.26"
+    },
+    {
+      "event_id": "sha256:4005fd8bd433f44730c907eee14ff81a75b43bb4580663f9763f5dbbe01f55fa",
+      "incident_id": "53fae0a2-7fb7-4732-b477-84ee808cf831",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.44"
+    },
+    {
+      "event_id": "sha256:2428efb70c4d57311222ddb72f368abed405a4b8c93f6bda0855ecab6595332c",
+      "incident_id": "586b4725-c93a-4519-860c-9d5d429ac82a",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.70"
+    },
+    {
+      "event_id": "sha256:0222953d6f855b637b1b7fcf8b11aa8aa3638f9206875789633f2a7ae20104e0",
+      "incident_id": "5a4e335b-1ac0-4f37-9ebc-01e9e1092a83",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:37ef657e4333be6e2d9974b547699fcdb5a6854af07dea09bd2f79b926ce6391",
+      "incident_id": "5a4e335b-1ac0-4f37-9ebc-01e9e1092a83",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:6c910ff8d4036f5011c50828358641fa45ba00883b9b4c81469a1bf316323ead",
+      "incident_id": "5a4e335b-1ac0-4f37-9ebc-01e9e1092a83",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:6f67553df2b150c491f5487faf98ade6465bd46b3e850b4fcf384d48962e855d",
+      "incident_id": "5a4e335b-1ac0-4f37-9ebc-01e9e1092a83",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:7188a9534efc96934c792f2782b7e25de903dc3918f04924647cfd53f7cde3cb",
+      "incident_id": "5a4e335b-1ac0-4f37-9ebc-01e9e1092a83",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:8b488dd72354bf786164890afb0f04a4c68f7c3bc7b889624c3aac3dc2f0e8c9",
+      "incident_id": "5a4e335b-1ac0-4f37-9ebc-01e9e1092a83",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:961a79e8314bd7e2369d40c4d85e7236f96107ec1ec6afbac8ac4a19e0f0dcb4",
+      "incident_id": "5a4e335b-1ac0-4f37-9ebc-01e9e1092a83",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:b3684a54386cea5c54026b987bbdd9fda90950e3477a2a475e5d35e51c16a18f",
+      "incident_id": "5a4e335b-1ac0-4f37-9ebc-01e9e1092a83",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:b71454fb5581b0141810dc207391e1fd9d3ec7f784b5cd82611835dd5cdc3677",
+      "incident_id": "5a4e335b-1ac0-4f37-9ebc-01e9e1092a83",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:d3c221e850a863a425172d574b842f6c05dd841f23f928f60da22cbd995fa0ca",
+      "incident_id": "5a4e335b-1ac0-4f37-9ebc-01e9e1092a83",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:9d4d9cd84ef1e2cb272f727a9848d1d2575c932b5849b33f99afddb9e6f998ab",
+      "incident_id": "6e8e1859-3757-4afd-9a1c-9f5989a3ba44",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.31"
+    },
+    {
+      "event_id": "sha256:999cc1bc37bbec4f6359f4230a8259dfc3de3fa2a9a9469215cc8a64be5b8a4c",
+      "incident_id": "80816739-c195-4867-96ff-d10fcc81ceb6",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.32"
+    },
+    {
+      "event_id": "sha256:e189292a712d453fd2717f8537de786d468debcd629df22cea6f55f10c866375",
+      "incident_id": "834d16b3-a3ca-4b42-b7fc-5aacfc3643f8",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.48"
+    },
+    {
+      "event_id": "sha256:55f548905849d03334fca28acd0d940017e6309f9c674521a8ed11616a24131d",
+      "incident_id": "878c34f4-b83f-467f-b9bd-cbc28c628bb6",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "44.09"
+    },
+    {
+      "event_id": "sha256:08b38a398e58f77794d6ef93c5754685ae415826b6a6cc33eed0f34a70c69cd8",
+      "incident_id": "88e43a5b-2b9f-40b2-86f3-8e11da15cf99",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.10"
+    },
+    {
+      "event_id": "sha256:5327641405a924cea9d83e58411fbf28e425d1676f1ff35f6fbdb30a277b4f70",
+      "incident_id": "8ca79224-8e14-412b-aac8-578b595409bd",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.49"
+    },
+    {
+      "event_id": "sha256:464ee09f890aa7ddbaf056e69296b2bef7eb58a914dca01a298cdd10f2786c92",
+      "incident_id": "91ee6c13-a8b8-471a-b633-b19b68405414",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.50"
+    },
+    {
+      "event_id": "sha256:98a7a8621eaf308bb8d8487f92d3a7ee097dfca791ea3b41bf06eaadf74250fc",
+      "incident_id": "9d216281-e32e-4d68-8d55-42b2007dbb3f",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.57"
+    },
+    {
+      "event_id": "sha256:5f0f8c0f3367f71d0004c48990489ad46a9ca7895146c50823a0bbd9677eb232",
+      "incident_id": "9eab8edd-11c9-4cb5-ab82-345ea6877537",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "42.69"
+    },
+    {
+      "event_id": "sha256:b71454fb5581b0141810dc207391e1fd9d3ec7f784b5cd82611835dd5cdc3677",
+      "incident_id": "a33d5fc3-2e6f-459d-a100-f50fa7ae4829",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "42.51"
+    },
+    {
+      "event_id": "sha256:2bbe8ca389a5a0e172538347d56c83bee15cc45f48b3aa672995c72fed40e9ea",
+      "incident_id": "a501b880-50d0-4c50-9db7-4151ad4ab0c5",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.23"
+    },
+    {
+      "event_id": "sha256:aec9120c2975af9c42fa3c8d7d4e0675f4ffc79fd4144d14b749745767d3f182",
+      "incident_id": "ad42281e-b247-4f6f-9906-db767a0a30ce",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "42.99"
+    },
+    {
+      "event_id": "sha256:96d6e02357988a6b72091a50aecfc435f0bfddafd773e70bfb2761b4666cd6f3",
+      "incident_id": "ae0ef79f-668b-4b6a-8007-6a1dd0a7fa50",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "42.22"
+    },
+    {
+      "event_id": "sha256:a7c551e281f57a27d5993043c7a4765f9398513d15841c9ee5d22a5a33579936",
+      "incident_id": "b3f31a36-5817-4543-9374-65a98c7f2260",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.72"
+    },
+    {
+      "event_id": "sha256:d9c456c2f0caf7c533bda705034e132bdf701e523c4e9ff91a287298d5e3b324",
+      "incident_id": "b5cf1b5c-ee23-46ac-b759-50fb69c18034",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.27"
+    },
+    {
+      "event_id": "sha256:5cb1cffb51c90b6981bdb0e7511e846d8ae365143eea976b1ca40e1c7ede2202",
+      "incident_id": "bded1e4c-ce12-4a83-95ef-8a3e01d01bf0",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.61"
+    },
+    {
+      "event_id": "sha256:0594d1a238602b67320dfdd7b724b2a8d12b422261634cdc20ce37a963d1cb5f",
+      "incident_id": "beaf2623-1310-45e0-8830-6e043499d3f8",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:1c9ca3937c2b8877b32d9c91dc21840f8235926cd20c2036862557b8f1c16562",
+      "incident_id": "beaf2623-1310-45e0-8830-6e043499d3f8",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:411e06ede05095a1a693fcc8366df7bdd8a1b03a74b17a054d96169b6c3922bd",
+      "incident_id": "beaf2623-1310-45e0-8830-6e043499d3f8",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:45cc56ff2a8625a3558156127c346573bbe60b5c56e940cdcbf68db3ab87c321",
+      "incident_id": "beaf2623-1310-45e0-8830-6e043499d3f8",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:52b2a41e1f29e24f53f4c99f16f2034ac6eae2387bf0bcbcc59135d13dd5d829",
+      "incident_id": "beaf2623-1310-45e0-8830-6e043499d3f8",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:61a60834aeba0d6af7b81c600af583c3f56ad5b1ce2ebd253ebfbd1915ebeee3",
+      "incident_id": "beaf2623-1310-45e0-8830-6e043499d3f8",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:76307443c8a82938fe38d9d4417ffd496445be32e45860e69d429986301d3c65",
+      "incident_id": "beaf2623-1310-45e0-8830-6e043499d3f8",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:98737ded6e9066aa7cbfccf4af0fdeaeaeb928730e5b78f8941a9f9a0143c1c5",
+      "incident_id": "beaf2623-1310-45e0-8830-6e043499d3f8",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:9a9ab149154cd0a2725b7b93c5aa8cd79fd303c513573efdf8ed32ed17ac8ff3",
+      "incident_id": "beaf2623-1310-45e0-8830-6e043499d3f8",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:f8be9d0c7159e7ea24f1f7730c623785f0bdb2b800f83a9833959f43a78b79f3",
+      "incident_id": "beaf2623-1310-45e0-8830-6e043499d3f8",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:00a59705647e44eebc497ecfcc8eccd9a621744837c21ad517e8ef2bf9836674",
+      "incident_id": "c00639f7-569a-407e-a034-828f8991197a",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:1f4ecf1a5a1688b66c8a00a812bbcab462040c2dac3046073319e12ae73c3b0f",
+      "incident_id": "c00639f7-569a-407e-a034-828f8991197a",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:5bc29b1e689dc54ec75c9ad49e6d2587b8926240c1c367b72f015b92856be067",
+      "incident_id": "c00639f7-569a-407e-a034-828f8991197a",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:620607574ee0d08889c51beaaa53d6b8a9efcad8c9e4a63e4fd3bdbd64ef8eff",
+      "incident_id": "c00639f7-569a-407e-a034-828f8991197a",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:660f1880a80fdab18ad76b95f479802efabacb363da623fdd642b20ef643fe3e",
+      "incident_id": "c00639f7-569a-407e-a034-828f8991197a",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:670c29cb187fc8a6dff9b94bbfe43c19a83715be8591d2db51a18cb6ca31c604",
+      "incident_id": "c00639f7-569a-407e-a034-828f8991197a",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:7d11b18469eeaa8883d96e4edbad8bd709bc0fd69c83a04469481661e172bb1b",
+      "incident_id": "c00639f7-569a-407e-a034-828f8991197a",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:a3b2ad381053249ae4e7f2c59556dd13ba94092658d5d9e790584476a2d117f0",
+      "incident_id": "c00639f7-569a-407e-a034-828f8991197a",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:a4ec63f275281e54b5aae59c1002b57525ef30de93fd1f0511cde7786175786e",
+      "incident_id": "c00639f7-569a-407e-a034-828f8991197a",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:ec187228fc5e76f401d295f6fbec4879edafb0e157301e63daa92c68ea33eb97",
+      "incident_id": "c00639f7-569a-407e-a034-828f8991197a",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "47.25"
+    },
+    {
+      "event_id": "sha256:79850d32f7fff69d2ceb49b1ee783ae90b8d70c017722000ef1ff335e3fcfb2a",
+      "incident_id": "db55d8d8-20f0-48f8-a5d8-f41e3b91d15a",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.31"
+    },
+    {
+      "event_id": "sha256:6c910ff8d4036f5011c50828358641fa45ba00883b9b4c81469a1bf316323ead",
+      "incident_id": "ddfb2790-fdd3-4a0f-b440-fbcd49fd95db",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "43.06"
+    },
+    {
+      "event_id": "sha256:8ce60eef2fb85b293b7a279dbbb764960271a45fff911287ede3affdef7c1147",
+      "incident_id": "ef85e99e-2af3-43da-b875-1a9da038ff82",
+      "status": "open",
+      "severity": "medium",
+      "risk_score": "42.04"
+    }
+  ]
+}

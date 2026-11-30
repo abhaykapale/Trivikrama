@@ -34,5 +34,7 @@ test("InMemoryProcessingQueue treats the same batchId as an idempotent retry", a
     assert.deepEqual(result, {
         status: "already_exists",
         jobId: TEST_JOB.batchId,
+        state: "waiting",
+        job: TEST_JOB,
     });
 });

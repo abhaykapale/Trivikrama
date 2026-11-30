@@ -44,7 +44,7 @@ for (const role of ["admin", "security_engineer"] as const) {
     const response = await call(harness.app, role, "?page=2&limit=10");
 
     assert.equal(response.status, 200);
-    assert.deepEqual(harness.inputs, [{ page: 2, limit: 10 }]);
+    assert.deepEqual(harness.inputs, [{ orgId: "org-alpha", page: 2, limit: 10 }]);
     assert.deepEqual(response.body, {
       data: [],
       pagination: { page: 2, limit: 10, total: 0, totalPages: 0 },
@@ -58,7 +58,7 @@ test("GET /collector/quarantine applies documented pagination defaults", async (
   const response = await call(harness.app, "admin");
 
   assert.equal(response.status, 200);
-  assert.deepEqual(harness.inputs, [{ page: 1, limit: 25 }]);
+  assert.deepEqual(harness.inputs, [{ orgId: "org-alpha", page: 1, limit: 25 }]);
 });
 
 test("GET /collector/quarantine rejects invalid pagination", async () => {
@@ -123,14 +123,14 @@ for (const [code, status] of [
 
 interface Harness {
   readonly app: Express;
-  readonly inputs: Array<{ readonly page: number; readonly limit: number }>;
+  readonly inputs: Array<{ readonly orgId: string; readonly page: number; readonly limit: number }>;
   readonly retryFilenames: string[];
   addToken(token: string, role: AuthRole): void;
 }
 
 function createHarness(retryError?: QuarantineRetryError): Harness {
   const roles = new Map<string, AuthRole>();
-  const inputs: Array<{ readonly page: number; readonly limit: number }> = [];
+  const inputs: Array<{ readonly orgId: string; readonly page: number; readonly limit: number }> = [];
   const retryFilenames: string[] = [];
   const jwtService: IJwtService = {
     async sign(claims: JwtClaims) {
@@ -186,7 +186,8 @@ function createHarness(retryError?: QuarantineRetryError): Harness {
           return {
             data: [],
             pagination: {
-              ...input,
+              page: input.page,
+              limit: input.limit,
               total: 0,
               totalPages: 0,
             },
@@ -194,7 +195,8 @@ function createHarness(retryError?: QuarantineRetryError): Harness {
         },
       },
       retryQuarantinedFileUseCase: {
-        async execute({ filename }) {
+        async execute({ filename, orgId }) {
+          assert.equal(orgId, "org-alpha");
           retryFilenames.push(filename);
 
           if (retryError !== undefined) {

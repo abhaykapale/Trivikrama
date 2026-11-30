@@ -121,30 +121,13 @@ export class PostgresIncidentRepository implements IIncidentRepository {
   public async findOpenCandidates(
     input: IncidentCorrelationCandidateInput,
   ): Promise<readonly IncidentRecord[]> {
-    const { orgId, entities, activeAfter, limit } =
-      prepareIncidentCorrelationCandidateInput(input);
+    const prepared = prepareIncidentCorrelationCandidateInput(input);
+    const { entities, limit } = prepared;
     if (entities.length === 0) {
       return [];
     }
 
-    const rows = await this.baseQuery()
-      .where("org_id", orgId)
-      .whereIn("status", ["open", "investigating"])
-      .whereNotNull("last_event_at")
-      .where("last_event_at", ">=", activeAfter)
-      .andWhere((builder) => {
-        for (const entity of entities) {
-          builder.orWhere((candidate) => {
-            candidate
-              .where("entity_type", entity.type)
-              .where("primary_entity", entity.value);
-          });
-        }
-      })
-      .orderBy("last_event_at", "desc")
-      .orderBy("risk_score", "desc")
-      .orderBy("created_at", "asc")
-      .orderBy("id", "asc")
+    const rows = await this.candidateQuery(prepared)
       .limit(limit);
 
     return rows.map(mapIncidentRow);
@@ -153,15 +136,11 @@ export class PostgresIncidentRepository implements IIncidentRepository {
   public async findOpenCandidatesForUpdate(
     input: IncidentCorrelationCandidateInput,
   ): Promise<readonly IncidentRecord[]> {
-    const { orgId, entities, activeAfter, limit } =
-      prepareIncidentCorrelationCandidateInput(input);
+    const prepared = prepareIncidentCorrelationCandidateInput(input);
+    const { entities, limit } = prepared;
     if (entities.length === 0) return [];
 
-    const rows = await this.candidateQuery(orgId, entities, activeAfter)
-      .orderBy("last_event_at", "desc")
-      .orderBy("risk_score", "desc")
-      .orderBy("created_at", "asc")
-      .orderBy("id", "asc")
+    const rows = await this.candidateQuery(prepared)
       .limit(limit)
       .forUpdate();
     return rows.map(mapIncidentRow);
@@ -338,15 +317,16 @@ export class PostgresIncidentRepository implements IIncidentRepository {
   }
 
   private candidateQuery(
-    orgId: string,
-    entities: IncidentCorrelationCandidateInput["entities"],
-    activeAfter: Date,
+    input: IncidentCorrelationCandidateInput,
   ) {
-    return this.baseQuery()
+    const { orgId, entities, activeAfter, activeBefore } = input;
+    const query = this.baseQuery()
       .where("org_id", orgId)
       .whereIn("status", ["open", "investigating"])
       .whereNotNull("last_event_at")
       .where("last_event_at", ">=", activeAfter)
+      .where("last_event_at", "<=", activeBefore)
+      .where("alert_count", "<", 500)
       .andWhere((builder) => {
         for (const entity of entities) {
           builder.orWhere((candidate) => {
@@ -356,6 +336,24 @@ export class PostgresIncidentRepository implements IIncidentRepository {
           });
         }
       });
+    if (input.evidenceBounds) {
+      const bounds = input.evidenceBounds;
+      // Restrict both ends before LIMIT; the existing tenant/entity/time index
+      // supplies the bounded candidate range, these are residual predicates.
+      query.whereNotNull("first_event_at")
+        .where("first_event_at", ">", new Date(bounds.lastEventAt.getTime() - bounds.maxDurationMs))
+        .where("last_event_at", "<", new Date(bounds.firstEventAt.getTime() + bounds.maxDurationMs))
+        .whereRaw("last_event_at - first_event_at < (? * interval '1 millisecond')", [bounds.maxDurationMs]);
+    }
+    // Eligible live candidates must not be hidden by expired rows at LIMIT.
+    // Expired rows remain visible for the existing audited auto-close path.
+    if (input.createdAfter) query.orderByRaw("(created_at > ?) DESC", [input.createdAfter]);
+    query.orderByRaw(
+      "(SELECT count(*) FROM jsonb_array_elements(?::jsonb) AS e(value) WHERE entities @> jsonb_build_array(e.value)) DESC",
+      [JSON.stringify(entities)],
+    ).orderBy("last_event_at", "desc");
+    if (input.source) query.orderByRaw("(source IN (?, 'both')) DESC", [input.source]);
+    return query.orderBy("created_at", "asc").orderBy("id", "asc");
   }
 }
 

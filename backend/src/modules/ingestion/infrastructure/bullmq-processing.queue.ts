@@ -1,4 +1,4 @@
-import { Queue } from "bullmq";
+import { Queue, type Job } from "bullmq";
 import { Redis } from "ioredis";
 
 import type {
@@ -55,33 +55,52 @@ export class BullMqProcessingQueue implements IProcessingQueue {
         const existingJob = await this.queue.getJob(jobId);
 
         if (existingJob !== undefined) {
-            if ((await existingJob.getState()) === "failed") {
-                await existingJob.retry("failed");
-
-                return {
-                    status: "enqueued",
-                    jobId,
-                };
-            }
-
-            return {
-                status: "already_exists",
-                jobId,
-            };
+            return this.handleExisting(existingJob, job);
         }
 
         await this.queue.add(PROCESS_COLLECTOR_BATCH_JOB_NAME, job, { jobId });
 
-        return {
-            status: "enqueued",
-            jobId,
-        };
+        // add() may lose a concurrent job-ID race. Read persisted data rather
+        // than trusting the input data returned by add().
+        const persisted = await this.queue.getJob(jobId);
+        if (persisted === undefined) throw new Error("Collector queue job disappeared after enqueue.");
+        if (persisted.data.processingFileName !== job.processingFileName ||
+            persisted.data.enqueuedAt !== job.enqueuedAt) {
+            return this.handleExisting(persisted, job);
+        }
+        if (!sameBatch(persisted.data, job)) return { status: "batch_id_collision", jobId };
+        return { status: "enqueued", jobId };
+    }
+
+    private async handleExisting(
+        existingJob: Job<CollectorProcessingJob>,
+        incoming: CollectorProcessingJob,
+    ): Promise<ProcessingQueueEnqueueResult> {
+        const jobId = incoming.batchId;
+        if (existingJob.name !== PROCESS_COLLECTOR_BATCH_JOB_NAME || !sameBatch(existingJob.data, incoming)) {
+            return { status: "batch_id_collision", jobId };
+        }
+        const state = await existingJob.getState();
+        // A removed/missing job is retried by the next intake cycle.
+        if (state === "unknown") throw new Error("Collector queue job disappeared during inspection.");
+        if (state === "failed") {
+            await existingJob.retry("failed");
+
+            return { status: "enqueued", jobId };
+        }
+
+        return { status: "already_exists", jobId, state, job: existingJob.data };
     }
 
     public async close(): Promise<void> {
         await this.queue.close();
         this.connection.disconnect();
     }
+}
+
+function sameBatch(left: CollectorProcessingJob, right: CollectorProcessingJob): boolean {
+    return left.batchId === right.batchId && left.collectorId === right.collectorId &&
+        left.canonicalUnsignedSha256 === right.canonicalUnsignedSha256;
 }
 
 function validateConfiguration(configuration: BullMqProcessingQueueConfiguration): void {

@@ -25,6 +25,7 @@ import type {
 } from "../../../src/modules/auth/domain/index.js";
 import { createIncidentQueryDependencies } from "../../../src/modules/incidents/composition/incident-query.dependencies.js";
 import { createIncidentQueryRouter } from "../../../src/modules/incidents/http/incident-query.routes.js";
+import { requirePostgresTestUrl } from "../helpers/isolated-test-connections.js";
 
 test("INC-02A HTTP queries filter, paginate, and isolate organizations in PostgreSQL", async () => {
   if (process.env.NODE_ENV === "production") {
@@ -39,8 +40,7 @@ test("INC-02A HTTP queries filter, paginate, and isolate organizations in Postgr
   const hiddenOrgId = `inc-02a-hidden-${randomUUID()}`;
   const postgres = createPostgresClient({
     connectionString:
-      process.env.DATABASE_URL ??
-      "postgresql://trivikrama_app:trivikrama_app_password@localhost:5432/trivikrama",
+      requirePostgresTestUrl(),
     poolMin: 0,
     poolMax: 2,
     acquireConnectionTimeoutMs: 5_000,
@@ -238,9 +238,9 @@ function close(server: Server): Promise<void> {
 const TEST_CONFIG: AppConfig = {
   server: { port: 3000, nodeEnv: "test", apiPrefix: "/api/v1" },
   database: {
-    DATABASE_URL: "postgres://example.test/trivikrama",
-    MONGODB_URI: "mongodb://example.test/trivikrama",
-    REDIS_URL: "redis://example.test:6379",
+    DATABASE_URL: "unused-auth-test-configuration",
+    MONGODB_URI: "unused-auth-test-configuration",
+    REDIS_URL: "unused-auth-test-configuration",
     postgres: {
       poolMin: 1,
       poolMax: 2,

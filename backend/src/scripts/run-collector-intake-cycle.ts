@@ -7,6 +7,12 @@ async function main(): Promise<void> {
         handoffRoot: env.collector.directory,
         redisUrl: env.database.REDIS_URL,
         collectorTrust: env.collector.trust,
+        organizationId: env.collector.organizationId ?? "default",
+        mongo: {
+            uri: env.database.MONGODB_URI,
+            maxPoolSize: env.database.mongodb.poolSize,
+            serverSelectionTimeoutMs: env.database.mongodb.serverSelectionTimeoutMs,
+        },
     });
 
     try {
@@ -15,6 +21,7 @@ async function main(): Promise<void> {
         const processing = {
             enqueued: 0,
             alreadyExists: 0,
+            completedDuplicates: 0,
             quarantined: 0,
             retryableFailures: 0,
         };
@@ -35,6 +42,10 @@ async function main(): Promise<void> {
                 continue;
             }
 
+            if (outcome.result.status === "completed_duplicate") {
+                processing.completedDuplicates += 1;
+                continue;
+            }
             processing.quarantined += 1;
         }
 

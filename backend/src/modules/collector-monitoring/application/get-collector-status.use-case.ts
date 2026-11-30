@@ -3,6 +3,7 @@ import type {
   IAiEngineHealthMonitor,
   ICollectorMonitoringRepository,
   IProcessingQueueMonitor,
+  IQuarantineFileCatalog,
   IQuarantineMonitor,
   MonitoredCollectorRecord,
   MonitoredCollectorStatus,
@@ -47,6 +48,7 @@ export class GetCollectorStatusUseCase {
     private readonly queueMonitor: IProcessingQueueMonitor,
     private readonly quarantineMonitor: IQuarantineMonitor,
     private readonly aiEngineHealthMonitor: IAiEngineHealthMonitor,
+    private readonly quarantineCatalog?: Pick<IQuarantineFileCatalog, "list">,
   ) {}
 
   public async execute(
@@ -58,11 +60,21 @@ export class GetCollectorStatusUseCase {
       throw new Error("orgId must not be blank.");
     }
 
-    const [records, queue, quarantine, aiEngine] = await Promise.all([
-      this.repository.listByOrgId(orgId),
-      this.queueMonitor.getStatus(),
-      this.quarantineMonitor.getStatus(),
-      this.aiEngineHealthMonitor.getStatus(),
+    const recordsPromise = this.repository.listByOrgId(orgId);
+    const queuePromise = this.queueMonitor.getStatus();
+    const aiEnginePromise = this.aiEngineHealthMonitor.getStatus();
+    const records = await recordsPromise;
+    const quarantinePromise = this.quarantineCatalog === undefined
+      ? this.quarantineMonitor.getStatus()
+      : this.quarantineCatalog.list({
+          offset: 0,
+          limit: 1,
+          collectorIds: new Set(records.map((record) => record.collectorId)),
+        }).then((result) => ({ count: result.total }));
+    const [queue, quarantine, aiEngine] = await Promise.all([
+      queuePromise,
+      quarantinePromise,
+      aiEnginePromise,
     ]);
 
     return {

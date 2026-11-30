@@ -4,11 +4,12 @@ import test from "node:test";
 
 import { closePostgres, createPostgresClient } from "../../../src/database/postgres/client.js";
 import { PostgresRuleQueryRepository } from "../../../src/modules/detection/infrastructure/postgres-rule-query.repository.js";
+import { requirePostgresTestUrl } from "../helpers/isolated-test-connections.js";
 
 test("RULE-02A performs tenant-safe PostgreSQL listing, filtering, statistics, and detail lookup", async (context) => {
   if (process.env.NODE_ENV === "production") throw new Error("RULE-02A integration tests refuse to run in production.");
   const postgres = createPostgresClient({
-    connectionString: process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL ?? "postgres://postgres:postgres@localhost:5432/trivikrama",
+    connectionString: requirePostgresTestUrl(),
     poolMin: 0,
     poolMax: 2,
   });

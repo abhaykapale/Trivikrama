@@ -13,13 +13,14 @@ import type { IJwtService, JwtClaims, SessionRecord, UserRecord } from "../../..
 import { createIncidentCommandDependencies } from "../../../src/modules/incidents/composition/incident-command.dependencies.js";
 import { createIncidentQueryRouter } from "../../../src/modules/incidents/http/incident-query.routes.js";
 import { PostgresIncidentTimelineRepository } from "../../../src/modules/incidents/infrastructure/postgres-incident-timeline.repository.js";
+import { requirePostgresTestUrl } from "../helpers/isolated-test-connections.js";
 
 const ROLLBACK = new Error("INC-03D expected transaction rollback");
 
 test("INC-03D atomically resolves a tenant incident with reason, note, and audit", async () => {
   if (process.env.NODE_ENV === "production") throw new Error("INC-03D integration tests refuse to run in production.");
   const postgres = createPostgresClient({
-    connectionString: process.env.DATABASE_URL ?? "postgresql://trivikrama_app:trivikrama_app_password@localhost:5432/trivikrama",
+    connectionString: requirePostgresTestUrl(),
     poolMin: 0, poolMax: 2, acquireConnectionTimeoutMs: 5_000,
   });
   let server: Server | null = null;

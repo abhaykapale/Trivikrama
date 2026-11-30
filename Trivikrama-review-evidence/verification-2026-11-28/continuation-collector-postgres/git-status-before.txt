@@ -1,0 +1,178 @@
+ M backend/ARCHITECTURE.md
+ M backend/package.json
+ M backend/src/app.ts
+ M backend/src/database/mongodb/bootstrap.ts
+ M backend/src/index.ts
+ M backend/src/main.ts
+ M backend/src/modules/collector-monitoring/ARCHITECTURE.md
+ M backend/src/modules/collector-monitoring/application/get-collector-status.use-case.ts
+ M backend/src/modules/collector-monitoring/application/list-quarantined-files.use-case.ts
+ M backend/src/modules/collector-monitoring/application/retry-quarantined-file.use-case.ts
+ M backend/src/modules/collector-monitoring/composition/collector-monitoring.dependencies.ts
+ M backend/src/modules/collector-monitoring/domain/collector-monitoring.contracts.ts
+ M backend/src/modules/collector-monitoring/http/collector-monitoring.routes.ts
+ M backend/src/modules/collector-monitoring/infrastructure/filesystem-quarantine-file.catalog.ts
+ M backend/src/server.ts
+ M backend/tests/integration/collector-monitoring/be-cmon-01d-quarantine-listing.integration.test.ts
+ M backend/tests/integration/repositories/README.md
+ M backend/tests/unit/collector-monitoring/be-cmon-01a-collector-status.test.ts
+ M backend/tests/unit/collector-monitoring/be-cmon-01d-http.test.ts
+ M backend/tests/unit/collector-monitoring/be-cmon-01d-quarantine-listing.test.ts
+ M backend/tests/unit/collector-monitoring/be-cmon-01e-quarantine-retry.test.ts
+ M collector/tests/pipeline/simulated_input_test.cpp
+ M frontend/.gitignore
+ M frontend/Dockerfile
+ M frontend/README.md
+ M frontend/eslint.config.mjs
+ M frontend/next-env.d.ts
+ M frontend/next.config.ts
+ M frontend/package-lock.json
+ M frontend/package.json
+ M frontend/public/logo.svg
+ M frontend/src/app/(auth)/login/page.tsx
+ M frontend/src/app/(dashboard)/audit/page.tsx
+ M frontend/src/app/(dashboard)/collector/page.tsx
+ M frontend/src/app/(dashboard)/incidents/[id]/page.tsx
+ M frontend/src/app/(dashboard)/incidents/page.tsx
+ M frontend/src/app/(dashboard)/investigate/page.tsx
+ M frontend/src/app/(dashboard)/layout.tsx
+ M frontend/src/app/(dashboard)/page.tsx
+ M frontend/src/app/(dashboard)/rules/[id]/page.tsx
+ M frontend/src/app/(dashboard)/rules/new/page.tsx
+ M frontend/src/app/(dashboard)/rules/page.tsx
+ M frontend/src/app/(dashboard)/settings/page.tsx
+ M frontend/src/app/(dashboard)/settings/users/page.tsx
+ M frontend/src/app/error.tsx
+ M frontend/src/app/globals.css
+ M frontend/src/app/layout.tsx
+ M frontend/src/app/not-found.tsx
+ M frontend/src/app/providers.tsx
+ M frontend/src/components/auth/auth-guard.tsx
+ M frontend/src/components/auth/auth-provider.tsx
+ M frontend/src/components/auth/login-form.tsx
+ M frontend/src/components/auth/permission-guard.tsx
+ M frontend/src/components/auth/role-guard.tsx
+ M frontend/src/components/dashboard/dashboard-kpis.tsx
+ M frontend/src/components/dashboard/dashboard-view.tsx
+ M frontend/src/components/dashboard/incident-timeline-chart.tsx
+ M frontend/src/components/dashboard/operational-breakdown.tsx
+ M frontend/src/components/dashboard/recent-incidents.tsx
+ M frontend/src/components/dashboard/severity-distribution.tsx
+ M frontend/src/components/events/investigation-workspace.tsx
+ M frontend/src/components/feedback/loading-screen.tsx
+ M frontend/src/components/incidents/incident-queue.tsx
+ M frontend/src/components/incidents/incident-response-actions.tsx
+ M frontend/src/components/layout/app-shell.tsx
+ M frontend/src/components/layout/header.tsx
+ M frontend/src/components/layout/module-placeholder.tsx
+ M frontend/src/components/layout/navigation.ts
+ M frontend/src/components/layout/sidebar.tsx
+ M frontend/src/components/rules/rule-authoring.tsx
+ M frontend/src/components/rules/rule-workspace.tsx
+ M frontend/src/components/rules/sigma-editor.tsx
+ M frontend/src/hooks/use-auth.ts
+ M frontend/src/hooks/use-dashboard-data.ts
+ M frontend/src/hooks/use-incident-queue.ts
+ M frontend/src/hooks/use-incident-realtime.ts
+ M frontend/src/hooks/use-incident-resource.ts
+ M frontend/src/hooks/use-permission.ts
+ M frontend/src/proxy.ts
+ M frontend/src/services/api/auth.ts
+ M frontend/src/services/api/client.ts
+ M frontend/src/services/api/dashboard-schemas.ts
+ M frontend/src/services/api/dashboard.ts
+ M frontend/src/services/api/event-schemas.ts
+ M frontend/src/services/api/events.ts
+ M frontend/src/services/api/incident-schemas.ts
+ M frontend/src/services/api/incidents.ts
+ M frontend/src/services/api/rule-command-schemas.ts
+ M frontend/src/services/api/rule-commands.ts
+ M frontend/src/services/api/rule-schemas.ts
+ M frontend/src/services/api/rules.ts
+ M frontend/src/services/api/schemas.ts
+ M frontend/src/services/api/user-schemas.ts
+ M frontend/src/services/api/users.ts
+ M frontend/src/services/websocket/incident-websocket.ts
+ M frontend/src/stores/auth-store.ts
+ M frontend/src/types/api.ts
+ M frontend/src/types/auth.ts
+ M frontend/src/types/dashboard.ts
+ M frontend/src/types/incidents.ts
+ M frontend/src/utils/cookies.ts
+ M frontend/src/utils/dashboard-formatters.ts
+ M frontend/src/utils/event-query.ts
+ M frontend/src/utils/http-security.ts
+ M frontend/src/utils/incident-query.ts
+ M frontend/src/utils/navigation.ts
+ M frontend/src/utils/permissions.ts
+ M frontend/src/utils/rule-query.ts
+ M frontend/src/utils/session.ts
+ M frontend/tests/auth-contract.test.ts
+ M frontend/tests/dashboard-contract.test.ts
+ M frontend/tests/dashboard-formatters.test.ts
+ M frontend/tests/event-investigation.test.ts
+ M frontend/tests/incident-detail-contract.test.ts
+ M frontend/tests/incident-queue-contract.test.ts
+ M frontend/tests/incident-response-contract.test.ts
+ M frontend/tests/permissions.test.ts
+ M frontend/tests/rule-authoring.test.ts
+ M frontend/tests/rule-workspace.test.ts
+ M frontend/tests/security-utils.test.ts
+ M frontend/tsconfig.json
+?? Trivikrama-review-evidence/verification-2026-11-28/
+?? backend/src/modules/ai-insights/
+?? backend/tests/integration/ai-insights/
+?? backend/tests/unit/ai-insights/
+?? docs/verification-2026-11-28.md
+?? frontend/scripts/
+?? frontend/src/app/(dashboard)/ai-insights/
+?? frontend/src/app/(dashboard)/assets/
+?? frontend/src/components/ai-insights/
+?? frontend/src/components/assets/
+?? frontend/src/components/audit/
+?? frontend/src/components/collector/
+?? frontend/src/components/configuration/
+?? frontend/src/components/rules/rule-lifecycle-actions.tsx
+?? frontend/src/components/rules/rule-transfer-actions.tsx
+?? frontend/src/components/users/
+?? frontend/src/hooks/use-collector-status.ts
+?? frontend/src/hooks/use-visible-polling.ts
+?? frontend/src/services/api/ai-insight-schemas.ts
+?? frontend/src/services/api/ai-insights.ts
+?? frontend/src/services/api/asset-schemas.ts
+?? frontend/src/services/api/assets.ts
+?? frontend/src/services/api/audit-schemas.ts
+?? frontend/src/services/api/audit.ts
+?? frontend/src/services/api/collector-schemas.ts
+?? frontend/src/services/api/collector.ts
+?? frontend/src/services/api/configuration-schemas.ts
+?? frontend/src/services/api/configuration.ts
+?? frontend/src/services/api/quarantine-schemas.ts
+?? frontend/src/services/api/quarantine.ts
+?? frontend/src/services/api/rule-lifecycle-schemas.ts
+?? frontend/src/services/api/rule-lifecycle.ts
+?? frontend/src/services/api/rule-transfer-schemas.ts
+?? frontend/src/services/api/rule-transfer.ts
+?? frontend/src/utils/ai-insight-query.ts
+?? frontend/src/utils/asset-query.ts
+?? frontend/src/utils/audit-query.ts
+?? frontend/src/utils/collector-health.ts
+?? frontend/src/utils/configuration-policy.ts
+?? frontend/src/utils/quarantine.ts
+?? frontend/src/utils/rule-lifecycle.ts
+?? frontend/src/utils/rule-transfer.ts
+?? frontend/src/utils/shap-waterfall.ts
+?? frontend/src/utils/user-management.ts
+?? frontend/tests/ai-insights-workspace.test.ts
+?? frontend/tests/asset-workspace.test.ts
+?? frontend/tests/audit-workspace.test.ts
+?? frontend/tests/collector-workspace.test.ts
+?? frontend/tests/configuration-workspace.test.ts
+?? frontend/tests/quarantine-workspace.test.ts
+?? frontend/tests/rule-lifecycle.test.ts
+?? frontend/tests/rule-transfer.test.ts
+?? frontend/tests/session-revision.test.ts
+?? frontend/tests/shap-waterfall.test.ts
+?? frontend/tests/user-management-workspace.test.ts
+?? install-staging-740072277a474882987b2a420f48d9e3/
+?? real-data-proof/

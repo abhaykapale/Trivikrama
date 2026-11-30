@@ -6,6 +6,7 @@ import config, { type AppConfig } from "./config/index.js";
 import logger from "./shared/logger";
 
 import type { CreateAuthRouterDependencies } from "./index.js";
+import type { CreateAiInsightRouterDependencies } from "./index.js";
 import type { CreateAuditQueryRouterDependencies } from "./index.js";
 import type { CreateAssetRouterDependencies } from "./index.js";
 import type { CreateCollectorMonitoringRouterDependencies } from "./index.js";
@@ -20,6 +21,7 @@ import type { RealtimeDependencies } from "./modules/realtime/index.js";
 
 export interface StartServerDependencies {
   readonly healthService: HealthService;
+  readonly aiInsights?: CreateAiInsightRouterDependencies;
   readonly auth?: CreateAuthRouterDependencies;
   readonly audit?: CreateAuditQueryRouterDependencies;
   readonly assets?: CreateAssetRouterDependencies;
@@ -36,6 +38,7 @@ export interface StartServerDependencies {
 
 const startServer = ({
   healthService,
+  aiInsights,
   auth,
   audit,
   assets,
@@ -51,6 +54,7 @@ const startServer = ({
 }: StartServerDependencies): Server => {
   const app = createApp({
     healthService,
+    aiInsights,
     auth,
     audit,
     assets,

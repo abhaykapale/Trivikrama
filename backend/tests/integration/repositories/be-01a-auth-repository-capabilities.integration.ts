@@ -12,6 +12,7 @@ import {
   type PostgresRepositories,
   type PostgresUnitOfWork,
 } from "../../../src/database/index.js";
+import { requirePostgresTestUrl } from "../helpers/isolated-test-connections.js";
 
 // const MIGRATION_NAME = "20260801000100_be_01a_auth_repository_compatibility.js";
 const TEST_ORG_PREFIX = "be01a-test";
@@ -28,11 +29,8 @@ async function main(): Promise<void> {
   assertSafeToRun();
 
   const databaseUrl =
-    process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL;
+    requirePostgresTestUrl();
 
-  if (databaseUrl === undefined || databaseUrl.trim().length === 0) {
-    throw new Error("TEST_DATABASE_URL or DATABASE_URL is required.");
-  }
 
   const postgres = createPostgresClient({
     connectionString: databaseUrl,
@@ -370,6 +368,14 @@ async function verifyAuditRepository({
   repositories,
   orgId,
 }: TestContext): Promise<void> {
+  const privileges = await postgres.raw<{
+    rows: Array<{ can_delete: boolean; can_update: boolean; can_truncate: boolean }>;
+  }>(`SELECT
+    has_table_privilege(current_user, 'audit.audit_logs', 'DELETE') AS can_delete,
+    has_table_privilege(current_user, 'audit.audit_logs', 'UPDATE') AS can_update,
+    has_table_privilege(current_user, 'audit.audit_logs', 'TRUNCATE') AS can_truncate`);
+  assert.deepEqual(privileges.rows[0], { can_delete: false, can_update: false, can_truncate: false },
+    "Run repository tests as the restricted runtime role; audit mutation privileges must be absent.");
   const loginFailed = await repositories.audit.create({
     action: "login_failed",
     actorId: null,
@@ -416,18 +422,12 @@ async function verifyAuditRepository({
   });
   assert.equal(page.items.some((row) => row.id === loginFailed.id), true);
 
-  let immutableDeleteRejected = false;
-  try {
-    await postgres("audit.audit_logs").where("id", loginFailed.id).delete();
-  } catch (error) {
-    immutableDeleteRejected = true;
-    assert.match(
-      error instanceof Error ? error.message : String(error),
-      /immutable|cannot be updated or deleted|permission denied/iu,
-    );
-  }
-
-  assert.equal(immutableDeleteRejected, true);
+  // This is an expected rejection regression, never fixture cleanup. The
+  // privilege assertion above refuses to attempt it with a privileged client.
+  await assert.rejects(
+    postgres("audit.audit_logs").where("id", loginFailed.id).delete(),
+    /immutable|cannot be updated or deleted|permission denied/iu,
+  );
   const persistedAudit = await repositories.audit.findById(loginFailed.id);
 
   assert.equal(persistedAudit?.id, loginFailed.id);

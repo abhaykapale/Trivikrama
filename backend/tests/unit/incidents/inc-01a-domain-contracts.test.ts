@@ -46,6 +46,7 @@ test("prepares a tenant-safe candidate lookup with immutable defaults", () => {
     orgId: " tenant-a ",
     entities: [{ type: "host", value: "HOST-01.EXAMPLE.LOCAL" }],
     activeAfter,
+    activeBefore: new Date("2026-10-11T06:30:00.000Z"),
   });
 
   activeAfter.setUTCFullYear(2030);
@@ -76,6 +77,7 @@ test("rejects invalid entity and candidate lookup inputs", () => {
         orgId: " ",
         entities: [],
         activeAfter: new Date(),
+        activeBefore: new Date(),
       }),
     /orgId/u,
   );
@@ -85,6 +87,7 @@ test("rejects invalid entity and candidate lookup inputs", () => {
         orgId: "tenant-a",
         entities: [],
         activeAfter: new Date("invalid"),
+        activeBefore: new Date(),
       }),
     /valid date/u,
   );
@@ -94,6 +97,7 @@ test("rejects invalid entity and candidate lookup inputs", () => {
         orgId: "tenant-a",
         entities: [],
         activeAfter: new Date(),
+        activeBefore: new Date(),
         limit: 101,
       }),
     /between 1 and 100/u,
@@ -113,6 +117,7 @@ test("open-candidate persistence lookup enforces tenant, lifecycle, window, and 
       { type: "host", value: "WEB-01.CORP.LOCAL" },
     ],
     activeAfter,
+    activeBefore: new Date("2026-10-11T06:30:00.000Z"),
     limit: 10,
   });
 
@@ -123,10 +128,12 @@ test("open-candidate persistence lookup enforces tenant, lifecycle, window, and 
     ["whereIn", "status", ["open", "investigating"]],
     ["whereNotNull", "last_event_at"],
     ["where", "last_event_at", ">=", activeAfter],
+    ["where", "last_event_at", "<=", new Date("2026-10-11T06:30:00.000Z")],
+    ["where", "alert_count", "<", 500],
     ["entity", "user", "root"],
     ["entity", "host", "web-01"],
+    ["orderByRaw", "(SELECT count(*) FROM jsonb_array_elements(?::jsonb) AS e(value) WHERE entities @> jsonb_build_array(e.value)) DESC", [JSON.stringify([{ type: "user", value: "root" }, { type: "host", value: "web-01" }])]],
     ["orderBy", "last_event_at", "desc"],
-    ["orderBy", "risk_score", "desc"],
     ["orderBy", "created_at", "asc"],
     ["orderBy", "id", "asc"],
     ["limit", 10],
@@ -156,6 +163,8 @@ class RecordingQuery implements PromiseLike<readonly never[]> {
     callback(new RecordingEntityGroup(this.calls));
     return this;
   }
+
+  public orderByRaw(...args: unknown[]): this { return this.record("orderByRaw", ...args); }
 
   public orderBy(...args: unknown[]): this {
     return this.record("orderBy", ...args);

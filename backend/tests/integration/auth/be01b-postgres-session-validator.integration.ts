@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import knexFactory from "knex";
 import { PostgresSessionValidator } from "../../../src/modules/auth/infrastructure/session/postgres-session-validator.js";
 import { UuidIdGenerator } from "../../../src/modules/auth/infrastructure/id/uuid-id-generator.js";
-import env from "../../../src/config/env.js";
+import "dotenv/config";
 import logger from "../../../src/shared/logger/logger.js";
+import { requirePostgresTestUrl } from "../helpers/isolated-test-connections.js";
 class FixedClock {
   public constructor(private readonly current: Date) {}
 
@@ -31,20 +32,16 @@ async function main(): Promise<void> {
     return;
   }
 
-  if (!env.database.DATABASE_URL) {
-    throw new Error("DATABASE_URL is required for BE-01B integration tests.");
-  }
-
   const knex = knexFactory({
     client: "pg",
-    connection: env.database.DATABASE_URL,
+    connection: requirePostgresTestUrl(),
     pool: { min: 0, max: 2 },
   });
 
   const idGenerator = new UuidIdGenerator();
   const clock = new FixedClock(new Date("2026-08-01T00:00:00.000Z"));
   const validator = new PostgresSessionValidator(knex, clock);
-  const orgId = `be01b_test_${Date.now()}`;
+  const orgId = `be01b_test_${idGenerator.generateUuid()}`;
   const userId = idGenerator.generateUuid();
 
   const activeJti = idGenerator.generateJwtId();

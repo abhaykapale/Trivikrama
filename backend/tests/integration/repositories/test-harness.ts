@@ -17,14 +17,18 @@ import {
   type PostgresRepositories,
   type PostgresUnitOfWork,
 } from "../../../src/database/index.js";
+import { requirePostgresTestUrl, requireMongoTestUri } from "../helpers/isolated-test-connections.js";
 
 dotenv.config();
 
-export const TEST_ORG_ID = "db09-test";
-export const TEST_KEY_PREFIX = "test.db09.";
-export const TEST_QUEUE_PREFIX = "db09-test-";
-export const TEST_COLLECTOR_PREFIX = "db09-test-collector";
-export const TEST_BATCH_PREFIX = "db09-test-batch";
+const TEST_RUN_TIME_MS = Date.now();
+export const TEST_RUN_ID = crypto.randomUUID();
+export const TEST_ORG_ID = `db09-test-${TEST_RUN_ID}`;
+export const TEST_EVENT_PREFIX = `db09-test-event-${TEST_RUN_ID}`;
+export const TEST_KEY_PREFIX = `test.db09.${TEST_RUN_ID}.`;
+export const TEST_QUEUE_PREFIX = `db09-test-${TEST_RUN_ID}-`;
+export const TEST_COLLECTOR_PREFIX = `db09-test-collector-${TEST_RUN_ID}`;
+export const TEST_BATCH_PREFIX = `db09-test-batch-${TEST_RUN_ID}`;
 
 export interface RepositoryIntegrationTestContext {
   readonly postgres: PostgresClient;
@@ -49,8 +53,8 @@ export interface IntegrationTestResult {
 export async function createRepositoryIntegrationTestContext(): Promise<RepositoryIntegrationTestContext> {
   assertIntegrationEnvironment();
 
-  const postgresUrl = getRequiredEnv("TEST_DATABASE_URL", process.env.DATABASE_URL);
-  const mongoUri = getRequiredEnv("TEST_MONGODB_URI", process.env.MONGODB_URI);
+  const postgresUrl = requirePostgresTestUrl();
+  const mongoUri = requireMongoTestUri();
 
   const postgres = createPostgresClient({
     connectionString: postgresUrl,
@@ -169,12 +173,12 @@ export function testUuid(suffix: string): string {
 }
 
 export function testDate(offsetSeconds = 0): Date {
-  return new Date(Date.UTC(2026, 6, 26, 8, 0, offsetSeconds));
+  return new Date(TEST_RUN_TIME_MS + offsetSeconds * 1_000);
 }
 
 async function cleanupPostgresIntegrationData(postgres: PostgresClient): Promise<void> {
   await postgres.transaction(async (trx) => {
-    await trx("public.incident_events").whereLike("event_id", "db09-test-%").delete();
+    await trx("public.incident_events").whereIn("incident_id", trx("public.incidents").select("id").where("org_id", TEST_ORG_ID)).delete();
     await trx("public.alerts").where("org_id", TEST_ORG_ID).delete();
     await trx("public.incident_notes")
       .whereIn("incident_id", trx("public.incidents").select("id").where("org_id", TEST_ORG_ID))
@@ -234,15 +238,6 @@ function assertIntegrationEnvironment(): void {
   }
 }
 
-function getRequiredEnv(name: string, fallback: string | undefined): string {
-  const value = process.env[name] ?? fallback;
-
-  if (value === undefined || value.trim().length === 0) {
-    throw new Error(`${name} is required for repository integration tests.`);
-  }
-
-  return value;
-}
 
 function parseIntegerEnv(name: string, fallback: number): number {
   const raw = process.env[name];

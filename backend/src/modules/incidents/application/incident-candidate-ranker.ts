@@ -7,6 +7,7 @@ import type {
 } from "../domain/incident.contracts.js";
 import { normalizeIncidentEntities } from "../domain/incident-entity.js";
 import type { UnifiedAlert } from "../domain/unified-alert.contracts.js";
+import type { IncidentEvidenceTime } from "./incident-evidence-time.js";
 
 const MINUTE_MS = 60_000;
 const HOUR_MS = 60 * MINUTE_MS;
@@ -31,8 +32,9 @@ export interface RankedIncidentCandidate {
 
 export interface RankIncidentCandidatesInput {
   readonly alert: UnifiedAlert;
+  readonly evidenceTime: IncidentEvidenceTime;
   readonly candidates: readonly IncidentRecord[];
-  readonly evaluatedAt?: Date;
+  readonly evaluatedAt: Date;
 }
 
 export interface RankIncidentCandidatesResult {
@@ -49,7 +51,8 @@ export interface IncidentCandidateRepositoryPort {
 
 export interface SelectIncidentCandidateInput {
   readonly alert: UnifiedAlert;
-  readonly evaluatedAt?: Date;
+  readonly evidenceTime: IncidentEvidenceTime;
+  readonly evaluatedAt: Date;
 }
 
 export class IncidentCandidateRanker {
@@ -63,8 +66,13 @@ export class IncidentCandidateRanker {
   }
 
   public rank(input: RankIncidentCandidatesInput): RankIncidentCandidatesResult {
-    const evaluatedAt = validDate(input.evaluatedAt ?? input.alert.timestamp, "evaluatedAt");
-    const alertTimestamp = validDate(input.alert.timestamp, "alert.timestamp");
+    const evaluatedAt = validDate(input.evaluatedAt, "evaluatedAt");
+    const alertTimestamp = validDate(input.evidenceTime.lastEventAt, "evidenceTime.lastEventAt");
+    const firstEvidenceAt = validDate(input.evidenceTime.firstEventAt, "evidenceTime.firstEventAt");
+    if (alertTimestamp < firstEvidenceAt || alertTimestamp.getTime() - firstEvidenceAt.getTime() >=
+      this.configuration.maxDurationHours * HOUR_MS) {
+      throw new Error("Alert evidence exceeds the incident maximum duration.");
+    }
     const alertEntities = eligibleEntities(input.alert.entities, this.configuration.entityTypes);
     const expiredCandidateIds: string[] = [];
     const ranked: RankedIncidentCandidate[] = [];
@@ -81,6 +89,16 @@ export class IncidentCandidateRanker {
       const lastEventAt = candidate.lastEventAt;
       if (lastEventAt === null) continue;
 
+      const sharedEntities = intersectEntities(alertEntities, candidate.entities);
+      if (sharedEntities.length === 0) continue;
+      if (Math.abs(alertTimestamp.getTime() - lastEventAt.getTime()) >
+        this.configuration.timeWindowMinutes * MINUTE_MS) continue;
+
+      if (candidate.alertCount >= 500 || candidate.firstEventAt === null) continue;
+      const combinedSpan = Math.max(lastEventAt.getTime(), alertTimestamp.getTime()) -
+        Math.min(candidate.firstEventAt.getTime(), firstEvidenceAt.getTime());
+      if (combinedSpan >= this.configuration.maxDurationHours * HOUR_MS) continue;
+
       if (
         evaluatedAt.getTime() - candidate.createdAt.getTime() >=
         this.configuration.maxDurationHours * HOUR_MS
@@ -88,16 +106,6 @@ export class IncidentCandidateRanker {
         expiredCandidateIds.push(candidate.id);
         continue;
       }
-
-      if (
-        Math.abs(alertTimestamp.getTime() - lastEventAt.getTime()) >
-        this.configuration.timeWindowMinutes * MINUTE_MS
-      ) {
-        continue;
-      }
-
-      const sharedEntities = intersectEntities(alertEntities, candidate.entities);
-      if (sharedEntities.length === 0) continue;
 
       ranked.push(
         Object.freeze({
@@ -136,7 +144,13 @@ export class IncidentCandidateSelector {
   public async select(
     input: SelectIncidentCandidateInput,
   ): Promise<RankIncidentCandidatesResult> {
-    const timestamp = validDate(input.alert.timestamp, "alert.timestamp");
+    const timestamp = validDate(input.evidenceTime.lastEventAt, "evidenceTime.lastEventAt");
+    const evaluatedAt = validDate(input.evaluatedAt, "evaluatedAt");
+    const firstEventAt = validDate(input.evidenceTime.firstEventAt, "evidenceTime.firstEventAt");
+    const maxDurationMs = this.configuration.maxDurationHours * HOUR_MS;
+    if (timestamp < firstEventAt || timestamp.getTime() - firstEventAt.getTime() >= maxDurationMs) {
+      throw new Error("Alert evidence exceeds the incident maximum duration.");
+    }
     const entities = eligibleEntities(
       input.alert.entities,
       this.configuration.entityTypes,
@@ -155,6 +169,10 @@ export class IncidentCandidateSelector {
       activeAfter: new Date(
         timestamp.getTime() - this.configuration.timeWindowMinutes * MINUTE_MS,
       ),
+      activeBefore: new Date(timestamp.getTime() + this.configuration.timeWindowMinutes * MINUTE_MS),
+      evidenceBounds: { firstEventAt, lastEventAt: timestamp, maxDurationMs },
+      createdAfter: new Date(evaluatedAt.getTime() - maxDurationMs),
+      source: input.alert.type,
       limit: this.configuration.candidateLimit,
     });
     return this.ranker.rank({ ...input, candidates });

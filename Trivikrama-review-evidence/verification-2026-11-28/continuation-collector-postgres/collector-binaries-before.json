@@ -1,0 +1,14 @@
+[
+  {
+    "path": "D:\\Trivikrama\\collector\\out\\build\\dev\\collector.exe",
+    "bytes": 2969600,
+    "modifiedUtc": "2026-11-06T07:38:06.442Z",
+    "sha256": "8de8ba559b3c35a104545c1f82f6c886ba416207b7d35d10ed239b9b1db7f73c"
+  },
+  {
+    "path": "D:\\Trivikrama\\collector\\out\\build\\dev\\tests\\collector_tests.exe",
+    "bytes": 4350976,
+    "modifiedUtc": "2026-11-06T07:38:06.620Z",
+    "sha256": "0040c300234c0140150eacd228a518028a544b4dab6dc23fd919ce7a406a8c7c"
+  }
+]

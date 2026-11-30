@@ -1,0 +1,10 @@
+﻿{
+    "runId":  "a5fa0e23-7f0a-4ca0-b677-e64a1592ca9c",
+    "eventCount":  10,
+    "sourceIp":  "112.95.230.3",
+    "replayFromUtc":  "2026-11-28T12:09:38.1522077Z",
+    "replayToUtc":  "2026-11-28T12:10:00.1522077Z",
+    "durationSeconds":  22,
+    "inputSha256":  "5C45609FEDCA633AEFA457D4ABAA83710DC30B62363362F5C6D2189E27DC775F",
+    "state":  "prepared-only; not appended"
+}

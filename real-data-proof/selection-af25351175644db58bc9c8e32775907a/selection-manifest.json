@@ -1,0 +1,13 @@
+﻿{
+    "sourceFile":  "D:\\Trivikrama\\real-data-proof\\source\\openssh-original\\SSH.log",
+    "sourceSha256":  "89EEE9E36C182722F9FADC6E5617A4818FFC66109E7E222B8F9E8B78FC3AA2F3",
+    "selection":  "First encountered ten explicit failed-password records from one host/source-IP pair within 300 seconds",
+    "selectedEvents":  10,
+    "sourceIp":  "112.95.230.3",
+    "hostname":  "LabSZ",
+    "firstLine":  35,
+    "lastLine":  65,
+    "durationSeconds":  22,
+    "timestampCaveat":  "Original records omit year and timezone. Year 2000 is an arithmetic reference only, not an asserted collection year.",
+    "ingested":  false
+}

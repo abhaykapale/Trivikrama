@@ -9,11 +9,12 @@ import { ChangeRuleStatusUseCase } from "../../../src/modules/detection/applicat
 import { UpdateRuleUseCase } from "../../../src/modules/detection/application/update-rule.use-case.js";
 import { DuplicateSigmaRuleError, RuleCommandNotFoundError } from "../../../src/modules/detection/domain/rule-command.contracts.js";
 import { PostgresRuleCommandUnitOfWork } from "../../../src/modules/detection/infrastructure/postgres-rule-creation-unit-of-work.js";
+import { requirePostgresTestUrl } from "../helpers/isolated-test-connections.js";
 
 test("RULE-02C transactionally updates and toggles a tenant rule with audit history", async (context) => {
   if (process.env.NODE_ENV === "production") throw new Error("RULE-02C integration tests refuse to run in production.");
   const postgres = createPostgresClient({
-    connectionString: process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL ?? "postgres://postgres:postgres@localhost:5432/trivikrama",
+    connectionString: requirePostgresTestUrl(),
     poolMin: 0,
     poolMax: 2,
   });

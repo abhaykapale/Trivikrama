@@ -12,6 +12,7 @@ import {
   EvaluateAndPersistRuleAlertsService,
   PersistRuleAlertsService,
 } from "../../../src/modules/detection/index.js";
+import { requirePostgresTestUrl, requireRedisTestUrl } from "../helpers/isolated-test-connections.js";
 
 test("ingestion detection persists one alert across a cooldown-enabled replay", async (context) => {
   if (process.env.NODE_ENV === "production") {
@@ -23,14 +24,12 @@ test("ingestion detection persists one alert across a cooldown-enabled replay", 
   const redisPrefix = `be-det-01f:${suffix}`;
   const postgres = createPostgresClient({
     connectionString:
-      process.env.TEST_DATABASE_URL ??
-      process.env.DATABASE_URL ??
-      "postgresql://trivikrama_app:trivikrama_app_password@localhost:5432/trivikrama",
+      requirePostgresTestUrl(),
     poolMin: 0,
     poolMax: 2,
     acquireConnectionTimeoutMs: 5_000,
   });
-  const redis = new Redis(process.env.REDIS_URL ?? "redis://localhost:6379", {
+  const redis = new Redis(requireRedisTestUrl(), {
     lazyConnect: true,
     enableReadyCheck: true,
     maxRetriesPerRequest: 1,

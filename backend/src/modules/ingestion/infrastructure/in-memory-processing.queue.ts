@@ -10,10 +10,16 @@ export class InMemoryProcessingQueue implements IProcessingQueue {
     public async enqueue(job: CollectorProcessingJob): Promise<ProcessingQueueEnqueueResult> {
         const jobId = job.batchId;
 
-        if (this.jobs.has(jobId)) {
+        const existing = this.jobs.get(jobId);
+        if (existing !== undefined) {
+            if (existing.collectorId !== job.collectorId || existing.canonicalUnsignedSha256 !== job.canonicalUnsignedSha256) {
+                return { status: "batch_id_collision", jobId };
+            }
             return {
                 status: "already_exists",
                 jobId,
+                state: "waiting",
+                job: existing,
             };
         }
 

@@ -5,10 +5,11 @@ import { closePostgres, createPostgresClient } from "../../../src/database/postg
 import { createTransactionalPostgresRepositories } from "../../../src/database/repositories/postgres-repository.factory.js";
 import type { IUnitOfWork, TransactionContext } from "../../../src/database/transactions/transaction.types.js";
 import { createConfigurationDependencies } from "../../../src/modules/configuration/composition/configuration.dependencies.js";
+import { requirePostgresTestUrl } from "../helpers/isolated-test-connections.js";
 
 test("CONFIG-01A updates public configuration and immutable audit in one real transaction", async (context) => {
   if (process.env.NODE_ENV === "production") throw new Error("CONFIG-01A integration tests refuse to run in production.");
-  const postgres = createPostgresClient({ connectionString: process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL ?? "postgres://postgres:postgres@localhost:5432/trivikrama", poolMin: 0, poolMax: 2 });
+  const postgres = createPostgresClient({ connectionString: requirePostgresTestUrl(), poolMin: 0, poolMax: 2 });
   const transaction = await postgres.transaction(); const repositories = createTransactionalPostgresRepositories(transaction);
   const suffix = randomUUID(); const actorId = randomUUID(); const orgId = `config-01a-${suffix}`;
   context.after(async () => { try { await transaction.rollback(); } finally { await closePostgres(postgres); } });

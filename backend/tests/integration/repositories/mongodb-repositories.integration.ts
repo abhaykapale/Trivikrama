@@ -1,6 +1,9 @@
+import { createHash } from "node:crypto";
 import type { IntegrationTestCase } from "./test-harness.js";
 import {
   TEST_BATCH_PREFIX,
+  TEST_EVENT_PREFIX,
+  TEST_COLLECTOR_PREFIX,
   TEST_ORG_ID,
   assertDefined,
   assertEqual,
@@ -15,11 +18,11 @@ export const mongoRepositoryIntegrationTests: readonly IntegrationTestCase[] = [
     name: "mongodb repositories insert and query normalized events, AI results, and raw archives",
     run: async ({ mongoRepositories }) => {
       const batchId = `${TEST_BATCH_PREFIX}-mongo-001`;
-      const eventId = "db09-test-event-mongo-001";
+      const eventId = `${TEST_EVENT_PREFIX}-mongo-001`;
 
       const normalizedEvent = await mongoRepositories.normalizedEvents.create({
         event_id: eventId,
-        dedup_hash: "db09-test-dedup-001",
+        dedup_hash: `sha256:${createHash("sha256").update(TEST_ORG_ID).digest("hex")}`,
         class_uid: 3002,
         category_uid: 3,
         severity_id: 3,
@@ -56,7 +59,7 @@ export const mongoRepositoryIntegrationTests: readonly IntegrationTestCase[] = [
         schema_valid: true,
         ingestion: {
           batch_id: batchId,
-          collector_id: "db09-test-collector-mongo",
+          collector_id: `${TEST_COLLECTOR_PREFIX}-mongo`,
           ingested_at: testDate(301),
           pipeline_duration_ms: 25,
         },
@@ -84,7 +87,7 @@ export const mongoRepositoryIntegrationTests: readonly IntegrationTestCase[] = [
       assertDefined(foundEvent, "Normalized event should be findable by event_id");
       assertEqual(foundEvent.class_uid, 3002, "Normalized event class_uid should roundtrip");
 
-      const foundByDedup = await mongoRepositories.normalizedEvents.findByDedupHash("db09-test-dedup-001");
+      const foundByDedup = await mongoRepositories.normalizedEvents.findByDedupHash(`sha256:${createHash("sha256").update(TEST_ORG_ID).digest("hex")}`);
       assertDefined(foundByDedup, "Normalized event should be findable by dedup_hash");
 
       const eventPage = await mongoRepositories.normalizedEvents.list({
@@ -159,7 +162,7 @@ export const mongoRepositoryIntegrationTests: readonly IntegrationTestCase[] = [
 
       const rawArchive = await mongoRepositories.rawEventArchive.create({
           batch_id: batchId,
-          collector_id: "db09-test-collector-mongo",
+          collector_id: `${TEST_COLLECTOR_PREFIX}-mongo`,
           canonical_unsigned_sha256:"sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
           event_count: 1,
           schema_version: "1.0.0",
@@ -185,7 +188,7 @@ export const mongoRepositoryIntegrationTests: readonly IntegrationTestCase[] = [
       );
 
       const archivePage = await mongoRepositories.rawEventArchive.listByCollectorId(
-        "db09-test-collector-mongo",
+        `${TEST_COLLECTOR_PREFIX}-mongo`,
         { limit: 10 },
       );
       assertEqual(archivePage.items.length, 1, "Raw archive list by collector should return one record");

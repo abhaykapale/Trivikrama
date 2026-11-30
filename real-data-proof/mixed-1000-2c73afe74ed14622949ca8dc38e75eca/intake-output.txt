@@ -1,0 +1,23 @@
+
+> backend@1.0.0 ingestion:run-once
+> tsx src/scripts/run-collector-intake-cycle.ts
+
+[11:00:28] [32minfo[39m: {
+  "recovery": {
+    "recovered": 1,
+    "precheckQuarantined": 0,
+    "ignored": 0
+  },
+  "discovery": {
+    "claimed": 1,
+    "precheckQuarantined": 0,
+    "ignored": 1
+  },
+  "processing": {
+    "enqueued": 1,
+    "alreadyExists": 1,
+    "quarantined": 0,
+    "retryableFailures": 0
+  }
+}
+

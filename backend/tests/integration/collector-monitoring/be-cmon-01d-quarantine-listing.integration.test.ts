@@ -21,6 +21,7 @@ test("lists safe backend-created quarantine metadata with pagination", async () 
     const second = quarantineName("empty_file");
     await writeFile(join(quarantine, first), JSON.stringify({ event_count: 50 }));
     await writeFile(join(quarantine, second), "not-json");
+    await writeFile(join(quarantine, quarantineName("other_tenant", "collector-other")), "{}");
     await writeFile(join(quarantine, "manually-added.json"), '{"event_count":999}');
     await mkdir(join(quarantine, `nested_${randomUUID()}.json`));
 
@@ -37,7 +38,7 @@ test("lists safe backend-created quarantine metadata with pagination", async () 
     }
 
     const catalog = new FilesystemQuarantineFileCatalog({ handoffRoot: root });
-    const result = await catalog.list({ offset: 0, limit: 1 });
+    const result = await catalog.list({ offset: 0, limit: 1, collectorIds: new Set([COLLECTOR_ID]) });
 
     assert.equal(result.total, 2);
     assert.equal(result.items.length, 1);
@@ -47,7 +48,7 @@ test("lists safe backend-created quarantine metadata with pagination", async () 
     assert.equal(Number.isFinite(result.items[0]?.fileSizeBytes), true);
     assert.equal(result.items[0]?.quarantinedAt instanceof Date, true);
 
-    const all = await catalog.list({ offset: 0, limit: 25 });
+    const all = await catalog.list({ offset: 0, limit: 25, collectorIds: new Set([COLLECTOR_ID]) });
     assert.deepEqual(
       new Set(all.items.map((item) => item.reason)),
       new Set(["SCHEMA_VALIDATION_FAILED", "EMPTY_FILE"]),
@@ -66,7 +67,7 @@ test("returns an empty page before the handoff layout exists", async () => {
     handoffRoot: join(tmpdir(), `missing-cmon-01d-${randomUUID()}`),
   });
 
-  assert.deepEqual(await catalog.list({ offset: 0, limit: 25 }), {
+  assert.deepEqual(await catalog.list({ offset: 0, limit: 25, collectorIds: new Set([COLLECTOR_ID]) }), {
     items: [],
     total: 0,
   });
@@ -98,6 +99,7 @@ test("refuses a symbolic-link handoff root", async (context) => {
       new FilesystemQuarantineFileCatalog({ handoffRoot: linkedRoot }).list({
         offset: 0,
         limit: 25,
+        collectorIds: new Set([COLLECTOR_ID]),
       }),
       /refuses symbolic-link directories/u,
     );
@@ -106,8 +108,8 @@ test("refuses a symbolic-link handoff root", async (context) => {
   }
 });
 
-function quarantineName(reason: string): string {
-  const collector = Buffer.from(COLLECTOR_ID, "utf8").toString("base64url");
+function quarantineName(reason: string, collectorId = COLLECTOR_ID): string {
+  const collector = Buffer.from(collectorId, "utf8").toString("base64url");
 
   return `batch_${BATCH_ID}__collector_${collector}__claim_${CLAIM_ID}__${reason}__${randomUUID()}.json`;
 }

@@ -2,6 +2,8 @@ import express, { type Express } from "express";
 import config, { type AppConfig } from "./config/index.js";
 import {
   createAuthRouter,
+  createAiInsightRouter,
+  type CreateAiInsightRouterDependencies,
   createAuditQueryRouter,
   type CreateAuditQueryRouterDependencies,
   createAssetRouter,
@@ -29,6 +31,7 @@ import type HealthService from "./modules/health/health.service.js";
 
 export interface AppDependencies {
   readonly healthService: HealthService;
+  readonly aiInsights?: CreateAiInsightRouterDependencies;
   readonly auth?: CreateAuthRouterDependencies;
   readonly audit?: CreateAuditQueryRouterDependencies;
   readonly assets?: CreateAssetRouterDependencies;
@@ -44,6 +47,7 @@ export interface AppDependencies {
 
 export function createApp({
   healthService,
+  aiInsights,
   auth,
   audit,
   assets,
@@ -61,6 +65,10 @@ export function createApp({
   applySecurityMiddleware(app, appConfig);
 
   app.use("/", createHealthRouter(healthService));
+
+  if (aiInsights !== undefined) {
+    app.use(`${appConfig.server.apiPrefix}/ai-insights`, createAiInsightRouter(aiInsights));
+  }
 
   if (auth !== undefined) {
     app.use(`${appConfig.server.apiPrefix}/auth`, createAuthRouter(auth));

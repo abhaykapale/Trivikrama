@@ -6,11 +6,12 @@ import { closePostgres, createPostgresClient } from "../../../src/database/postg
 import { createPostgresRepositories } from "../../../src/database/repositories/postgres-repository.factory.js";
 import { createPostgresUnitOfWork } from "../../../src/database/transactions/postgres-unit-of-work.js";
 import { createAssetDependencies } from "../../../src/modules/assets/composition/asset.dependencies.js";
+import { requirePostgresTestUrl } from "../helpers/isolated-test-connections.js";
 
 test("ASSET-01A provides tenant-isolated transactional asset inventory operations", async (context) => {
   if (process.env.NODE_ENV === "production") throw new Error("ASSET-01A integration tests refuse to run in production.");
   const postgres = createPostgresClient({
-    connectionString: process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL ?? "postgres://postgres:postgres@localhost:5432/trivikrama",
+    connectionString: requirePostgresTestUrl(),
     poolMin: 0,
     poolMax: 2,
   });

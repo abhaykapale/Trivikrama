@@ -95,6 +95,7 @@ test("atomically publishes, verifies, claims, and queues an official Collector b
     assert.deepEqual(secondOutcome.result, {
         status: "already_exists",
         jobId: BATCH_ID,
+        state: "waiting",
     });
 });
 

@@ -1,4 +1,7 @@
-import { ScrollText } from "lucide-react";
-import { ModulePlaceholder } from "@/components/layout/module-placeholder";
+import { Suspense } from "react";
+import { AuditWorkspace } from "@/components/audit/audit-workspace";
 import { PermissionGuard } from "@/components/auth/permission-guard";
-export default function Page() { return <PermissionGuard permission="audit.view"><ModulePlaceholder title="Audit log" description="Immutable security and administrative activity." icon={ScrollText} /></PermissionGuard>; }
+
+export default function Page() {
+  return <PermissionGuard permission="audit.view"><Suspense fallback={<p aria-busy="true">Loading audit investigation…</p>}><AuditWorkspace /></Suspense></PermissionGuard>;
+}

@@ -12,6 +12,7 @@ import {
   PostgresActiveMatchRuleSource,
   ReloadableOrganizationSigmaRuleEngine,
 } from "../../../src/modules/detection/index.js";
+import { requirePostgresTestUrl } from "../helpers/isolated-test-connections.js";
 
 test("loads only active PostgreSQL match rules for the bound organization", async (context) => {
   if (process.env.NODE_ENV === "production") {
@@ -23,9 +24,7 @@ test("loads only active PostgreSQL match rules for the bound organization", asyn
   const hiddenOrg = `be-det-01b-hidden-${suffix}`;
   const postgres = createPostgresClient({
     connectionString:
-      process.env.TEST_DATABASE_URL ??
-      process.env.DATABASE_URL ??
-      "postgresql://trivikrama_app:trivikrama_app_password@localhost:5432/trivikrama",
+      requirePostgresTestUrl(),
     poolMin: 0,
     poolMax: 2,
     acquireConnectionTimeoutMs: 5_000,

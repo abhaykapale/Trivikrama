@@ -9,6 +9,7 @@ import {
 } from "../../../src/database/postgres/client.js";
 import { PostgresCollectorStatusRepository } from "../../../src/database/repositories/collector-status/postgres-collector-status.repository.js";
 import type { CollectorStatusRecord } from "../../../src/database/repositories/collector-status/collector-status.repository.js";
+import { requirePostgresTestUrl } from "../helpers/isolated-test-connections.js";
 
 test("PostgreSQL applies newer heartbeats and marks stale Collectors offline", async (context) => {
     if (process.env.NODE_ENV === "production") {
@@ -16,10 +17,10 @@ test("PostgreSQL applies newer heartbeats and marks stale Collectors offline", a
     }
 
     const collectorId = `be-ing-01f-${randomUUID()}`;
+    const orgId = `be-ing-01f-org-${randomUUID()}`;
     const postgres = createPostgresClient({
         connectionString:
-            process.env.DATABASE_URL ??
-            "postgresql://trivikrama_app:Abhay@287@localhost:5432/trivikrama",
+            requirePostgresTestUrl(),
         poolMin: 0,
         poolMax: 2,
         acquireConnectionTimeoutMs: 5_000,
@@ -46,7 +47,7 @@ test("PostgreSQL applies newer heartbeats and marks stale Collectors offline", a
         heartbeatData: { sequence: 1, started_at: "2026-09-09T11:00:00.000Z" },
         filesProcessed: 9,
         eventsCollected: 100,
-        orgId: "be-ing-01f-integration",
+        orgId: orgId,
     });
 
     const newer = await repository.upsertHeartbeat({
@@ -59,7 +60,7 @@ test("PostgreSQL applies newer heartbeats and marks stale Collectors offline", a
         errorsCount: 1,
         cpuPercent: 18.5,
         memoryMb: 256,
-        orgId: "be-ing-01f-integration",
+        orgId: orgId,
     });
 
     assert.equal(newer.status, "degraded");
@@ -80,7 +81,7 @@ test("PostgreSQL applies newer heartbeats and marks stale Collectors offline", a
 
     const markedOffline = await repository.markStaleOffline(
         new Date("2026-09-09T12:01:31.000Z"),
-        "be-ing-01f-integration",
+        orgId,
     );
     const offline = await repository.findByCollectorId(collectorId);
 

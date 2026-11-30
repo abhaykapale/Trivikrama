@@ -1,0 +1,8 @@
+{
+  "testMongoDatabase": "trivikrama_verification_test_20261128",
+  "orphanFixtureEventsRemoved": 3,
+  "orphanFixtureResultsRemoved": 3,
+  "testRedisDatabase": 15,
+  "fixtureQueueKeysRemoved": 12,
+  "remainingRedisKeys": 0
+}

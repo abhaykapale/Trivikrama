@@ -9,6 +9,35 @@ export { createAuthRouter } from "./modules/auth/http/auth.routes.js";
 
 export type { CreateAuthRouterDependencies } from "./modules/auth/http/auth.routes.js";
 
+export {
+  AI_INSIGHT_RANGES,
+  createAiInsightDependencies,
+  createAiInsightRouter,
+  GetAiInsightOverviewUseCase,
+  HttpAiModelInfoProvider,
+  ListAiAnomaliesUseCase,
+  MongoAiInsightRepository,
+} from "./modules/ai-insights/index.js";
+export type {
+  AiAnomalyEventView,
+  AiFeatureImportanceView,
+  AiInsightAggregateView,
+  AiInsightAnomalyPage,
+  AiInsightAnomalyRequest,
+  AiInsightAnomalyResult,
+  AiInsightDependencies,
+  AiInsightDependencyConfiguration,
+  AiInsightOverviewRequest,
+  AiInsightOverviewResult,
+  AiInsightRange,
+  AiModelInfoView,
+  AiModelUsageView,
+  AiScoreDistributionBucketView,
+  CreateAiInsightRouterDependencies,
+  IAiInsightRepository,
+  IAiModelInfoProvider,
+} from "./modules/ai-insights/index.js";
+
 export type { Permission } from "./modules/auth/http/permissions.js";
 
 export {

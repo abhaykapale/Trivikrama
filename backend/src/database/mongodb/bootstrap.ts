@@ -424,6 +424,20 @@ export const MONGO_COLLECTION_DEFINITIONS: readonly MongoCollectionDefinition[] 
                 keys: { org_id: 1, event_id: 1, created_at: -1 },
             },
             {
+                name: "idx_ai_org_created",
+                keys: { org_id: 1, created_at: -1 },
+            },
+            {
+                name: "idx_ai_org_anomaly_score_created",
+                keys: {
+                    org_id: 1,
+                    is_anomaly: 1,
+                    anomaly_score: -1,
+                    created_at: -1,
+                    event_id: 1,
+                },
+            },
+            {
                 name: "idx_ai_ttl_expiry",
                 keys: { created_at: 1 },
                 expireAfterSeconds: AI_RESULTS_RETENTION_SECONDS,

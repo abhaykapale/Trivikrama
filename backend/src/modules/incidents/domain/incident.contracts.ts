@@ -48,6 +48,15 @@ export interface IncidentCorrelationCandidateInput {
   readonly orgId: string;
   readonly entities: readonly IncidentEntity[];
   readonly activeAfter: Date;
+  /** Inclusive upper activity bound, required even for historical lookups. */
+  readonly activeBefore: Date;
+  readonly evidenceBounds?: {
+    readonly firstEventAt: Date;
+    readonly lastEventAt: Date;
+    readonly maxDurationMs: number;
+  };
+  readonly createdAfter?: Date;
+  readonly source?: "rule" | "ai";
   readonly limit?: number;
 }
 

@@ -14,6 +14,7 @@ import {
   PostgresActiveMatchRuleSource,
   ReloadableOrganizationSigmaRuleEngine,
 } from "../../../src/modules/detection/index.js";
+import { requirePostgresTestUrl } from "../helpers/isolated-test-connections.js";
 
 test("persists one PostgreSQL alert across an exact job retry", async (context) => {
   if (process.env.NODE_ENV === "production") {
@@ -24,9 +25,7 @@ test("persists one PostgreSQL alert across an exact job retry", async (context) 
   const orgId = `be-det-01e-${suffix}`;
   const postgres = createPostgresClient({
     connectionString:
-      process.env.TEST_DATABASE_URL ??
-      process.env.DATABASE_URL ??
-      "postgresql://trivikrama_app:trivikrama_app_password@localhost:5432/trivikrama",
+      requirePostgresTestUrl(),
     poolMin: 0,
     poolMax: 2,
     acquireConnectionTimeoutMs: 5_000,

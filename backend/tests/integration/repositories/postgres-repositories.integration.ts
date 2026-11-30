@@ -3,6 +3,9 @@ import crypto from "node:crypto";
 import type { IntegrationTestCase } from "./test-harness.js";
 import {
   TEST_KEY_PREFIX,
+  TEST_EVENT_PREFIX,
+  TEST_COLLECTOR_PREFIX,
+  TEST_RUN_ID,
   TEST_ORG_ID,
   TEST_QUEUE_PREFIX,
   assertDefined,
@@ -132,19 +135,19 @@ export const postgresRepositoryIntegrationTests: readonly IntegrationTestCase[] 
         const session = await repositories.sessions.create({
           id: testUuid("003"),
           userId: user.id,
-          jwtId: "db09-test-jwt",
+          jwtId: `db09-test-jwt-${TEST_RUN_ID}`,
           ipAddress: "127.0.0.1",
           userAgent: "db09-integration-test",
           expiresAt: testDate(3_600),
         });
         assertEqual(
           session.jwtId,
-          "db09-test-jwt",
+          `db09-test-jwt-${TEST_RUN_ID}`,
           "Session create should return the JWT id",
         );
 
         const revokedSession = await repositories.sessions.revokeByJwtId(
-          "db09-test-jwt",
+          `db09-test-jwt-${TEST_RUN_ID}`,
           testDate(10),
         );
         assertDefined(revokedSession, "Session revoke should return a record");
@@ -185,7 +188,7 @@ export const postgresRepositoryIntegrationTests: readonly IntegrationTestCase[] 
 
         const collector = await repositories.collectorStatus.upsertHeartbeat({
           id: testUuid("005"),
-          collectorId: "db09-test-collector-01",
+          collectorId: `${TEST_COLLECTOR_PREFIX}-01`,
           status: "online",
           lastHeartbeatAt: testDate(20),
           heartbeatData: { version: "test" },
@@ -204,7 +207,7 @@ export const postgresRepositoryIntegrationTests: readonly IntegrationTestCase[] 
         );
 
         const offlineCollector = await repositories.collectorStatus.markOffline(
-          "db09-test-collector-01",
+          `${TEST_COLLECTOR_PREFIX}-01`,
         );
         assertDefined(
           offlineCollector,
@@ -351,7 +354,7 @@ export const postgresRepositoryIntegrationTests: readonly IntegrationTestCase[] 
           weight: 0.8,
           tags: ["attack.t1110"],
           metadata: { source: "db09" },
-          matchedEventIds: ["db09-test-event-001", "db09-test-event-002"],
+          matchedEventIds: [`${TEST_EVENT_PREFIX}-001`, `${TEST_EVENT_PREFIX}-002`],
           orgId: TEST_ORG_ID,
         });
         assertEqual(
@@ -375,7 +378,7 @@ export const postgresRepositoryIntegrationTests: readonly IntegrationTestCase[] 
         const eventLink = await repositories.incidentEvents.create({
           id: testUuid("015"),
           incidentId: incident.id,
-          eventId: "db09-test-event-001",
+          eventId: `${TEST_EVENT_PREFIX}-001`,
           eventTime: testDate(100),
           classUid: 3002,
           severityId: 3,
@@ -385,7 +388,7 @@ export const postgresRepositoryIntegrationTests: readonly IntegrationTestCase[] 
         });
         assertEqual(
           eventLink.eventId,
-          "db09-test-event-001",
+          `${TEST_EVENT_PREFIX}-001`,
           "Incident event link should be created",
         );
 

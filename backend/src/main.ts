@@ -12,6 +12,7 @@ import {
   type DatabaseClients,
 } from "./database/index.js";
 import { createAuthApplicationDependencies } from "./modules/auth/composition/index.js";
+import { createAiInsightDependencies } from "./modules/ai-insights/index.js";
 import { createAuditQueryDependencies } from "./modules/audit/index.js";
 import { createAssetDependencies } from "./modules/assets/index.js";
 import { createCollectorMonitoringDependencies } from "./modules/collector-monitoring/index.js";
@@ -124,6 +125,14 @@ const bootstrap = async (): Promise<void> => {
       unitOfWork,
     });
     const assetDependencies = createAssetDependencies(repositories.assets, unitOfWork);
+    const aiInsightDependencies = createAiInsightDependencies(
+      databaseClients.mongodb,
+      {
+        aiEngineUrl: env.ai.engineUrl,
+        aiTimeoutMs: env.ai.timeoutMs,
+        detectionThreshold: env.ai.threshold,
+      },
+    );
     const auditQueryDependencies = createAuditQueryDependencies(databaseClients.postgres);
     const configurationDependencies = createConfigurationDependencies(repositories.configuration, unitOfWork);
     const incidentQueryDependencies = createIncidentQueryDependencies(
@@ -175,6 +184,10 @@ const bootstrap = async (): Promise<void> => {
     server = startServer({
       healthService,
       appConfig: env,
+      aiInsights: {
+        authentication: authenticationDependencies,
+        ...aiInsightDependencies,
+      },
       auth: {
         authService: authApplicationDependencies.authService,
         jwtService: authApplicationDependencies.jwtService,

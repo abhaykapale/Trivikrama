@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, readdir, rename, lstat } from "node:fs/promises";
+import { mkdir, readdir, rename, lstat, link, unlink } from "node:fs/promises";
 import type { Stats } from "node:fs";
 import { basename, join, relative, resolve } from "node:path";
 
@@ -374,6 +374,15 @@ export class CollectorFileIntakeService implements ICollectorFileIntake {
         const existingProcessedStats = await this.safeLstat(processedPath, "complete", true);
 
         if (existingProcessedStats !== undefined) {
+            // A crash after the exclusive link but before unlink leaves both
+            // names for the same file. Resume without overwriting any evidence.
+            if (!existingProcessedStats.isSymbolicLink() && existingProcessedStats.isFile() &&
+                processingStats.ino !== 0 &&
+                existingProcessedStats.ino === processingStats.ino &&
+                existingProcessedStats.dev === processingStats.dev) {
+                await this.removeCompletedSource(processingPath);
+                return { status: "already_completed", processedPath };
+            }
             throw new CollectorFileIntakeError(
                 "FILESYSTEM_OPERATION_FAILED",
                 "complete",
@@ -382,12 +391,26 @@ export class CollectorFileIntakeService implements ICollectorFileIntake {
             );
         }
 
-        await this.renameClaimedFile(processingPath, processedPath, "complete");
+        // link() atomically refuses an existing destination, unlike POSIX
+        // rename(). The source remains recoverable until the link succeeds.
+        try {
+            await link(processingPath, processedPath);
+            await this.removeCompletedSource(processingPath);
+        } catch (error) {
+            throw this.filesystemError("complete", "Unable to finalize a claimed file without overwriting evidence.", error, {
+                processingFileName: job.processingFileName,
+            });
+        }
 
         return {
             status: "completed",
             processedPath,
         };
+    }
+
+    private async removeCompletedSource(processingPath: string): Promise<void> {
+        try { await unlink(processingPath); }
+        catch (error) { if (!hasCode(error, "ENOENT")) throw error; }
     }
 
     private async claimCandidate(

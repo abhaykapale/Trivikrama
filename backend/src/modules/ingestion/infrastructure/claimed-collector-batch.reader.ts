@@ -42,6 +42,15 @@ export class ClaimedCollectorBatchReader implements IClaimedCollectorBatchReader
     }
 
     public async read(request: ClaimedCollectorBatchReadRequest): Promise<Uint8Array> {
+        return this.readFile(request, false);
+    }
+
+    /** Completion evidence must exist in processed/, never in processing/. */
+    public async readProcessed(request: ClaimedCollectorBatchReadRequest): Promise<Uint8Array> {
+        return this.readFile(request, true);
+    }
+
+    private async readFile(request: ClaimedCollectorBatchReadRequest, processedOnly: boolean): Promise<Uint8Array> {
         const processingFileName = this.validateSafeProcessingFileName(request);
 
         if (
@@ -62,7 +71,7 @@ export class ClaimedCollectorBatchReader implements IClaimedCollectorBatchReader
 
         const processingPath = join(this.processingDirectory, processingFileName);
         const processedPath = join(this.processedDirectory, processingFileName);
-        const readablePath = await this.resolveReadablePath(processingPath, processedPath);
+        const readablePath = processedOnly ? processedPath : await this.resolveReadablePath(processingPath, processedPath);
 
         if (readablePath === undefined) {
             throw new CollectorFileIntakeError(

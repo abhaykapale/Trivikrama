@@ -1,0 +1,51 @@
+openapi: 3.0.3
+info:
+  title: Trivikrama AI Insights Query API
+  version: 1.0.0
+paths:
+  /api/v1/ai-insights/overview:
+    get:
+      summary: Get tenant-scoped AI detection analytics and model information
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: "#/components/parameters/Range" }
+        - name: topLimit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 25, default: 10 }
+      responses:
+        "200": { description: Bounded AI insight overview }
+        "400": { description: Invalid query }
+        "401": { description: Authentication required }
+  /api/v1/ai-insights/anomalies:
+    get:
+      summary: List tenant-scoped anomalous events
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: "#/components/parameters/Range" }
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 25 }
+        - name: minScore
+          in: query
+          schema: { type: number, minimum: 0, maximum: 1, default: 0 }
+      responses:
+        "200": { description: Paginated anomalous-event evidence }
+        "400": { description: Invalid query }
+        "401": { description: Authentication required }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    Range:
+      name: range
+      in: query
+      schema:
+        type: string
+        enum: [1h, 4h, 24h, 7d, 30d]
+        default: 24h

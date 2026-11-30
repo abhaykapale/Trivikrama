@@ -1,0 +1,13 @@
+﻿{
+    "runId":  "2c73afe74ed14622949ca8dc38e75eca",
+    "sourceSha256":  "89EEE9E36C182722F9FADC6E5617A4818FFC66109E7E222B8F9E8B78FC3AA2F3",
+    "selectedEvents":  1000,
+    "failedLogins":  990,
+    "successfulLogins":  10,
+    "sourceIps":  30,
+    "originalDurationSeconds":  95145,
+    "selectionPolicy":  "First 990 explicit failed-password and first 10 accepted-password records, in original source order",
+    "timestampCaveat":  "Year 2000 used only for interval arithmetic; original year/timezone unspecified",
+    "overlapPolicy":  "Source records overlap previous tests; not additional unique originals",
+    "state":  "selected-only; not appended"
+}
