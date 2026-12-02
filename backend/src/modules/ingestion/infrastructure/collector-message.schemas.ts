@@ -67,7 +67,7 @@ const eventSource = z
 
 const mapping = z
     .object({
-        name: z.literal("trivikrama.simulated-auth"),
+        name: z.enum(["trivikrama.simulated-auth", "trivikrama.simulated-security"]),
         version: z.literal("1.0.0"),
     })
     .strict();
@@ -117,6 +117,38 @@ const ocsfAuthentication = z
     })
     .strict();
 
+const mixedBase = {
+    activity_id: z.number().int().min(1).max(4),
+    category_uid: z.union([z.literal(1), z.literal(4)]),
+    class_uid: z.union([z.literal(1001), z.literal(1007), z.literal(4001), z.literal(4003)]),
+    type_uid: z.number().int().positive(),
+    severity_id: z.literal(1), status_id: z.literal(1), time: safeInteger,
+    message: z.string().min(1).max(4096), metadata: ocsfAuthentication.shape.metadata,
+    device: z.object({ hostname: z.string().min(1).max(253) }).strict(),
+    unmapped: z.record(z.string(), z.unknown()),
+};
+const mixedEndpoint = z.object({ ip: z.string().min(2).max(45), port: z.number().int().min(1).max(65535) }).strict();
+const mixedUser = z.object({ name: z.string().min(1).max(256) }).strict();
+const connectionInfo = z.object({ protocol_name: z.enum(["tcp", "udp"]) }).strict();
+const mixedOcsf = z.discriminatedUnion("class_uid", [
+    z.object({ ...mixedBase, class_uid: z.literal(4001), category_uid: z.literal(4), activity_id: z.literal(1), type_uid: z.literal(400101),
+        src_endpoint: mixedEndpoint, dst_endpoint: mixedEndpoint, connection_info: connectionInfo,
+        duration: safeInteger, traffic: z.object({ bytes_out: safeInteger, bytes_in: safeInteger }).strict(),
+    }).strict(),
+    z.object({ ...mixedBase, class_uid: z.literal(4003), category_uid: z.literal(4), activity_id: z.literal(1), type_uid: z.literal(400301),
+        src_endpoint: mixedEndpoint, dst_endpoint: mixedEndpoint, connection_info: connectionInfo,
+        query: z.object({ hostname: z.string().min(1).max(253) }).strict(),
+    }).strict(),
+    z.object({ ...mixedBase, class_uid: z.literal(1007), category_uid: z.literal(1), activity_id: z.literal(1), type_uid: z.literal(100701),
+        process: z.object({ name: z.string().min(1).max(256), path: z.string().min(1).max(4096), cmd_line: z.string().min(1).max(4096), pid: z.number().int().min(0).max(2147483647) }).strict(),
+        actor: z.object({ user: mixedUser, process: z.object({ name: z.string().min(1).max(256) }).strict() }).strict(),
+    }).strict(),
+    z.object({ ...mixedBase, class_uid: z.literal(1001), category_uid: z.literal(1), activity_id: z.union([z.literal(1), z.literal(3), z.literal(4)]), type_uid: z.union([z.literal(100101), z.literal(100103), z.literal(100104)]),
+        actor: z.object({ user: mixedUser }).strict(),
+        file: z.object({ name: z.string().min(1).max(256), path: z.string().min(1).max(4096), size: safeInteger, type_id: z.literal(1) }).strict(),
+    }).strict(),
+]);
+
 const event = z
     .object({
         event_id: sha256,
@@ -126,13 +158,13 @@ const event = z
         content_type: z.literal("application/json"),
         raw_payload: z.string().min(2),
         mapping,
-        ocsf: ocsfAuthentication,
+        ocsf: z.union([ocsfAuthentication, mixedOcsf]),
     })
     .strict();
 
 const eventBatch = z
     .object({
-        contract_version: z.literal("1.0.0"),
+        contract_version: z.enum(["1.0.0", "1.1.0"]),
         message_type: z.literal("event_batch"),
         batch_id: uuidV4,
         collector_id: collectorId,

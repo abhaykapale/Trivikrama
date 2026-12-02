@@ -13,7 +13,7 @@ import {
     CollectorVerificationError,
 } from "../domain/collector-verification.errors.js";
 
-const SUPPORTED_CONTRACT_VERSION = "1.0.0";
+const SUPPORTED_CONTRACT_VERSIONS = new Set(["1.0.0", "1.1.0"]);
 const SUPPORTED_ALGORITHM = "HMAC-SHA256";
 
 const SUPPORTED_MESSAGE_TYPES = new Set<CollectorMessageType>([
@@ -30,7 +30,7 @@ export class CollectorEnvelopeValidator implements ICollectorEnvelopeValidator {
 
         const contractVersion = this.requiredString(value, "contract_version");
 
-        if (contractVersion !== SUPPORTED_CONTRACT_VERSION) {
+        if (!SUPPORTED_CONTRACT_VERSIONS.has(contractVersion)) {
             throw new CollectorVerificationError(
                 COLLECTOR_VERIFICATION_ERROR_CODES.UNSUPPORTED_CONTRACT_VERSION,
                 "schema",
@@ -77,7 +77,7 @@ export class CollectorEnvelopeValidator implements ICollectorEnvelopeValidator {
         };
 
         return {
-            contract_version: "1.0.0",
+            contract_version: contractVersion as CollectorEnvelope["contract_version"],
             message_type: messageType,
             collector_id: collectorId,
             integrity,

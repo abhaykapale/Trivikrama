@@ -1,12 +1,13 @@
 import type { CreateNormalizedEventInput } from "../../../database/repositories/mongodb/normalized-event.repository.js";
 import type { DetectionEvent, IRuleEngine, RuleEvaluationStats } from "../domain/rule-engine.contracts.js";
 import type { PersistRuleAlertsService } from "./persist-rule-alerts.service.js";
-import type { AlertRecord } from "../../../database/repositories/alerts/alert.repository.js";
+import type { AlertRecord, IAlertRepository } from "../../../database/repositories/alerts/alert.repository.js";
 
 export interface EvaluateAndPersistRuleAlertsDependencies {
   readonly organizationId: string;
   readonly ruleEngine: Pick<IRuleEngine, "evaluate">;
   readonly alertPersistence: Pick<PersistRuleAlertsService, "execute">;
+  readonly alertHistory?: Pick<IAlertRepository, "list">;
 }
 
 export interface EvaluateAndPersistRuleAlertsResult {
@@ -41,11 +42,37 @@ export class EvaluateAndPersistRuleAlertsService {
       evaluation.alerts,
     );
 
+    const records = new Map((persistence.records ?? []).map(record => [record.id, record]));
+    const persistedRecordCount = records.size;
+    if (this.dependencies.alertHistory !== undefined) {
+      const eventIds = [...new Set(events.map(event => event.event_id))];
+      for (let start = 0; start < eventIds.length; start += 500) {
+        const chunk = eventIds.slice(start, start + 500);
+        const requested = new Set(chunk);
+        let offset = 0;
+        while (true) {
+          const page = await this.dependencies.alertHistory.list({
+            orgId: this.organizationId, alertType: "rule", matchedEventIds: chunk, limit: 100, offset,
+          });
+          for (const record of page.items) {
+            if (record.orgId !== this.organizationId || record.alertType !== "rule" ||
+                !record.matchedEventIds.some(id => typeof id === "string" && requested.has(id))) {
+              throw new Error("Persisted rule evidence crossed its requested scope.");
+            }
+            records.set(record.id, record);
+          }
+          if (!page.hasMore) break;
+          if (page.items.length === 0) throw new Error("Persisted rule evidence pagination made no progress.");
+          offset += page.items.length;
+        }
+      }
+    }
+
     return {
       evaluation: evaluation.stats,
       insertedAlerts: persistence.insertedCount,
-      alreadyPresentAlerts: persistence.alreadyPresentCount,
-      records: persistence.records,
+      alreadyPresentAlerts: persistence.alreadyPresentCount + records.size - persistedRecordCount,
+      records: [...records.values()],
     };
   }
 

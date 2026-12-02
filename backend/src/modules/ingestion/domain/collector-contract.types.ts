@@ -14,7 +14,7 @@ export interface JsonObject {
 // Common Collector contract values
 // -----------------------------------------------------------------------------
 
-export type CollectorContractVersion = "1.0.0";
+export type CollectorContractVersion = "1.0.0" | "1.1.0";
 
 export type CollectorMessageType = "event_batch" | "heartbeat" | "rejected_event";
 
@@ -55,7 +55,7 @@ export interface CollectorEventSource {
 }
 
 export interface CollectorMappingIdentity {
-    readonly name: "trivikrama.simulated-auth";
+    readonly name: "trivikrama.simulated-auth" | "trivikrama.simulated-security";
     readonly version: "1.0.0";
 }
 
@@ -132,6 +132,35 @@ export interface CollectorEvent {
     readonly ocsf: OcsfAuthenticationEvent;
 }
 
+export interface OcsfMixedSecurityEvent {
+    readonly class_uid: 1001 | 1007 | 4001 | 4003;
+    readonly category_uid: 1 | 4;
+    readonly activity_id: number;
+    readonly type_uid: number;
+    readonly severity_id: 1;
+    readonly status_id: 1;
+    readonly time: number;
+    readonly message: string;
+    readonly metadata: OcsfMetadata;
+    readonly device: { readonly hostname: string };
+    readonly src_endpoint?: { readonly ip: string; readonly port: number };
+    readonly dst_endpoint?: { readonly ip: string; readonly port: number };
+    readonly connection_info?: { readonly protocol_name: string };
+    readonly traffic?: { readonly bytes_out: number; readonly bytes_in: number };
+    readonly duration?: number;
+    readonly query?: { readonly hostname: string };
+    readonly process?: { readonly name: string; readonly path: string; readonly cmd_line: string; readonly pid: number };
+    readonly actor?: { readonly user: { readonly name: string }; readonly process?: { readonly name: string } };
+    readonly file?: { readonly name: string; readonly path: string; readonly size: number; readonly type_id: number };
+    readonly unmapped: JsonObject;
+}
+
+export interface MixedCollectorEvent extends Omit<CollectorEvent, "ocsf"> {
+    readonly ocsf: OcsfMixedSecurityEvent;
+}
+
+export type AnyCollectorEvent = CollectorEvent | MixedCollectorEvent;
+
 export interface CollectorEventBatch extends CollectorEnvelope {
     readonly message_type: "event_batch";
 
@@ -140,7 +169,7 @@ export interface CollectorEventBatch extends CollectorEnvelope {
     readonly ocsf_schema_version: "1.1.0";
 
     readonly event_count: number;
-    readonly events: readonly CollectorEvent[];
+    readonly events: readonly AnyCollectorEvent[];
 }
 
 // -----------------------------------------------------------------------------

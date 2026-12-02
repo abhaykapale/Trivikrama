@@ -1,6 +1,6 @@
 {
   "name": "@trivikrama/collector-ingress-contract-v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Language-neutral ARCH-01 schemas, fixtures, and contract verifier",
   "scripts": {

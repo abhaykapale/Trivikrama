@@ -21,3 +21,18 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { href: "/settings", label: "Configuration", icon: Settings, permission: "config.view" },
   { href: "/settings/users", label: "Users", icon: UsersRound, permission: "users.manage" },
 ];
+
+export const NAVIGATION_GROUPS = [
+  { label: "Operations", hrefs: ["/", "/incidents", "/investigate", "/assets"] },
+  { label: "Detection & AI", hrefs: ["/rules", "/ai-insights"] },
+  { label: "Platform", hrefs: ["/collector", "/audit", "/settings", "/settings/users"] },
+] as const;
+
+export function routeBreadcrumbs(pathname: string) {
+  const item = [...NAVIGATION_ITEMS].sort((a, b) => b.href.length - a.href.length)
+    .find((entry) => entry.href === pathname || (entry.href !== "/" && pathname.startsWith(`${entry.href}/`)));
+  const crumbs = [{ href: "/", label: "Dashboard" }];
+  if (item && item.href !== "/") crumbs.push({ href: item.href, label: item.label });
+  if (item && pathname !== item.href) crumbs.push({ href: pathname, label: pathname.endsWith("/new") ? "New rule" : "Details" });
+  return crumbs;
+}

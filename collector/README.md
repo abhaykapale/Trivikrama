@@ -32,7 +32,8 @@ composes those pieces into the running, recoverable Collector lifecycle.
   replacement/truncation detection without loading the whole file into memory.
 - Typed `RawEvent` preservation of sender, endpoint, upstream event identity,
   timestamps, raw payload, source position, and transport-security metadata.
-- Baseline OCSF 1.1.0 mapping for simulated successful and failed authentication.
+- OCSF 1.1.0 mapping for authentication plus a versioned mixed-security JSONL profile
+  covering network connections, DNS queries, process starts, and file create/modify/delete.
 - Explicit typed rejections for malformed JSON, invalid UTF-8, oversized records,
   missing or mistyped fields, invalid timestamps/IP addresses, and unsupported events.
 - Preservation of unknown input fields beneath `ocsf.unmapped`.

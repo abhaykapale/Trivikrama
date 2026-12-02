@@ -34,6 +34,7 @@ target_link_libraries(
 target_compile_definitions(
   collector_tests
   PRIVATE
+    COLLECTOR_MIXED_FIXTURE_DIR="${PROJECT_SOURCE_DIR}/../contracts/collector-ingress/v1/fixtures"
     COLLECTOR_CONTRACT_FIXTURE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/fixtures/contract-v1"
     COLLECTOR_CONFIG_FIXTURE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/fixtures/config"
     COLLECTOR_SAMPLE_DIR="${PROJECT_SOURCE_DIR}/samples"

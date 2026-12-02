@@ -174,6 +174,7 @@ export async function createConfiguredCollectorProcessingWorker(
         const detection = new EvaluateAndPersistRuleAlertsService({
             organizationId: configuration.organizationId,
             ruleEngine,
+            alertHistory: postgresRepositories.alerts,
             alertPersistence: new PersistRuleAlertsService({
                 alerts: postgresRepositories.alerts,
             }),
@@ -208,6 +209,7 @@ export async function createConfiguredCollectorProcessingWorker(
             detection,
             aiDetection,
             incidentCorrelation,
+            normalizedEvidence: mongoRepositories.normalizedEvents,
             now: () => new Date(),
         });
 

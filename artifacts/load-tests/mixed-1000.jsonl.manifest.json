@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "run_id": "b775820e27b745158659b1a833131b1a",
+  "generated_at": "2026-12-01T07:16:04.821Z",
+  "dataset": "D:\\Trivikrama\\artifacts\\load-tests\\mixed-1000.jsonl",
+  "count": 1000,
+  "expected_by_type": {
+    "login_success": 125,
+    "login_failed": 125,
+    "network_connection": 125,
+    "dns_query": 125,
+    "process_start": 125,
+    "file_create": 125,
+    "file_modify": 125,
+    "file_delete": 125
+  },
+  "expected_by_class": {
+    "3002": 250,
+    "4001": 125,
+    "4003": 125,
+    "1007": 125,
+    "1001": 375
+  },
+  "sha256": "bb7edea948a59cac54f2ab2f04cf66ea5bd0390eacc6a15d93671ea4bf26927e",
+  "label": "Synthetic pipeline load; not a detection-accuracy benchmark"
+}

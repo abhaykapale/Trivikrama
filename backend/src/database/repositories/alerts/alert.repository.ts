@@ -69,6 +69,7 @@ export interface UpdateAlertInput {
 }
 
 export interface AlertListFilters extends PaginationOptions {
+  readonly matchedEventIds?: readonly string[];
   readonly orgId?: string;
   readonly incidentId?: string | null;
   readonly alertType?: AlertType;

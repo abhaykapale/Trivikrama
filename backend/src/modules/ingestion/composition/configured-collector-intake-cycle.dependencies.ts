@@ -13,6 +13,7 @@ import { createMongoRepositories } from "../../../database/repositories/mongodb/
 export interface CollectorIntakeCycleRuntimeConfiguration {
     readonly handoffRoot: string;
     readonly redisUrl: string;
+    readonly retryFailedJobs?: boolean;
     readonly collectorTrust: CollectorVerificationRuntimeConfiguration;
     readonly organizationId: string;
     readonly mongo: MongoDbClientOptions;
@@ -49,6 +50,7 @@ export function createConfiguredCollectorIntakeCycle(
 
     const processingQueue = new BullMqProcessingQueue({
         redisUrl: configuration.redisUrl,
+        retryFailedJobs: configuration.retryFailedJobs,
     });
 
     const claimedBatchProcessor = new VerifyAndQueueClaimedBatchService({
@@ -84,7 +86,11 @@ export function createConfiguredCollectorIntakeCycle(
         }),
 
         async close(): Promise<void> {
-            await Promise.allSettled([processingQueue.close(), closeMongoDb(mongoClient)]);
+            const results = await Promise.allSettled([processingQueue.close(), closeMongoDb(mongoClient)]);
+            const failures = results.filter((result): result is PromiseRejectedResult => result.status === "rejected");
+            if (failures.length > 0) {
+                throw new AggregateError(failures.map(result => result.reason), "Collector intake resource shutdown failed.");
+            }
         },
     };
 }

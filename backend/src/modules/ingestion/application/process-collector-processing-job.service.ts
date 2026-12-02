@@ -1,3 +1,5 @@
+import { resolveIncidentEvidence } from "./resolve-incident-evidence.js";
+import type { INormalizedEventRepository } from "../../../database/repositories/mongodb/normalized-event.repository.js";
 import type { CollectorBatchQuarantineReason } from "../domain/collector-file-intake.contracts.js";
 import type { CreateRawEventArchiveInput } from "../../../database/repositories/mongodb/raw-event-archive.repository.js";
 import type { IClaimedCollectorBatchReader } from "../domain/claimed-collector-batch-reader.contracts.js";
@@ -44,6 +46,7 @@ export interface ProcessCollectorProcessingJobDependencies {
     readonly detection: Pick<EvaluateAndPersistRuleAlertsService, "execute">;
     readonly aiDetection: Pick<DetectAndPersistAiResultsService, "execute">;
     readonly incidentCorrelation?: Pick<TransactionalIncidentCorrelator, "correlate">;
+    readonly normalizedEvidence?: Pick<INormalizedEventRepository, "listByEventIds">;
     readonly now: () => Date;
 }
 
@@ -166,11 +169,17 @@ export class ProcessCollectorProcessingJobService {
             if (detectionResult.records === undefined || aiDetectionResult.results === undefined) {
                 throw new Error("Incident correlation requires persisted rule and AI records.");
             }
+            const evidenceEvents = await resolveIncidentEvidence(
+                featureExtraction.events[0]?.org_id ?? "default",
+                featureExtraction.events,
+                detectionResult.records,
+                this.dependencies.normalizedEvidence,
+            );
             await this.dependencies.incidentCorrelation.correlate({
                 orgId: featureExtraction.events[0]?.org_id ?? "default",
                 ruleAlerts: detectionResult.records,
                 aiResults: aiDetectionResult.results,
-                events: featureExtraction.events,
+                events: evidenceEvents,
                 evaluatedAt: processedAt,
             });
         }

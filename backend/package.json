@@ -190,7 +190,11 @@
     "test:configuration:config-01a": "npm run test:configuration:config-01a:unit && npm run test:configuration:config-01a:integration",
     "test:realtime:ws-01a:unit": "node --import tsx --test tests/unit/realtime/*.test.ts",
     "test:realtime:ws-01a:integration": "node --import dotenv/config --import tsx --test tests/integration/realtime/ws-01a-realtime.integration.test.ts",
-    "test:realtime:ws-01a": "npm run test:realtime:ws-01a:unit && npm run test:realtime:ws-01a:integration"
+    "test:realtime:ws-01a": "npm run test:realtime:ws-01a:unit && npm run test:realtime:ws-01a:integration",
+    "ingestion:watch": "tsx src/scripts/watch-collector-intake.ts",
+    "ingestion:watch:prod": "node dist/src/scripts/watch-collector-intake.js",
+    "start:managed": "pm2-runtime start ecosystem.config.cjs",
+    "test:ingestion:continuous": "node --import tsx --test tests/unit/ingestion/continuous-intake.test.ts"
   },
   "keywords": [],
   "author": "",

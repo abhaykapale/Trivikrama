@@ -1,7 +1,8 @@
+import { Count } from "./count";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { RecentIncidentPage, Severity } from "@/types/dashboard";
-import { formatCount, formatRelativeTime, formatSeverity } from "@/utils/dashboard-formatters";
+import { formatRelativeTime, formatSeverity } from "@/utils/dashboard-formatters";
 import type { RealtimeConnectionStatus } from "@/services/websocket/incident-websocket";
 
 export function RecentIncidents({ incidents, realtimeStatus }: { readonly incidents: RecentIncidentPage; readonly realtimeStatus: RealtimeConnectionStatus }) {
@@ -22,7 +23,7 @@ export function RecentIncidents({ incidents, realtimeStatus }: { readonly incide
                 <td><span className={`status-badge ${incident.status}`}>{incident.status}</span></td>
                 <td className="technical-value">{incident.primaryEntity ?? "—"}</td>
                 <td><div className="risk-value"><span>{Math.round(incident.riskScore)}</span><i><b style={{ width: `${incident.riskScore}%` }} /></i></div></td>
-                <td>{formatCount(incident.alertCount)}</td>
+                <td><Count value={incident.alertCount} /></td>
                 <td className="timestamp-cell" title={new Date(incident.createdAt).toLocaleString()}>{formatRelativeTime(incident.createdAt)}</td>
               </tr>
             ))}

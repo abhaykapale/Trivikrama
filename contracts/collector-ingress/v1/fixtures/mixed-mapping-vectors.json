@@ -1,0 +1,363 @@
+{
+  "vectors": [
+    {
+      "event_id": "sha256:4d2268d07b82bf9ccd823f7859b13cec37f653230b30a13908a26a4c19e08afe",
+      "source": {
+        "source_id": "mixed-file",
+        "adapter_type": "file",
+        "upstream_sender_id": "fixture-simulator",
+        "original_endpoint_id": "load-host-002",
+        "upstream_event_id": "fixture:2",
+        "position": {
+          "file_identity": "fixture-file:1",
+          "record_start_offset": 479,
+          "record_end_offset": 845
+        }
+      },
+      "event_time": "2026-12-01T00:00:00.000Z",
+      "received_time": "2026-12-01T00:00:00.000Z",
+      "content_type": "application/json",
+      "raw_payload": "{\"endpoint_id\":\"load-host-002\",\"event_id\":\"fixture:2\",\"event_type\":\"network_connection\",\"timestamp\":\"2026-12-01T00:00:00.000Z\",\"load_test_run_id\":\"mixed-contract-fixture\",\"load_test_sequence\":2,\"source_ip\":\"10.20.2.3\",\"source_port\":49154,\"destination_ip\":\"198.51.100.3\",\"destination_port\":443,\"protocol\":\"tcp\",\"bytes_sent\":102,\"bytes_received\":1002,\"duration_ms\":2}",
+      "mapping": {
+        "name": "trivikrama.simulated-security",
+        "version": "1.0.0"
+      },
+      "ocsf": {
+        "activity_id": 1,
+        "category_uid": 4,
+        "class_uid": 4001,
+        "type_uid": 400101,
+        "severity_id": 1,
+        "status_id": 1,
+        "time": 1796083200000,
+        "message": "network_connection on load-host-002",
+        "metadata": {
+          "version": "1.1.0",
+          "product": {
+            "name": "Trivikrama Collector",
+            "vendor_name": "Trivikrama"
+          }
+        },
+        "device": {
+          "hostname": "load-host-002"
+        },
+        "src_endpoint": {
+          "ip": "10.20.2.3",
+          "port": 49154
+        },
+        "dst_endpoint": {
+          "ip": "198.51.100.3",
+          "port": 443
+        },
+        "connection_info": {
+          "protocol_name": "tcp"
+        },
+        "duration": 2,
+        "traffic": {
+          "bytes_out": 102,
+          "bytes_in": 1002
+        },
+        "unmapped": {
+          "load_test_run_id": "mixed-contract-fixture",
+          "load_test_sequence": 2
+        }
+      }
+    },
+    {
+      "event_id": "sha256:97fc29cbf6038763e2a9a1c850da283a47911668bb0097bb85468b03a1824f78",
+      "source": {
+        "source_id": "mixed-file",
+        "adapter_type": "file",
+        "upstream_sender_id": "fixture-simulator",
+        "original_endpoint_id": "load-host-003",
+        "upstream_event_id": "fixture:3",
+        "position": {
+          "file_identity": "fixture-file:1",
+          "record_start_offset": 845,
+          "record_end_offset": 1195
+        }
+      },
+      "event_time": "2026-12-01T00:00:00.000Z",
+      "received_time": "2026-12-01T00:00:00.000Z",
+      "content_type": "application/json",
+      "raw_payload": "{\"endpoint_id\":\"load-host-003\",\"event_id\":\"fixture:3\",\"event_type\":\"dns_query\",\"timestamp\":\"2026-12-01T00:00:00.000Z\",\"load_test_run_id\":\"mixed-contract-fixture\",\"load_test_sequence\":3,\"source_ip\":\"10.20.3.4\",\"source_port\":49155,\"destination_ip\":\"198.51.100.4\",\"destination_port\":53,\"protocol\":\"udp\",\"query_hostname\":\"node-3.load-test.example.test\"}",
+      "mapping": {
+        "name": "trivikrama.simulated-security",
+        "version": "1.0.0"
+      },
+      "ocsf": {
+        "activity_id": 1,
+        "category_uid": 4,
+        "class_uid": 4003,
+        "type_uid": 400301,
+        "severity_id": 1,
+        "status_id": 1,
+        "time": 1796083200000,
+        "message": "dns_query on load-host-003",
+        "metadata": {
+          "version": "1.1.0",
+          "product": {
+            "name": "Trivikrama Collector",
+            "vendor_name": "Trivikrama"
+          }
+        },
+        "device": {
+          "hostname": "load-host-003"
+        },
+        "src_endpoint": {
+          "ip": "10.20.3.4",
+          "port": 49155
+        },
+        "dst_endpoint": {
+          "ip": "198.51.100.4",
+          "port": 53
+        },
+        "connection_info": {
+          "protocol_name": "udp"
+        },
+        "query": {
+          "hostname": "node-3.load-test.example.test"
+        },
+        "unmapped": {
+          "load_test_run_id": "mixed-contract-fixture",
+          "load_test_sequence": 3
+        }
+      }
+    },
+    {
+      "event_id": "sha256:e8b66173a1753e4290eea736c34312fc16f9c258cc3fe4c160e218046c882b83",
+      "source": {
+        "source_id": "mixed-file",
+        "adapter_type": "file",
+        "upstream_sender_id": "fixture-simulator",
+        "original_endpoint_id": "load-host-004",
+        "upstream_event_id": "fixture:4",
+        "position": {
+          "file_identity": "fixture-file:1",
+          "record_start_offset": 1195,
+          "record_end_offset": 1635
+        }
+      },
+      "event_time": "2026-12-01T00:00:00.000Z",
+      "received_time": "2026-12-01T00:00:00.000Z",
+      "content_type": "application/json",
+      "raw_payload": "{\"endpoint_id\":\"load-host-004\",\"event_id\":\"fixture:4\",\"event_type\":\"process_start\",\"timestamp\":\"2026-12-01T00:00:00.000Z\",\"load_test_run_id\":\"mixed-contract-fixture\",\"load_test_sequence\":4,\"username\":\"load-user-04\",\"process_name\":\"powershell.exe\",\"process_path\":\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\",\"command_line\":\"powershell.exe -NoProfile -Command Get-Process\",\"pid\":1004,\"parent_process_name\":\"explorer.exe\"}",
+      "mapping": {
+        "name": "trivikrama.simulated-security",
+        "version": "1.0.0"
+      },
+      "ocsf": {
+        "activity_id": 1,
+        "category_uid": 1,
+        "class_uid": 1007,
+        "type_uid": 100701,
+        "severity_id": 1,
+        "status_id": 1,
+        "time": 1796083200000,
+        "message": "process_start on load-host-004",
+        "metadata": {
+          "version": "1.1.0",
+          "product": {
+            "name": "Trivikrama Collector",
+            "vendor_name": "Trivikrama"
+          }
+        },
+        "device": {
+          "hostname": "load-host-004"
+        },
+        "process": {
+          "name": "powershell.exe",
+          "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "cmd_line": "powershell.exe -NoProfile -Command Get-Process",
+          "pid": 1004
+        },
+        "actor": {
+          "user": {
+            "name": "load-user-04"
+          },
+          "process": {
+            "name": "explorer.exe"
+          }
+        },
+        "unmapped": {
+          "load_test_run_id": "mixed-contract-fixture",
+          "load_test_sequence": 4
+        }
+      }
+    },
+    {
+      "event_id": "sha256:173bd60d1744da0166c013f622d61cd9e03de6aeb2e8b99371b3000942a53421",
+      "source": {
+        "source_id": "mixed-file",
+        "adapter_type": "file",
+        "upstream_sender_id": "fixture-simulator",
+        "original_endpoint_id": "load-host-005",
+        "upstream_event_id": "fixture:5",
+        "position": {
+          "file_identity": "fixture-file:1",
+          "record_start_offset": 1635,
+          "record_end_offset": 1941
+        }
+      },
+      "event_time": "2026-12-01T00:00:00.000Z",
+      "received_time": "2026-12-01T00:00:00.000Z",
+      "content_type": "application/json",
+      "raw_payload": "{\"endpoint_id\":\"load-host-005\",\"event_id\":\"fixture:5\",\"event_type\":\"file_create\",\"timestamp\":\"2026-12-01T00:00:00.000Z\",\"load_test_run_id\":\"mixed-contract-fixture\",\"load_test_sequence\":5,\"username\":\"load-user-05\",\"file_name\":\"sample-5.txt\",\"file_path\":\"C:\\\\TrivikramaLoadTest\\\\sample-5.txt\",\"file_size\":5}",
+      "mapping": {
+        "name": "trivikrama.simulated-security",
+        "version": "1.0.0"
+      },
+      "ocsf": {
+        "activity_id": 1,
+        "category_uid": 1,
+        "class_uid": 1001,
+        "type_uid": 100101,
+        "severity_id": 1,
+        "status_id": 1,
+        "time": 1796083200000,
+        "message": "file_create on load-host-005",
+        "metadata": {
+          "version": "1.1.0",
+          "product": {
+            "name": "Trivikrama Collector",
+            "vendor_name": "Trivikrama"
+          }
+        },
+        "device": {
+          "hostname": "load-host-005"
+        },
+        "file": {
+          "name": "sample-5.txt",
+          "path": "C:\\TrivikramaLoadTest\\sample-5.txt",
+          "size": 5,
+          "type_id": 1
+        },
+        "actor": {
+          "user": {
+            "name": "load-user-05"
+          }
+        },
+        "unmapped": {
+          "load_test_run_id": "mixed-contract-fixture",
+          "load_test_sequence": 5
+        }
+      }
+    },
+    {
+      "event_id": "sha256:605ba2503a8952c593708a53fcd593494159ff0ab3653750a10f980e08c0ce3a",
+      "source": {
+        "source_id": "mixed-file",
+        "adapter_type": "file",
+        "upstream_sender_id": "fixture-simulator",
+        "original_endpoint_id": "load-host-006",
+        "upstream_event_id": "fixture:6",
+        "position": {
+          "file_identity": "fixture-file:1",
+          "record_start_offset": 1941,
+          "record_end_offset": 2247
+        }
+      },
+      "event_time": "2026-12-01T00:00:00.000Z",
+      "received_time": "2026-12-01T00:00:00.000Z",
+      "content_type": "application/json",
+      "raw_payload": "{\"endpoint_id\":\"load-host-006\",\"event_id\":\"fixture:6\",\"event_type\":\"file_modify\",\"timestamp\":\"2026-12-01T00:00:00.000Z\",\"load_test_run_id\":\"mixed-contract-fixture\",\"load_test_sequence\":6,\"username\":\"load-user-06\",\"file_name\":\"sample-6.txt\",\"file_path\":\"C:\\\\TrivikramaLoadTest\\\\sample-6.txt\",\"file_size\":6}",
+      "mapping": {
+        "name": "trivikrama.simulated-security",
+        "version": "1.0.0"
+      },
+      "ocsf": {
+        "activity_id": 3,
+        "category_uid": 1,
+        "class_uid": 1001,
+        "type_uid": 100103,
+        "severity_id": 1,
+        "status_id": 1,
+        "time": 1796083200000,
+        "message": "file_modify on load-host-006",
+        "metadata": {
+          "version": "1.1.0",
+          "product": {
+            "name": "Trivikrama Collector",
+            "vendor_name": "Trivikrama"
+          }
+        },
+        "device": {
+          "hostname": "load-host-006"
+        },
+        "file": {
+          "name": "sample-6.txt",
+          "path": "C:\\TrivikramaLoadTest\\sample-6.txt",
+          "size": 6,
+          "type_id": 1
+        },
+        "actor": {
+          "user": {
+            "name": "load-user-06"
+          }
+        },
+        "unmapped": {
+          "load_test_run_id": "mixed-contract-fixture",
+          "load_test_sequence": 6
+        }
+      }
+    },
+    {
+      "event_id": "sha256:84749c6cd3dd58c62eaf23eefa77483d3b86d5783b33b19b561cbd94b9e26414",
+      "source": {
+        "source_id": "mixed-file",
+        "adapter_type": "file",
+        "upstream_sender_id": "fixture-simulator",
+        "original_endpoint_id": "load-host-007",
+        "upstream_event_id": "fixture:7",
+        "position": {
+          "file_identity": "fixture-file:1",
+          "record_start_offset": 2247,
+          "record_end_offset": 2553
+        }
+      },
+      "event_time": "2026-12-01T00:00:00.000Z",
+      "received_time": "2026-12-01T00:00:00.000Z",
+      "content_type": "application/json",
+      "raw_payload": "{\"endpoint_id\":\"load-host-007\",\"event_id\":\"fixture:7\",\"event_type\":\"file_delete\",\"timestamp\":\"2026-12-01T00:00:00.000Z\",\"load_test_run_id\":\"mixed-contract-fixture\",\"load_test_sequence\":7,\"username\":\"load-user-07\",\"file_name\":\"sample-7.txt\",\"file_path\":\"C:\\\\TrivikramaLoadTest\\\\sample-7.txt\",\"file_size\":7}",
+      "mapping": {
+        "name": "trivikrama.simulated-security",
+        "version": "1.0.0"
+      },
+      "ocsf": {
+        "activity_id": 4,
+        "category_uid": 1,
+        "class_uid": 1001,
+        "type_uid": 100104,
+        "severity_id": 1,
+        "status_id": 1,
+        "time": 1796083200000,
+        "message": "file_delete on load-host-007",
+        "metadata": {
+          "version": "1.1.0",
+          "product": {
+            "name": "Trivikrama Collector",
+            "vendor_name": "Trivikrama"
+          }
+        },
+        "device": {
+          "hostname": "load-host-007"
+        },
+        "file": {
+          "name": "sample-7.txt",
+          "path": "C:\\TrivikramaLoadTest\\sample-7.txt",
+          "size": 7,
+          "type_id": 1
+        },
+        "actor": {
+          "user": {
+            "name": "load-user-07"
+          }
+        },
+        "unmapped": {
+          "load_test_run_id": "mixed-contract-fixture",
+          "load_test_sequence": 7
+        }
+      }
+    }
+  ]
+}

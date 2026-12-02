@@ -770,7 +770,7 @@ Json parse_json_strict(const std::string_view input) {
 }
 
 Json to_json_document(const EventBatch& batch, const bool include_signature) {
-    if (batch.contract_version != ContractProfile::contract_version) {
+    if (!ContractProfile::is_supported_contract_version(batch.contract_version)) {
         fail("unsupported_contract_version", "$.contract_version", "must be 1.0.0");
     }
     if (batch.message_type != ContractProfile::event_batch_message_type) {
@@ -793,6 +793,10 @@ Json to_json_document(const EventBatch& batch, const bool include_signature) {
     Json events = Json::array();
     for (std::size_t index = 0; index < batch.events.size(); ++index) {
         validate_event(batch.events[index], "$.events[" + std::to_string(index) + "]");
+        if (batch.contract_version == "1.0.0" && batch.events[index].mapping.is_object() &&
+            batch.events[index].mapping.value("name", std::string{}) == "trivikrama.simulated-security") {
+            fail("unsupported_contract_version", "$.contract_version", "mixed events require 1.1.0");
+        }
         events.push_back(event_to_json(batch.events[index]));
     }
 

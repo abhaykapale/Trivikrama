@@ -15,14 +15,18 @@ export interface BullMqProcessingQueueConfiguration {
     readonly redisUrl: string;
     readonly queueName?: string;
     readonly prefix?: string;
+    /** Explicit operator runs may retry exhausted jobs; background scans must not. */
+    readonly retryFailedJobs?: boolean;
 }
 
 export class BullMqProcessingQueue implements IProcessingQueue {
     private readonly connection: Redis;
+    private readonly retryFailedJobs: boolean;
     private readonly queue: Queue<CollectorProcessingJob>;
 
     public constructor(configuration: BullMqProcessingQueueConfiguration) {
         validateConfiguration(configuration);
+        this.retryFailedJobs = configuration.retryFailedJobs ?? true;
 
         this.connection = new Redis(configuration.redisUrl, {
             lazyConnect: true,
@@ -83,7 +87,7 @@ export class BullMqProcessingQueue implements IProcessingQueue {
         const state = await existingJob.getState();
         // A removed/missing job is retried by the next intake cycle.
         if (state === "unknown") throw new Error("Collector queue job disappeared during inspection.");
-        if (state === "failed") {
+        if (state === "failed" && this.retryFailedJobs) {
             await existingJob.retry("failed");
 
             return { status: "enqueued", jobId };
@@ -93,8 +97,11 @@ export class BullMqProcessingQueue implements IProcessingQueue {
     }
 
     public async close(): Promise<void> {
-        await this.queue.close();
-        this.connection.disconnect();
+        try {
+            await this.queue.close();
+        } finally {
+            this.connection.disconnect();
+        }
     }
 }
 

@@ -4,6 +4,10 @@
 
 #include <gtest/gtest.h>
 
+#include <filesystem>
+#include <fstream>
+#include <iterator>
+#include "trivikrama/collector/pipeline/batch_assembler.hpp"
 #include <string>
 #include <variant>
 
@@ -141,6 +145,46 @@ TEST(BaselineMapperTest, ProducesAnEventCompatibleWithTheFrozenBatchContract) {
 
     ASSERT_EQ(decoded.events.size(), 1U);
     EXPECT_TRUE(decoded.events.front().event_id.starts_with("sha256:"));
+}
+
+
+TEST(BaselineMapperTest, MixedMappingsMatchTheSharedContractVectors) {
+    const auto fixture = std::filesystem::path{COLLECTOR_MIXED_FIXTURE_DIR} / "mixed-mapping-vectors.json";
+    std::ifstream stream{fixture, std::ios::binary};
+    ASSERT_TRUE(stream.good());
+    const std::string text{std::istreambuf_iterator<char>{stream}, std::istreambuf_iterator<char>{}};
+    const auto document = contract::parse_json_strict(text);
+    for (const auto& vector : document.at("vectors")) {
+        auto input = raw_event(vector.at("raw_payload").get<std::string>());
+        input.source_id = vector.at("source").at("source_id").get<std::string>();
+        input.upstream_sender_id = vector.at("source").at("upstream_sender_id").get<std::string>();
+        input.original_endpoint_id = vector.at("source").at("original_endpoint_id").get<std::string>();
+        input.upstream_event_id = vector.at("source").at("upstream_event_id").get<std::string>();
+        input.position = vector.at("source").at("position");
+        input.event_time = vector.at("event_time").get<std::string>();
+        input.received_time = vector.at("received_time").get<std::string>();
+        const auto mapped = BaselineMapper{}.map(input);
+        ASSERT_TRUE(std::holds_alternative<contract::ContractEvent>(mapped));
+        const auto& event = std::get<contract::ContractEvent>(mapped);
+        EXPECT_EQ(event.ocsf, vector.at("ocsf"));
+        EXPECT_EQ(event.mapping, vector.at("mapping"));
+        EXPECT_EQ(event.event_id, vector.at("event_id").get<std::string>());
+        pipeline::BatchAssembler assembler{1000U, 8U * 1024U * 1024U, std::chrono::seconds{5}};
+        assembler.begin({"123e4567-e89b-42d3-a456-426614174000", "collector-01", "2026-12-01T00:00:00.000Z", "test-key"}, {});
+        ASSERT_EQ(assembler.try_add(event), pipeline::BatchAddResult::accepted);
+        const auto estimate = assembler.estimated_encoded_bytes();
+        auto batch = assembler.seal();
+        EXPECT_EQ(batch.contract_version, "1.1.0");
+        batch.integrity.value = std::string(43U, 'A');
+        EXPECT_EQ(contract::serialize(batch).size(), estimate);
+    }
+}
+
+TEST(BaselineMapperTest, RejectsInvalidMixedNumbersAndMissingClassFields) {
+    auto input = raw_event(failed_login());
+    input.decoded_payload["event_type"] = "network_connection";
+    const auto mapped = BaselineMapper{}.map(input);
+    EXPECT_TRUE(std::holds_alternative<ingress::InputRejection>(mapped));
 }
 
 } // namespace

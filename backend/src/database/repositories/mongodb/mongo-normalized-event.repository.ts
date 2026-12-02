@@ -146,6 +146,7 @@ export class MongoNormalizedEventRepository implements INormalizedEventRepositor
 
   public async listByEventIds(
     eventIds: readonly string[],
+    orgId?: string,
   ): Promise<readonly NormalizedEventDocument[]> {
     if (eventIds.length === 0) {
       return [];
@@ -156,7 +157,7 @@ export class MongoNormalizedEventRepository implements INormalizedEventRepositor
     );
 
     return this.collection()
-      .find({ event_id: { $in: uniqueEventIds } })
+      .find({ event_id: { $in: uniqueEventIds }, ...(orgId === undefined ? {} : { org_id: requireNonBlank(orgId, "orgId") }) })
       .sort({ time: -1, event_id: 1 })
       .toArray();
   }
@@ -306,6 +307,12 @@ function toMongoNormalizedEventDocument(
         ? undefined
         : toMongoEndpoint(input.dst_endpoint, "dst_endpoint"),
     actor: input.actor === undefined ? undefined : toMongoActor(input.actor),
+    activity_id: input.activity_id === undefined ? undefined : toMongoInt(input.activity_id, "activity_id"),
+    type_uid: input.type_uid === undefined ? undefined : toMongoInt(input.type_uid, "type_uid"),
+    process: input.process === undefined ? undefined : removeUndefined({
+      ...input.process,
+      pid: input.process.pid === undefined ? undefined : toMongoInt(input.process.pid, "process.pid"),
+    }),
     enrichments:
       input.enrichments === undefined
         ? undefined

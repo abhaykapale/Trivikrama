@@ -1,7 +1,0 @@
-﻿{
-    "runId":  "9e06ce95dd0346f29742a0de512e98c3",
-    "upstreamEventId":  "loghub-success-9e06ce95dd0346f29742a0de512e98c3-line-956",
-    "originalLineNumber":  956,
-    "replayTimeUtc":  "2026-11-29T11:21:35.9288877Z",
-    "state":  "prepared-before-append; verify delivery separately"
-}

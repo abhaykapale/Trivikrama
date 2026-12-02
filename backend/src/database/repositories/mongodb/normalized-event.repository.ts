@@ -45,6 +45,11 @@ export interface NormalizedEventDocument {
   readonly category_uid: number;
   readonly severity_id: number;
   readonly status_id?: number;
+  readonly activity_id?: number;
+  readonly type_uid?: number;
+  readonly traffic?: { readonly bytes_out: number; readonly bytes_in: number };
+  readonly connection_info?: { readonly protocol_name: string };
+  readonly file?: { readonly name: string; readonly path: string; readonly size: number; readonly type_id: number };
   /** OCSF network activity duration in milliseconds. */
   readonly duration?: number;
   readonly time: Date;
@@ -111,7 +116,7 @@ export interface INormalizedEventRepository {
   findByEventId(eventId: string): Promise<NormalizedEventDocument | null>;
   findByDedupHash(dedupHash: string): Promise<NormalizedEventDocument | null>;
   list(filters?: NormalizedEventListFilters): Promise<MongoPageResult<NormalizedEventDocument>>;
-  listByEventIds(eventIds: readonly string[]): Promise<readonly NormalizedEventDocument[]>;
+  listByEventIds(eventIds: readonly string[], orgId?: string): Promise<readonly NormalizedEventDocument[]>;
   listByBatchId(batchId: string, options?: MongoPaginationOptions): Promise<MongoPageResult<NormalizedEventDocument>>;
   searchMessage(query: string, options?: MongoPaginationOptions): Promise<MongoPageResult<NormalizedEventDocument>>;
 }

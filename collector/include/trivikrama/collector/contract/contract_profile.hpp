@@ -9,6 +9,7 @@ namespace trivikrama::collector::contract {
 
 struct ContractProfile final {
     static constexpr std::string_view contract_version{"1.0.0"};
+    static constexpr std::string_view mixed_contract_version{"1.1.0"};
     static constexpr std::string_view ocsf_schema_version{"1.1.0"};
     static constexpr std::string_view event_batch_message_type{"event_batch"};
     static constexpr std::string_view heartbeat_message_type{"heartbeat"};

@@ -6,6 +6,7 @@ import { useDashboardData } from "@/hooks/use-dashboard-data";
 import { useIncidentRealtime } from "@/hooks/use-incident-realtime";
 import { DASHBOARD_RANGES, type DashboardRange } from "@/types/dashboard";
 import { formatDateTime } from "@/utils/dashboard-formatters";
+import { AI_MODEL_DISPLAY_NAME } from "@/config/ai";
 import { DashboardKpis } from "./dashboard-kpis";
 import { IncidentTimelineChart } from "./incident-timeline-chart";
 import { OperationalBreakdown } from "./operational-breakdown";
@@ -53,7 +54,7 @@ export function DashboardView() {
 }
 
 function AiEngineStatus({ status, modelVersion }: { readonly status: "online" | "degraded" | "offline"; readonly modelVersion: string | null }) {
-  return <div className="ai-engine-status"><Bot size={14} aria-hidden="true" /><span>AI engine</span><strong className={status}>{status}</strong>{modelVersion ? <code>{modelVersion}</code> : null}</div>;
+  return <div className="ai-engine-status"><Bot size={14} aria-hidden="true" /><span>{AI_MODEL_DISPLAY_NAME}</span><strong className={status}>{status}</strong><details className="model-details"><summary>Model details</summary><span>Backend model version: {modelVersion ?? "Unavailable"}</span></details></div>;
 }
 
 function DashboardErrorBanner({ count, onRetry }: { readonly count: number; readonly onRetry: () => void }) {

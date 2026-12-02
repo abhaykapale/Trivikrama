@@ -26,7 +26,16 @@ export class PersistRuleAlertsService {
     alerts: readonly RuleAlert[],
   ): Promise<PersistRuleAlertsResult> {
     const orgId = requireNonBlank(organizationId, "organizationId");
-    const inputs = alerts.map((alert) => toCreateInput(orgId, alert));
+    const unique = new Map<string, CreateAlertInput>();
+    for (const alert of alerts) {
+      const input = toCreateInput(orgId, alert);
+      const previous = unique.get(alert.alertId);
+      if (previous !== undefined && !isDeepStrictEqual(previous, input)) {
+        throw new Error(`Conflicting rule alert identity within one evaluation: ${alert.alertId}.`);
+      }
+      unique.set(alert.alertId, input);
+    }
+    const inputs = [...unique.values()];
     const result = await this.dependencies.alerts.createManyIfAbsent(inputs);
     verifyPersistedAlerts(inputs, result);
 
@@ -56,7 +65,7 @@ function toCreateInput(orgId: string, alert: RuleAlert): CreateAlertInput {
     weight: alert.weight,
     tags: [...alert.tags],
     metadata: { ...alert.metadata },
-    matchedEventIds: [...alert.matchedEvents],
+    matchedEventIds: [...alert.matchedEvents].sort(),
     orgId,
   };
 }

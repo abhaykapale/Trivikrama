@@ -1,7 +1,0 @@
-{
-  "runId": "120bab76-e4f8-4d4d-8fe7-aa475c3f3cfc",
-  "attemptedAt": "2026-11-30T05:10:36.723Z",
-  "inputSha256": "7626f66f002563f7168ce49c23cb8571f4793750ae37af14064cb9393814d34b",
-  "eventCount": 100,
-  "state": "append attempted; verify delivery separately"
-}

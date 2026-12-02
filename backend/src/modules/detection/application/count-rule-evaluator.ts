@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { performance } from "node:perf_hooks";
 
 import type { OrganizationCompiledCountRule } from "../domain/active-count-rule-source.contracts.js";
@@ -38,6 +39,7 @@ export class CountRuleEvaluator {
   ): Promise<RuleEvaluationResult> {
     const startedAt = this.monotonicNow();
     const alerts: RuleAlert[] = [];
+    const emittedById = new Map<string, RuleAlert>();
     const matchedRuleIds = new Set<string>();
     let rulesEvaluated = 0;
 
@@ -108,14 +110,14 @@ export class CountRuleEvaluator {
           continue;
         }
 
-        alerts.push({
+        const candidate: RuleAlert = {
           alertId,
           ruleId: rule.id,
           ruleName: rule.title,
           ruleDescription: rule.description,
           severity: rule.severity,
           weight: rule.weight,
-          matchedEvents: snapshot.eventIds,
+          matchedEvents: Object.freeze([...snapshot.eventIds].sort()),
           matchedCondition: `${rule.condition}; count(${rule.count.field}) >= ${rule.count.threshold} within ${rule.count.timeWindowSeconds}s`,
           tags: rule.tags,
           timestamp: occurredAt,
@@ -131,7 +133,16 @@ export class CountRuleEvaluator {
             timeWindowSeconds: rule.count.timeWindowSeconds,
             ruleStateVersion: rule.compiledHash,
           },
-        });
+        };
+        const previous = emittedById.get(alertId);
+        if (previous !== undefined) {
+          const { timestamp: _previousTime, ...left } = previous;
+          const { timestamp: _candidateTime, ...right } = candidate;
+          if (!isDeepStrictEqual(left, right)) throw new Error(`Conflicting count alert identity: ${alertId}.`);
+          continue;
+        }
+        emittedById.set(alertId, candidate);
+        alerts.push(candidate);
       }
     }
 

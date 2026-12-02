@@ -144,3 +144,18 @@ The rule engine loaders retrieve active rules per organization, validate and com
 - `infrastructure/redis-rule-reload.publisher.ts`: revisioned post-commit reload signals.
 - `infrastructure/redis-rule-reload.subscriber.ts`: worker-side tenant filtering and cache reload.
 - `infrastructure/yaml-rule-document.parser.ts`: bounded, single-document YAML parsing shared with compilation.
+
+## Count-alert retry and persisted evidence recovery
+
+CountRuleEvaluator deduplicates equivalent deterministic count alerts within an
+evaluation. PersistRuleAlertsService applies a second canonical input guard before
+repository insertion; conflicting duplicate IDs fail. The configured worker also
+injects its alerts repository as alertHistory into EvaluateAndPersistRuleAlertsService.
+After persistence, that service pages same-organization rule alerts whose evidence
+overlaps current event IDs. This recovers records saved before a later correlation
+failure, even when Redis no longer reconstructs the original threshold alert.
+
+The existing AlertListFilters gains matchedEventIds. PostgreSQL requires orgId for
+that filter and binds event IDs as a text-array argument to jsonb_exists_any. Records
+returned by the application history reader are checked again for organization, rule
+alert type and overlap before being passed to correlation.

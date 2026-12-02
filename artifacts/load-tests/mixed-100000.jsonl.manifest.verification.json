@@ -1,0 +1,48 @@
+{
+  "result": "PASS",
+  "run_id": "152fb4dab2274121a6e4bd689982e969",
+  "expected": 100000,
+  "normalized": 100000,
+  "archived": 100000,
+  "inference": 100000,
+  "valid_nonfallback_inference": 100000,
+  "missing_sequences": 0,
+  "duplicate_sequences": 0,
+  "invalid_context_or_features": 0,
+  "collector_rejections": {
+    "matching_files": 0,
+    "unreadable_files": 0
+  },
+  "backend_quarantine": {
+    "matching_files": 0,
+    "unreadable_files": 0
+  },
+  "expected_classes_match": true,
+  "expected_types_match": true,
+  "by_class": {
+    "1001": 37500,
+    "1007": 12500,
+    "3002": 25000,
+    "4001": 12500,
+    "4003": 12500
+  },
+  "by_type": {
+    "login_success": 12500,
+    "login_failed": 12500,
+    "network_connection": 12500,
+    "dns_query": 12500,
+    "process_start": 12500,
+    "file_create": 12500,
+    "file_modify": 12500,
+    "file_delete": 12500
+  },
+  "batches": 101,
+  "completed_batches": 101,
+  "queue_states": {
+    "completed": 101
+  },
+  "publication_seconds": 1000.032,
+  "observed_seconds_to_last_completed_batch": 3892.989,
+  "observed_events_per_second": 25.69,
+  "note": "Validates run-scoped ingestion, archival, features, inference and job completion; not detection accuracy, incident counts or peak memory. Diagnostic scans cover configured rejection/quarantine directories and may include unreadable unrelated files."
+}

@@ -69,6 +69,9 @@ std::size_t BatchAssembler::encoded_contribution(const contract::ContractEvent& 
     auto one_event = *batch_;
     one_event.events.clear();
     one_event.events.push_back(event);
+    if (event.mapping.is_object() && event.mapping.value("name", std::string{}) == "trivikrama.simulated-security") {
+        one_event.contract_version = std::string{contract::ContractProfile::mixed_contract_version};
+    }
     const auto one_event_bytes = signed_size(std::move(one_event));
     if (one_event_bytes < empty_batch_bytes_) {
         throw BatchAssemblerError{"invalid serialized batch size"};
@@ -105,6 +108,10 @@ BatchAddResult BatchAssembler::try_add(contract::ContractEvent event) {
         return BatchAddResult::flush_required;
     }
 
+    if (event.mapping.is_object() && event.mapping.value("name", std::string{}) == "trivikrama.simulated-security") {
+        // Both minor-version strings have equal width, preserving byte accounting.
+        batch_->contract_version = std::string{contract::ContractProfile::mixed_contract_version};
+    }
     batch_->events.push_back(std::move(event));
     encoded_bytes_ += contribution + framing_growth;
     return BatchAddResult::accepted;

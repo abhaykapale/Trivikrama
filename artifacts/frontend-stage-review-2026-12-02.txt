@@ -1,0 +1,86 @@
+TRIVIKRAMA FRONTEND STAGES 1-7 REVIEW
+Date: 2026-12-02
+
+Completed stages
+1. Shared shell and Dashboard: constrained intrinsic grid sizing, local table scrolling, opaque sticky header, grouped permission-based navigation, persisted desktop rail/resize controls, responsive drawer, route breadcrumbs, name-only profile menu, frontend-only Biscoff alias and honest KPI comparison details.
+2. Incidents: display-only title cleanup, full/copyable IDs and entities, entity icons, evidence wording, local/UTC timestamp details, risk out of 100 colored by server severity, API-backed sortable headers, Open-only preset, account/role-scoped saved views (20 maximum), density, pause/resume and guarded keyboard shortcuts.
+3. Assets: responsive controls, real detail links on the existing route, copyable IDs/IP addresses, nonduplicated hostname, type icons, tag disclosure, matching criticality colors, field-specific validation after interaction/submission, first-error focus, edit-only concurrency help and collapsed advanced metadata.
+4. Collector: complete-fleet status and filter counts, offline resource availability, nonzero warning emphasis, section-targeted warning links, separated metric columns, aligned cards, pause/resume, independent/global refresh controls, defensive batch summaries, complete paths and existing protected requeue confirmation/progress.
+5. Audit: responsive filters, contained table, readable/copyable actor and target values, shared timestamps and preserved read-only evidence.
+6. Configuration: concise neutral audit/activation guidance, shared layout/timestamps and focus-managed editor. No configuration values were saved.
+7. Users: secondary Search, conditional Reset, Edit plus accessible overflow menu, explicit disabled self-deactivation, row-only initials avatars, username/email hierarchy, copyable account details, clearer session badge and password guidance. Sensitive form state is cleared on completion/close.
+
+Significant decisions
+- Existing backend contracts, API parameters, module routes, authorization, session scoping and audit mutations remain unchanged.
+- Server-provided incident severity drives risk colors; frontend thresholds were not invented.
+- Unassigned and combined High & Critical incident presets are omitted: the API supports UUID assignees and a single severity only. Sorting remains server-side.
+- Saved views store bounded, allowlisted filter/sort preferences scoped to the existing globally unique account ID and role. No incident records, credentials or passwords are persisted.
+- Collector filtering operates on the endpoint's complete fleet array, not a paginated subset. Intermediate row statuses remain distinct.
+- The catalog returns event count zero for both empty and unreadable batches. This ambiguity is labelled in the table and confirmation.
+- Desktop sidebar width is bounded to 208-320px; collapsed width is 64px. A drawer is used below 1024px. Preference hydration uses a stable server snapshot and storage failures fall back to memory.
+- Shared tooltip/menu content uses portals to avoid table clipping. Dialogs bound vertical scrolling, trap Tab, handle Escape and restore focus.
+- No dependencies were added. Existing unrelated changes, including concurrent logo edits, were left untouched.
+
+Validation
+PASS: npm.cmd --prefix frontend run verify
+  eslint with zero warnings
+  TypeScript noEmit
+  89 tests passed, zero failed
+  production Next.js build and standalone asset preparation
+PASS: git diff --check for frontend changes
+New tests cover exact/truncated values, timestamp accessibility, title preservation, shortcut guards, saved-view sanitization, asset field validation, fleet outcomes and defensive paths, in addition to Stage 1 tests.
+No live account creation, password change, deactivation, configuration save or batch requeue was performed. Nothing was deployed or published.
+
+Unavailable checks and remaining limitations
+The browser access host was unavailable. The 1920, 1440, 1280 and 768px visual checks, actual document overflow/clipping inspection, runtime clipboard, focus, menu, modal, pause/resume and reload-persistence checks were not performed. Unit/render tests do not substitute for those checks.
+Dashboard prior counts and resolution sample metadata are absent; the frontend suppresses misleading comparisons and labels missing/rounded zero ambiguity. Historical model identities remain intact.
+Local browser preferences can cause a brief post-hydration layout shift and do not sync across devices. Clipboard access may be restricted; failures provide full-value selection fallback.
+Very large complete collector fleets still render without virtualization. The existing stylesheet and some workspace TSX remain monolithic.
+
+Security/scalability
+No new backend access, tenant selectors or credential storage. Cookie/CSRF handling and permissions remain authoritative on the backend. Requests remain cancellable and session-bound. Pausing automatic requests preserves rows and manual refresh remains available. Saved preferences and rendered lists are bounded by existing contracts; incident sorting and pagination remain server-side.
+
+Candid code-quality rating: 7.5/10.
+Shared controls reduce duplication and all static checks pass. Browser interaction coverage remains outstanding, and the inherited large workspace files/global CSS increase maintenance cost.
+
+Changed frontend source/test files (cumulative Stages 1-7)
+frontend/src/app/globals.css
+frontend/src/components/ai-insights/ai-insight-workspace.tsx
+frontend/src/components/assets/asset-workspace.tsx
+frontend/src/components/audit/audit-workspace.tsx
+frontend/src/components/collector/collector-workspace.tsx
+frontend/src/components/collector/quarantine-workspace.tsx
+frontend/src/components/configuration/configuration-workspace.tsx
+frontend/src/components/dashboard/count.tsx
+frontend/src/components/dashboard/dashboard-kpis.tsx
+frontend/src/components/dashboard/dashboard-view.tsx
+frontend/src/components/dashboard/operational-breakdown.tsx
+frontend/src/components/dashboard/recent-incidents.tsx
+frontend/src/components/dashboard/severity-distribution.tsx
+frontend/src/components/incidents/incident-queue.tsx
+frontend/src/components/incidents/incident-views.tsx
+frontend/src/components/layout/app-shell.tsx
+frontend/src/components/layout/header.tsx
+frontend/src/components/layout/navigation.ts
+frontend/src/components/layout/sidebar.tsx
+frontend/src/components/shared/action-menu.tsx
+frontend/src/components/shared/presentation.tsx
+frontend/src/components/shared/workspace-dialog.tsx
+frontend/src/components/users/user-management-workspace.tsx
+frontend/src/config/ai.ts
+frontend/src/hooks/use-collector-status.ts
+frontend/src/hooks/use-incident-queue.ts
+frontend/src/hooks/use-incident-resource.ts
+frontend/src/hooks/use-stored-preference.ts
+frontend/src/hooks/use-visible-polling.ts
+frontend/src/utils/asset-form.ts
+frontend/src/utils/collector-health.ts
+frontend/src/utils/dashboard-formatters.ts
+frontend/src/utils/incident-views.ts
+frontend/src/utils/layout-preferences.ts
+frontend/src/utils/presentation.ts
+frontend/src/utils/quarantine.ts
+frontend/tests/dashboard-formatters.test.ts
+frontend/tests/dashboard-presentation.test.ts
+frontend/tests/frontend-presentation.test.ts
+frontend/tests/layout-preferences.test.ts

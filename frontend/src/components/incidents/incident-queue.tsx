@@ -1,8 +1,12 @@
 "use client";
 
+import { CopyValue, Timestamp, Tooltip, TypeIcon } from "@/components/shared/presentation";
+import { IncidentViews } from "./incident-views";
+import { useStoredPreference } from "@/hooks/use-stored-preference";
+import { allowsQueueShortcut, incidentDisplayTitle } from "@/utils/presentation";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -21,7 +25,7 @@ import { useIncidentRealtime } from "@/hooks/use-incident-realtime";
 import type { RealtimeConnectionStatus } from "@/services/websocket/incident-websocket";
 import { INCIDENT_SOURCES, INCIDENT_STATUSES, INCIDENT_TIME_RANGES, type IncidentQueueItem, type IncidentQueueQuery, type IncidentSortField } from "@/types/incidents";
 import { SEVERITIES, type Severity } from "@/types/dashboard";
-import { formatCount, formatDateTime, formatRelativeTime, formatSeverity, formatSource } from "@/utils/dashboard-formatters";
+import { formatSeverity, formatSource } from "@/utils/dashboard-formatters";
 import { buildIncidentQueueSearch, countIncidentFilters, parseIncidentQueueQuery } from "@/utils/incident-query";
 
 const SORT_OPTIONS: readonly { readonly value: IncidentSortField; readonly label: string }[] = [
@@ -52,8 +56,11 @@ export function IncidentQueue() {
   if (searchDraft.source !== query.search) setSearchDraft({ source: query.search, value: query.search ?? "" });
   const searchInput = searchDraft.source === query.search ? searchDraft.value : query.search ?? "";
   const setSearchInput = (value: string) => setSearchDraft({ source: query.search, value });
-  const { data, loading, refreshing, error, lastUpdated, refresh } = useIncidentQueue(query);
-  const handleRealtimeNotification = useCallback(() => void refresh(), [refresh]);
+  const [paused, setPaused] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const [density, setDensity] = useStoredPreference(`trivikrama.incident-density.v1:${user?.id ?? "anonymous"}:${user?.role ?? ""}`);
+  const { data, loading, refreshing, error, lastUpdated, refresh, refreshAutomatic } = useIncidentQueue(query, paused);
+  const handleRealtimeNotification = useCallback(() => { if (!paused && document.visibilityState === "visible") refreshAutomatic(); }, [paused, refreshAutomatic]);
   const realtimeStatus = useIncidentRealtime(handleRealtimeNotification);
   const activeFilterCount = countIncidentFilters(query);
 
@@ -75,13 +82,30 @@ export function IncidentQueue() {
     return () => window.clearTimeout(timer);
   }, [query.search, searchInput, updateQuery]);
 
+  useEffect(() => {
+    const shortcuts = (event: KeyboardEvent) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (document.querySelector('[role="dialog"], [role="menu"]')) return;
+      if (!allowsQueueShortcut(event, Boolean(target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')))) return;
+      if (event.key === "/") { event.preventDefault(); searchRef.current?.focus(); }
+      if (event.key === "r") { event.preventDefault(); refresh(); }
+      if (event.key === "Escape") {
+        const expanded = Array.from(document.querySelectorAll<HTMLDetailsElement>(".incident-queue-page details[open]"));
+        if (expanded.length) { expanded.at(-1)!.open = false; expanded.at(-1)?.querySelector("summary")?.focus(); }
+        else if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      }
+    };
+    document.addEventListener("keydown", shortcuts);
+    return () => document.removeEventListener("keydown", shortcuts);
+  }, [refresh]);
+
   const clearFilters = () => {
     setSearchInput("");
     navigate({ page: 1, timeRange: "24h", sort: query.sort, order: query.order });
   };
 
   return (
-    <section className="incident-queue-page">
+    <section className="incident-queue-page" data-density={density === "comfortable" ? "comfortable" : "compact"}>
       <header className="incident-queue-heading">
         <div>
           <span className="eyebrow">Incident management</span>
@@ -89,7 +113,7 @@ export function IncidentQueue() {
           <p>Prioritize and investigate tenant-scoped security incidents.</p>
         </div>
         <div className="incident-heading-actions">
-          <RealtimeStatus status={realtimeStatus} />
+          <span>{paused ? "Live updates paused" : <RealtimeStatus status={realtimeStatus} />}</span><button className="secondary-button" type="button" aria-pressed={paused} onClick={() => { setPaused(!paused); if (paused) refresh(); }}>{paused ? "Resume updates" : "Pause updates"}</button>
           <button className="secondary-button" type="button" onClick={() => void refresh()} disabled={refreshing}>
             <RefreshCw size={14} className={refreshing ? "spinning" : ""} aria-hidden="true" />
             Refresh
@@ -103,6 +127,7 @@ export function IncidentQueue() {
             <Search size={14} aria-hidden="true" />
             <span className="sr-only">Search incidents</span>
             <input
+              ref={searchRef}
               type="search"
               value={searchInput}
               maxLength={200}
@@ -132,6 +157,7 @@ export function IncidentQueue() {
             {INCIDENT_TIME_RANGES.map((range) => <option value={range} key={range}>{TIME_RANGE_LABELS[range]}</option>)}
           </QueueSelect>
         </div>
+        <div className="queue-presets"><button className="secondary-button" type="button" aria-pressed={query.status === "open"} onClick={() => updateQuery({ status: query.status === "open" ? undefined : "open" })}>Open only</button>{user ? <IncidentViews scope={`${user.id}:${user.role}`} query={query} navigate={navigate} /> : null}<label>Row density <select value={density === "comfortable" ? "comfortable" : "compact"} onChange={(event) => setDensity(event.target.value)}><option value="compact">Compact</option><option value="comfortable">Comfortable</option></select></label></div>
         <div className="incident-secondary-controls">
           <div className="incident-filter-summary">
             <SlidersHorizontal size={13} aria-hidden="true" />
@@ -162,10 +188,10 @@ export function IncidentQueue() {
         <div className="panel-header incident-results-header">
           <div>
             <h2 id="incident-results-title">Security incidents</h2>
-            <p>{data ? `${formatCount(data.pagination.total)} matching incidents` : "Loading matching incidents"}</p>
+            <p>{data ? `${data.pagination.total.toLocaleString()} matching ${data.pagination.total === 1 ? "incident" : "incidents"}` : "Loading matching incidents"}</p>
           </div>
           <div className="incident-update-meta">
-            {refreshing ? <span>Updating…</span> : lastUpdated ? <span>Updated {formatRelativeTime(lastUpdated.toISOString())}</span> : null}
+            {refreshing ? <span>Updating…</span> : lastUpdated ? <span>Updated <Timestamp value={lastUpdated.toISOString()} /></span> : null}
           </div>
         </div>
 
@@ -205,20 +231,20 @@ function IncidentTable({ incidents, currentUserId, query, error, onRetry, onSort
       {error ? <div className="incident-inline-error" role="alert"><TriangleAlert size={14} /><span>{error} Showing the last available result.</span><button type="button" onClick={onRetry}>Retry</button></div> : null}
       <div className="table-scroll incident-table-scroll">
         <table className="data-table incident-queue-table">
-          <thead><tr><SortableHeader label="Severity" field="severity" query={query} onSort={onSort} /><th>Incident</th><th>Status</th><th>Primary entity</th><SortableHeader label="Risk" field="riskScore" query={query} onSort={onSort} /><SortableHeader label="Alerts / events" field="alertCount" query={query} onSort={onSort} /><th>Assignee</th><SortableHeader label="Updated" field="updatedAt" query={query} onSort={onSort} /></tr></thead>
+          <thead><tr><SortableHeader label="Severity" field="severity" query={query} onSort={onSort} /><th>Incident</th><th>Status</th><th>Primary entity</th><SortableHeader label="Risk" field="riskScore" query={query} onSort={onSort} /><SortableHeader label="Evidence (sort by alerts)" field="alertCount" query={query} onSort={onSort} /><th>Assignee</th><SortableHeader label="Updated" field="updatedAt" query={query} onSort={onSort} /></tr></thead>
           <tbody>
             {incidents.length === 0 ? (
               <tr><td colSpan={8}><div className="incident-empty"><ShieldAlert size={22} /><strong>No matching incidents</strong><span>Adjust the queue filters or search criteria.</span></div></td></tr>
             ) : incidents.map((incident) => (
               <tr key={incident.id}>
                 <td><SeverityBadge severity={incident.severity} /></td>
-                <td className="incident-title-cell queue-incident-title"><Link href={`/incidents/${incident.id}`}>{incident.title}</Link><span>{incident.source === "both" ? "RULE + AI" : incident.source.toUpperCase()} · {shortIdentifier(incident.id)}</span></td>
-                <td><span className={`status-badge ${incident.status}`}>{incident.status}</span></td>
-                <td className="entity-detail"><span className="technical-value" title={incident.primaryEntity ?? undefined}>{incident.primaryEntity ?? "—"}</span><small>{incident.entityType ? formatSource(incident.entityType) : "No entity"}</small></td>
-                <td><RiskScore value={incident.riskScore} /></td>
-                <td className="evidence-count"><strong>{formatCount(incident.alertCount)}</strong><span>/ {formatCount(incident.eventCount)}</span></td>
+                <td className="incident-title-cell queue-incident-title"><Link href={`/incidents/${incident.id}`}>{incidentDisplayTitle(incident.title)}</Link><span>{incident.source === "both" ? "Rule + AI" : incident.source.toUpperCase()}</span><CopyValue value={incident.id} label="incident ID" truncate /></td>
+                <td><span className={`status-badge ${incident.status}`}>{formatSource(incident.status)}</span></td>
+                <td className="entity-detail"><TypeIcon type={incident.entityType} />{incident.primaryEntity ? <CopyValue value={incident.primaryEntity} label="entity" /> : <span>No entity</span>}<small>{incident.entityType ? formatSource(incident.entityType) : "No entity"}</small></td>
+                <td><RiskScore value={incident.riskScore} severity={incident.severity} /></td>
+                <td className="evidence-count"><span>{incident.alertCount.toLocaleString()} {incident.alertCount === 1 ? "alert" : "alerts"} · {incident.eventCount.toLocaleString()} {incident.eventCount === 1 ? "event" : "events"}</span></td>
                 <td><Assignee value={incident.assignedTo} currentUserId={currentUserId} /></td>
-                <td className="timestamp-cell" title={formatDateTime(incident.updatedAt)}>{formatRelativeTime(incident.updatedAt)}</td>
+                <td className="timestamp-cell"><Timestamp value={incident.updatedAt} /></td>
               </tr>
             ))}
           </tbody>
@@ -243,13 +269,13 @@ function SeverityBadge({ severity }: { readonly severity: Severity }) {
   return <span className={`severity-badge ${severity}`}><i />{formatSeverity(severity)}</span>;
 }
 
-function RiskScore({ value }: { readonly value: number }) {
-  return <div className="risk-value" aria-label={`Risk score ${Math.round(value)} out of 100`}><span>{Math.round(value)}</span><i><b style={{ width: `${Math.min(100, Math.max(0, value))}%` }} /></i></div>;
+function RiskScore({ value, severity }: { readonly value: number; readonly severity: Severity }) {
+  return <Tooltip text={`Risk score ${value} out of 100. Color follows the server-reported severity.`}><div className={`risk-value risk-${severity}`} aria-label={`Risk score ${value} out of 100`}><span>{Math.round(value)}<small> / 100</small></span><i><b style={{ width: `${Math.min(100, Math.max(0, value))}%` }} /></i></div></Tooltip>;
 }
 
 function Assignee({ value, currentUserId }: { readonly value: string | null; readonly currentUserId: string | null }) {
   return value
-    ? <span className="assignee-identifier technical-value" title={value}>{value === currentUserId ? "You" : shortIdentifier(value)}</span>
+    ? <span className="assignee-identifier">{value === currentUserId ? "You" : <CopyValue value={value} label="assignee ID" truncate />}</span>
     : <span className="unassigned-label">Unassigned</span>;
 }
 
@@ -264,7 +290,7 @@ function QueuePagination({ query, pagination, onPage }: {
 
   return (
     <footer className="incident-pagination">
-      <span>Showing {formatCount(start)}–{formatCount(end)} of {formatCount(pagination.total)}</span>
+      <span>Showing {start.toLocaleString()}–{end.toLocaleString()} of {pagination.total.toLocaleString()}</span>
       <div>
         <button type="button" disabled={!pagination.hasPrev} onClick={() => onPage(query.page - 1)} aria-label="Previous incident page"><ChevronLeft size={14} /></button>
         <span>Page <strong>{pagination.page}</strong> of {displayedTotalPages}</span>
@@ -285,8 +311,4 @@ function QueueSkeleton() {
 function RealtimeStatus({ status }: { readonly status: RealtimeConnectionStatus }) {
   const label = status === "connected" ? "Live updates" : status === "connecting" ? "Connecting" : status === "reconnecting" ? "Reconnecting" : "Updates offline";
   return <span className={`realtime-status incident-realtime ${status}`} title="Incident notification channel"><i />{label}</span>;
-}
-
-function shortIdentifier(value: string): string {
-  return value.length > 14 ? `${value.slice(0, 8)}…${value.slice(-4)}` : value;
 }

@@ -11,6 +11,14 @@ export interface CollectorFleetSummary {
   readonly errors: number;
 }
 
+export function collectorFleetStatus(summary: CollectorFleetSummary | null): "online" | "degraded" | "offline" | "none" | "unknown" {
+  if (!summary) return "unknown";
+  if (summary.total === 0) return "none";
+  if (summary.online === summary.total) return "online";
+  if (summary.online === 0) return "offline";
+  return "degraded";
+}
+
 export function summarizeCollectorFleet(data: CollectorStatus): CollectorFleetSummary {
   return data.collectors.reduce<CollectorFleetSummary>((summary, collector) => ({
     total: summary.total + 1,

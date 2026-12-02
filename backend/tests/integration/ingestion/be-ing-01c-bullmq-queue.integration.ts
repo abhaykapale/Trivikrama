@@ -86,6 +86,14 @@ test("BullMqProcessingQueue requeues a preserved failed batch", async (context) 
     workerClosed = true;
 
     assert.equal(await job.getState(), "failed");
+    const backgroundQueue = new BullMqProcessingQueue({ redisUrl, queueName, prefix, retryFailedJobs: false });
+    context.after(() => backgroundQueue.close());
+    for (let scan = 0; scan < 3; scan++) {
+        assert.deepEqual(await backgroundQueue.enqueue(TEST_JOB), {
+            status: "already_exists", jobId: TEST_JOB.batchId, state: "failed", job: TEST_JOB,
+        });
+        assert.equal(await job.getState(), "failed");
+    }
     assert.deepEqual(await queue.enqueue({ ...TEST_JOB, collectorId: "different-collector" }), {
         status: "batch_id_collision", jobId: TEST_JOB.batchId,
     });

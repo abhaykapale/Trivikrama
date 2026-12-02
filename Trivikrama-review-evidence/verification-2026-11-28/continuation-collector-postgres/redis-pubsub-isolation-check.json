@@ -1,8 +1,0 @@
-{
-  "uniqueTestChannelOnly": true,
-  "workingIncidentChannelsTouched": false,
-  "keysWritten": 0,
-  "publisherLogicalDatabase": 15,
-  "receivedAcrossLogicalDatabases": true,
-  "requiresSeparateRedisServerForRealtime": true
-}

@@ -1,9 +1,0 @@
-{
-  "database": "trivikrama_test",
-  "role": "trivikrama_migrator",
-  "can_connect": true,
-  "can_create_schema": false,
-  "can_create_public_objects": false,
-  "installed_extensions": "{plpgsql}",
-  "user_objects": 0
-}

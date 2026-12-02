@@ -1,127 +1,35 @@
-# Operating system and editor-local files
-.DS_Store
-Thumbs.db
-Desktop.ini
-.vscode/
-.idea/
-.vs/
-*.user
-*.suo
-*.swp
-*.swo
-
-# Local credentials; retain safe configuration templates
+# Local secrets and duplicate workspace
 .secrets/
-**/.secrets/
-.env
-.env.*
-!.env.example
-!.env.*.example
-*.pem
-*.key
-*.pfx
-*.p12
-
-# Dependencies and generated build output
-node_modules/
-dist/
-build/
-out/
-.next/
-*.tsbuildinfo
-*.exe
-*.obj
-*.pdb
-*.ilk
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-CTestTestfile.cmake
-compile_commands.json
-CMakeUserPresets.json
-Testing/
-
-# Python environments and caches
-.venv/
-venv/
-env/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.cache/
-
-# Test reports, diagnostics, and local output
-coverage/
-htmlcov/
-.coverage
-.coverage.*
-test-results/
-playwright-report/
-*.log
-logs/
-*.tmp
-*.temp
-*.bak
-*.orig
-*.zip
-*.zips
-*.7z
-*.tar
-*.tar.gz
-*.dump
-*.sql.gz
-
-# Historical implementation copies, never source roots
-/*-backup*/
-/*-extracted/
-/*-upload-*/
-/install-safety-*/
-/*.before-*
 /.repo-sync/
-/.maintenance/
-/tracking-removals.local.txt
 
-# Local inventory and shell diagnostic output
-/deleted-files.txt
-/git-diff.txt
-/git-status.txt
-/github-inventory.txt
-/repository-inventory.json
-/staged-changes.txt
-/unstaged-changes.txt
-/untracked-files.txt
-/backend/repository-inventory.json
+# Installation staging and source backups
+/install-staging-*/
+/source-backup-*/
+/builtin-rules.seed.before-rule-02b.ts
 
-# Proof evidence and local model training output
-/backend/artifacts/
-/ai-engine/proof_runs/
-/ai-engine/training_data/*
-!/ai-engine/training_data/README.md
+# Local evidence bundles — publish sanitized summaries separately
+/real-data-proof/
+/Trivikrama-review-evidence/
 
-# Collector queues, checkpoints, and signed runtime payloads
-/collector/runtime/
+# Collector runtime data — preserve tests/fixtures
 /collector/incoming/
 /collector/processing/
 /collector/processed/
 /collector/quarantine/
-# Preserve documented empty-directory markers and contract fixtures.
-!/collector/runtime/
-/collector/runtime/*
-!/collector/runtime/.gitkeep
-!/collector/incoming/
-/collector/incoming/*
-!/collector/incoming/.gitkeep
-!/collector/processing/
-/collector/processing/*
-!/collector/processing/.gitkeep
-!/collector/processed/
-/collector/processed/*
-!/collector/processed/.gitkeep
-!/collector/quarantine/
-/collector/quarantine/*
-!/collector/quarantine/.gitkeep
-**/tests/fixtures/config/runtime/logs/*
-!**/tests/fixtures/config/runtime/logs/
-!**/tests/fixtures/config/runtime/logs/.gitkeep
+/collector/runtime/
+/collector/collector.zip
+
+# Continuously appended simulation input
+/collector/samples/simulated-auth.jsonl
+
+# Generated training datasets and proof runs
+/ai-engine/training_data/*
+!/ai-engine/training_data/README.md
+/ai-engine/proof_runs/
+
+# Generated model versions — distribute separately if needed
+/ai-engine/models/*/
+# Keep models/README.md and reviewed models/config.json tracked
+
+# Machine-specific startup configuration
+/backend/ecosystem.all.local.config.cjs

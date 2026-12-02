@@ -408,12 +408,12 @@ function expectContractError(code, operation) {
 }
 
 function verifySchemas() {
-  const schemaFiles = ["common.schema.json", "event-batch.schema.json", "heartbeat.schema.json", "rejected-event.schema.json"];
+  const schemaFiles = ["common.schema.json", "event-batch.schema.json", "event-batch-1.1.schema.json", "heartbeat.schema.json", "rejected-event.schema.json"];
   schemaStore = {};
   for (const file of schemaFiles) {
     const schema = parseFile(`schemas/${file}`);
     assert.equal(schema.$schema, "https://json-schema.org/draft/2020-12/schema");
-    assert.match(schema.$id, /^urn:trivikrama:collector-ingress:1\.0\.0:/);
+    assert.match(schema.$id, /^urn:trivikrama:collector-ingress:1\.[01]\.0:/);
     schemaStore[file] = schema;
   }
 }
@@ -455,6 +455,21 @@ function main() {
   validateBatch(batch, keyFixture, readBuffer(batchPath));
   validateHeartbeat(heartbeat, keyFixture);
   validateRejectedEvent(rejection, keyFixture);
+
+  const mixed = parseFile("fixtures/positive/event-batch-1.1.json");
+  assertMatchesSchema(mixed, "event-batch-1.1.schema.json");
+  verifyIntegrity(mixed, keyFixture);
+  assert.equal(mixed.event_count, mixed.events.length);
+  assert.equal(new Set(mixed.events.map(event => event.ocsf.class_uid)).size, 5);
+  for (const event of mixed.events) {
+    assert.equal(event.event_id, eventIdentity(event.source.source_id, event.source.position.file_identity, event.source.position.record_start_offset));
+  }
+  const invalidMixed = structuredClone(mixed);
+  delete invalidMixed.events.find(event => event.ocsf.class_uid === 1007).ocsf.process;
+  expectContractError("schema_validation", () => assertMatchesSchema(invalidMixed, "event-batch-1.1.schema.json"));
+  const tamperedMixed = structuredClone(mixed);
+  tamperedMixed.event_count++;
+  expectContractError("invalid_hmac", () => verifyIntegrity(tamperedMixed, keyFixture));
 
   const vectors = parseFile("fixtures/signing-vectors.json");
   for (const vector of vectors.vectors) {

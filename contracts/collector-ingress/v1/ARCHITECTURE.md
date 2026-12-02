@@ -36,3 +36,18 @@ flowchart TD
 - The backend ingestion module consumes these contracts to verify collector messages.
 - The fixture set covers both successful messages and common rejection cases such as digest mismatch, duplicate keys, and batch tampering.
 
+
+## Backward-compatible mixed batch profile
+
+`schemas/event-batch-1.1.schema.json` defines the minor-version extension for a
+batch containing Authentication, Network, DNS, Process and File System Activity.
+Existing 1.0.0 batch, heartbeat, rejection and signing fixtures remain unchanged.
+The major v1 signing domain and integrity algorithm remain unchanged.
+
+New events use mapping `trivikrama.simulated-security` version 1.0.0. The collector
+upgrades a batch to 1.1.0 when it accepts one of these events; auth-only batches
+remain 1.0.0. Shared `mixed-mapping-vectors.json` supplies the C++ mapping tests
+and the signed `positive/event-batch-1.1.json` supplies backend tests. The contract
+CLI checks the new shape, identity and signature alongside the legacy vectors;
+backend semantic tests independently validate mapping consistency. Passing shape
+validation alone does not replace those semantic checks.

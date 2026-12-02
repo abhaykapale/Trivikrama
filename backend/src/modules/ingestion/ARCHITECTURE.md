@@ -267,3 +267,66 @@ signal missed while the worker was offline.
 - [`infrastructure/hmac-sha256.verifier.ts`](./infrastructure/hmac-sha256.verifier.ts): confirms collector integrity.
 - [`infrastructure/json/rfc8785-canonicalizer.ts`](./infrastructure/json/rfc8785-canonicalizer.ts): canonicalizes payloads before signing.
 - [`contracts/collector-ingress/v1/ARCHITECTURE.md`](../../../../contracts/collector-ingress/v1/ARCHITECTURE.md): source of the versioned collector message contract.
+
+## Continuous intake runtime
+
+`src/scripts/watch-collector-intake.ts` is the continuous intake entry point. It
+loads the existing backend environment plus `loadCollectorIntakeRuntimeSettings()`,
+creates one `createConfiguredCollectorIntakeCycle()` composition, and passes its
+`runCycle` service to `runCollectorIntake()` in infrastructure. The runner only
+requires `execute()`, report/error callbacks, an interval and an abort signal.
+It immediately executes and then waits between sequential cycles. This periodic
+reconciliation uses the existing filesystem recovery and discovery boundary.
+
+The script owns SIGINT/SIGTERM listeners and removes them on exit. Abort cancels
+an idle wait; an active cycle finishes before the script closes the composition.
+Cycle failures are logged using error names and retried on a later scan. The
+composition attempts both queue and MongoDB cleanup and propagates cleanup failures.
+
+Background intake sets `retryFailedJobs: false` on `BullMqProcessingQueue` through
+the composition root. Existing failed jobs are returned as `already_exists` instead
+of being retried automatically, preserving BullMQ's retry budget. The configuration
+default remains true for existing explicit operator intake commands. The managed
+PM2 entry point is `ecosystem.config.cjs`, with a single intake instance alongside
+the API, worker and heartbeat monitor. See `docs/CONTINUOUS-COLLECTOR-INTAKE.md` for
+operation, verification and scaling limits.
+
+## Mixed-security contract 1.1.0
+
+`CollectorEnvelopeValidator` recognizes minor versions 1.0.0 and 1.1.0. Event
+schema validation keeps the legacy Authentication shape and adds strict,
+class-discriminated mixed shapes for 1001, 1007, 4001 and 4003. Heartbeat and
+rejection messages retain the 1.0.0 shape. `CollectorMessageSemanticValidator`
+rejects mixed classes in a 1.0.0 batch and uses `mapMixedSecurityPayload()` to
+independently bind mixed OCSF fields and mapping identity to raw input.
+
+`OcsfCollectorEventNormalizer` branches on the OCSF class and preserves native
+class context for the existing feature extractors. `AnyCollectorEvent` is the
+batch union; the existing `CollectorEvent` type remains the authentication
+shape for compatibility. MongoDB persistence converts root process PID and
+classification IDs to BSON integers. The model's 20-field input remains frozen.
+
+```mermaid
+flowchart TD
+    B["Signed batch"] --> V["Envelope, HMAC and strict schema"]
+    V --> C{"OCSF class"}
+    C -->|3002| A["Existing authentication semantics"]
+    C -->|1001, 1007, 4001, 4003| M["Independent mixed mapping comparison"]
+    A --> N["Class-aware normalization"]
+    M --> N
+    N --> F["Existing feature, detection and incident pipeline"]
+```
+
+The operational test entry points are root `scripts/mixed_log_load.py` and backend
+`scripts/verify-mixed-load.cjs`; they do not add a new ingestion transport. See
+root `MIXED-LOG-TESTING.md` for supported raw fields, rollout order and limitations.
+
+## Count-alert evidence across batches
+
+Before correlation, ProcessCollectorProcessingJobService passes persisted rule
+records and current events to resolveIncidentEvidence(). The worker composition
+injects the existing normalized-events repository. The resolver fetches missing
+historical IDs with listByEventIds(ids, orgId) in groups of 500 and validates returned
+scope/identity. The expanded event list is used only by incident correlation; the
+current batch remains the scope of feature extraction and AI inference. Missing
+evidence remains a processing failure, preserving queue retry behavior.

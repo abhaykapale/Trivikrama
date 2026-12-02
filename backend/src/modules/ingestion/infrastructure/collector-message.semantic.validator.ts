@@ -1,9 +1,13 @@
 import { createHash } from "node:crypto";
 
+import { isDeepStrictEqual } from "node:util";
+import { mapMixedSecurityPayload } from "./mixed-security.mapping.js";
+
 import { isIP } from "node:net";
 
 import type {
     CollectorEvent,
+    AnyCollectorEvent,
     CollectorEventBatch,
     CollectorMessage,
     JsonObject,
@@ -68,11 +72,14 @@ export class CollectorMessageSemanticValidator implements ICollectorMessageSeman
             }
 
             eventIds.add(event.event_id);
+            if (batch.contract_version === "1.0.0" && event.ocsf.class_uid !== 3002) {
+                this.fail(COLLECTOR_VERIFICATION_ERROR_CODES.OCSF_MAPPING_MISMATCH, "Mixed events require collector contract 1.1.0.");
+            }
             this.validateEvent(event);
         }
     }
 
-    private validateEvent(event: CollectorEvent): void {
+    private validateEvent(event: AnyCollectorEvent): void {
         const position = event.source.position;
 
         if (position.record_end_offset <= position.record_start_offset) {
@@ -107,7 +114,7 @@ export class CollectorMessageSemanticValidator implements ICollectorMessageSeman
 
         const eventTime = Date.parse(event.event_time);
 
-        if (!Number.isFinite(eventTime)) {
+        if (!Number.isFinite(eventTime) || new Date(eventTime).toISOString() !== event.event_time) {
             this.fail(
                 COLLECTOR_VERIFICATION_ERROR_CODES.INVALID_TIMESTAMP,
                 "Event timestamp is not a real calendar timestamp.",
@@ -123,7 +130,7 @@ export class CollectorMessageSemanticValidator implements ICollectorMessageSeman
             );
         }
 
-        if (isIP(event.ocsf.src_endpoint.ip) === 0) {
+        if (event.ocsf.class_uid === 3002 && isIP(event.ocsf.src_endpoint.ip) === 0) {
             this.fail(
                 COLLECTOR_VERIFICATION_ERROR_CODES.INVALID_IP_ADDRESS,
                 "OCSF source endpoint does not contain a valid IP address.",
@@ -149,6 +156,25 @@ export class CollectorMessageSemanticValidator implements ICollectorMessageSeman
             );
         }
 
+        if (event.ocsf.class_uid !== 3002) {
+            try {
+                if (event.mapping.name !== "trivikrama.simulated-security" ||
+                    rawPayload.endpoint_id !== event.source.original_endpoint_id ||
+                    typeof rawPayload.timestamp !== "string" || !RFC3339_WITH_TIMEZONE.test(rawPayload.timestamp) ||
+                    Date.parse(rawPayload.timestamp) !== eventTime ||
+                    !isDeepStrictEqual(mapMixedSecurityPayload(rawPayload, eventTime), event.ocsf)) {
+                    throw new Error("Mixed mapping mismatch");
+                }
+            } catch {
+                this.fail(COLLECTOR_VERIFICATION_ERROR_CODES.OCSF_MAPPING_MISMATCH, "Mixed OCSF fields do not match the raw payload.", { eventId: event.event_id });
+            }
+            return;
+        }
+        if (event.mapping.name !== "trivikrama.simulated-auth") {
+            this.fail(COLLECTOR_VERIFICATION_ERROR_CODES.OCSF_MAPPING_MISMATCH, "Authentication mapping identity is invalid.");
+        }
+
+        const ocsf = event.ocsf;
         const endpointId = this.requiredString(rawPayload, "endpoint_id", event.event_id);
 
         const timestamp = this.requiredString(rawPayload, "timestamp", event.event_id);
@@ -171,7 +197,7 @@ export class CollectorMessageSemanticValidator implements ICollectorMessageSeman
 
         if (
             endpointId !== event.source.original_endpoint_id ||
-            endpointId !== event.ocsf.dst_endpoint.hostname
+            endpointId !== ocsf.dst_endpoint.hostname
         ) {
             this.fail(
                 COLLECTOR_VERIFICATION_ERROR_CODES.OCSF_MAPPING_MISMATCH,
@@ -182,8 +208,8 @@ export class CollectorMessageSemanticValidator implements ICollectorMessageSeman
 
         if (
             sourceTimestamp !== eventTime ||
-            username !== event.ocsf.user.name ||
-            sourceIp !== event.ocsf.src_endpoint.ip
+            username !== ocsf.user.name ||
+            sourceIp !== ocsf.src_endpoint.ip
         ) {
             this.fail(
                 COLLECTOR_VERIFICATION_ERROR_CODES.OCSF_MAPPING_MISMATCH,
@@ -194,9 +220,9 @@ export class CollectorMessageSemanticValidator implements ICollectorMessageSeman
 
         if (eventType === "login_success") {
             if (
-                event.ocsf.status_id !== 1 ||
-                event.ocsf.severity_id !== 1 ||
-                event.ocsf.message !== `Successful login for ${username}`
+                ocsf.status_id !== 1 ||
+                ocsf.severity_id !== 1 ||
+                ocsf.message !== `Successful login for ${username}`
             ) {
                 this.fail(
                     COLLECTOR_VERIFICATION_ERROR_CODES.OCSF_MAPPING_MISMATCH,
@@ -210,9 +236,9 @@ export class CollectorMessageSemanticValidator implements ICollectorMessageSeman
 
         if (eventType === "login_failed") {
             if (
-                event.ocsf.status_id !== 2 ||
-                event.ocsf.severity_id !== 3 ||
-                event.ocsf.message !== `Failed login for ${username}`
+                ocsf.status_id !== 2 ||
+                ocsf.severity_id !== 3 ||
+                ocsf.message !== `Failed login for ${username}`
             ) {
                 this.fail(
                     COLLECTOR_VERIFICATION_ERROR_CODES.OCSF_MAPPING_MISMATCH,

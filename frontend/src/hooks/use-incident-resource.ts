@@ -11,13 +11,14 @@ interface ResourceState<T> {
   readonly data: T | null;
   readonly error: string | null;
   readonly lastUpdated: Date | null;
+  readonly manual: boolean;
 }
 
 function initialState<T>(identity: string): ResourceState<T> {
-  return { identity, version: 0, settledVersion: -1, data: null, error: null, lastUpdated: null };
+  return { identity, version: 0, settledVersion: -1, data: null, error: null, lastUpdated: null, manual: true };
 }
 
-export function useIncidentResource<T>(enabled: boolean, requestKey: string, loader: (signal: AbortSignal) => Promise<T>, merge?: (previous: T | null, incoming: T) => T) {
+export function useIncidentResource<T>(enabled: boolean, requestKey: string, loader: (signal: AbortSignal) => Promise<T>, merge?: (previous: T | null, incoming: T) => T, paused = false) {
   const sessionRevision = useAuthStore((state) => state.sessionRevision);
   const sessionStatus = useAuthStore((state) => state.status);
   const active = enabled && sessionStatus === "authenticated";
@@ -33,7 +34,7 @@ export function useIncidentResource<T>(enabled: boolean, requestKey: string, loa
   const version = current.version;
   useEffect(() => { loaderRef.current = loader; mergeRef.current = merge; }, [loader, merge]);
   useEffect(() => {
-    if (!active) return;
+    if (!active || current.settledVersion === version || (paused && !current.manual)) return;
     const controller = new AbortController();
     const load = async () => {
       try {
@@ -51,10 +52,14 @@ export function useIncidentResource<T>(enabled: boolean, requestKey: string, loa
     };
     void load();
     return () => controller.abort();
-  }, [active, identity, version]);
+  }, [active, identity, version, paused, current.manual, current.settledVersion]);
   const refresh = useCallback(() => {
-    setState((previous) => previous.identity !== identity || !active ? previous : { ...previous, version: previous.version + 1, error: null });
+    setState((previous) => previous.identity !== identity || !active ? previous : { ...previous, version: previous.version + 1, error: null, manual: true });
   }, [active, identity]);
-  const pending = active && current.settledVersion !== current.version;
-  return { data: active ? current.data : null, loading: pending && current.data === null, refreshing: pending && current.data !== null, error: active ? current.error : null, lastUpdated: active ? current.lastUpdated : null, refresh };
+  const refreshAutomatic = useCallback(() => {
+    if (paused) return;
+    setState((previous) => previous.identity !== identity || !active ? previous : { ...previous, version: previous.version + 1, error: null, manual: false });
+  }, [active, identity, paused]);
+  const pending = active && (!paused || current.manual) && current.settledVersion !== current.version;
+  return { data: active ? current.data : null, loading: pending && current.data === null, refreshing: pending && current.data !== null, error: active ? current.error : null, lastUpdated: active ? current.lastUpdated : null, refresh, refreshAutomatic };
 }

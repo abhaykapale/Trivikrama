@@ -57,6 +57,18 @@ export const MONGO_COLLECTION_DEFINITIONS: readonly MongoCollectionDefinition[] 
                         description:
                             "OCSF severity (0=Unknown, 1=Info, 2=Low, 3=Medium, 4=High, 5=Critical, 6=Fatal)",
                     },
+                    activity_id: { bsonType: "int", minimum: 0 },
+                    type_uid: { bsonType: "int", minimum: 0 },
+                    traffic: { bsonType: "object", properties: {
+                        bytes_in: { bsonType: ["int", "long", "double"], minimum: 0 },
+                        bytes_out: { bsonType: ["int", "long", "double"], minimum: 0 },
+                    } },
+                    connection_info: { bsonType: "object", properties: { protocol_name: { bsonType: "string" } } },
+                    file: { bsonType: "object", properties: {
+                        name: { bsonType: "string" }, path: { bsonType: "string" },
+                        size: { bsonType: ["int", "long", "double"], minimum: 0 },
+                        type_id: { bsonType: ["int", "long", "double"], minimum: 0 },
+                    } },
                     status_id: {
                         bsonType: "int",
                         minimum: 0,

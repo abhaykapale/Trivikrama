@@ -125,6 +125,13 @@ export class PostgresAlertRepository implements IAlertRepository {
       query.where("org_id", ensureNonBlank(filters.orgId, "orgId"));
     }
 
+    if (filters.matchedEventIds !== undefined) {
+      if (!filters.orgId) throw new Error("Event-linked alert queries require an organization.");
+      const eventIds = [...new Set(filters.matchedEventIds.map(id => ensureNonBlank(id, "eventId")))];
+      if (eventIds.length === 0) query.whereRaw("false");
+      else query.whereRaw("jsonb_exists_any(matched_event_ids, ?::text[])", [eventIds]);
+    }
+
     if (filters.incidentId !== undefined) {
       if (filters.incidentId === null) {
         query.whereNull("incident_id");

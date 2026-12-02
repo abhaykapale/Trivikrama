@@ -1,0 +1,12 @@
+{
+  "run_id": "152fb4dab2274121a6e4bd689982e969",
+  "source": "D:\\Trivikrama\\collector\\samples\\simulated-auth.jsonl",
+  "started_at": "2026-12-01T07:41:52.521Z",
+  "rate": 100,
+  "appended": 100000,
+  "start_offset": 6969058,
+  "status": "published",
+  "finished_at": "2026-12-01T07:58:32.540Z",
+  "seconds": 1000.032,
+  "end_offset": 44317967
+}
