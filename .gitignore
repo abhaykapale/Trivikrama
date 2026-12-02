@@ -35,3 +35,5 @@
 /backend/ecosystem.all.local.config.cjs
 /artifacts/
 /.vscode/
+/docs/verification-2026-11-29-correlation/
+/docs/verification-2026-11-30-duplicate-lifecycle/
