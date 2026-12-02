@@ -33,3 +33,5 @@
 
 # Machine-specific startup configuration
 /backend/ecosystem.all.local.config.cjs
+/artifacts/
+/.vscode/
